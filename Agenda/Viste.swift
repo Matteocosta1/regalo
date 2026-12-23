@@ -142,6 +142,7 @@ struct VistaAppunti: View {
         h.combine(modello.dati.scelte.carta)
         for a in modello.dati.appunti { h.combine(a.id); h.combine(a.foto); if scrive == nil { h.combine(a.titolo); h.combine(a.testo) } }
         h.combine(modello.dati.foto.count)
+        h.combine(Int(misura.width)); h.combine(Int(misura.height))
         return h.finalize()
     }
 
@@ -341,6 +342,7 @@ struct VistaRubrica: View {
         h.combine(modello.dati.rubrica)
         h.combine(modello.dati.scelte.carta)
         h.combine(modello.cerca)
+        h.combine(Int(misura.height))
         return h.finalize()
     }
 
@@ -455,6 +457,7 @@ struct VistaFoto: View {
         var h = Hasher()
         h.combine(modello.dati.foto)
         h.combine(modello.dati.scelte.carta)
+        h.combine(Int(misura.height))
         return h.finalize()
     }
 

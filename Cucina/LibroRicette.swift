@@ -377,6 +377,7 @@ struct VistaLibro: View {
         var h = Hasher()
         for r in modello.dati.libro { h.combine(r.id); h.combine(r.nome); h.combine(r.persone); h.combine(r.minuti); h.combine(r.ingredienti); h.combine(r.passi); h.combine(r.immagine) }
         h.combine(modello.dati.frigo)
+        h.combine(Int(misura.width)); h.combine(Int(misura.height))
         h.combine(modello.dati.spesa.filter { !$0.preso }.map(\.nome))
         return h.finalize()
     }

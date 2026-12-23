@@ -39,9 +39,9 @@ struct VistaCamera: View {
 
     var body: some View {
         GeometryReader { g in
-            let su = g.safeAreaInsets.top, giu = g.safeAreaInsets.bottom
+            let su = g.safeAreaInsets.top, giu = Schermo.sotto, tastiera = max(0, g.safeAreaInsets.bottom - giu)
             let alto = max(58, su + 46), basso: CGFloat = 146 + max(12, giu)
-            let area = CGSize(width: g.size.width, height: max(100, g.size.height + su + giu - alto - basso))
+            let area = CGSize(width: g.size.width, height: max(100, g.size.height + su + giu + tastiera - alto - basso))
             let libera = g.size.height + su + giu - altaScheda - alto - 14
             let k = fase == .risultato ? min(1, max(0.2, libera / area.height)) : 1
             ZStack(alignment: .top) {
@@ -61,11 +61,12 @@ struct VistaCamera: View {
                         Spacer(minLength: 0)
                         scheda(f, giu)
                             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { altaScheda = $0 }
+                            .padding(.bottom, tastiera)
                     }
                     .transition(.move(edge: .bottom))
                 }
             }
-            .ignoresSafeArea(.container)
+            .ignoresSafeArea()
         }
         .background(Color(hex: 0x0D0F14).ignoresSafeArea())
         .foregroundStyle(.white)

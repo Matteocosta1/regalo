@@ -292,15 +292,6 @@ enum Promemoria {
     }
 }
 
-extension String {
-    /// «08:30» → «8:30», «16:00» → «16»
-    var senzaZero: String {
-        var s = hasPrefix("0") ? String(dropFirst()) : self
-        if s.hasSuffix(":00") { s.removeLast(3) }
-        return s
-    }
-}
-
 #if DEBUG
 extension Prova {
     @MainActor

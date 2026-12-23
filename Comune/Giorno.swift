@@ -47,4 +47,11 @@ extension String {
     var pulita: String { trimmingCharacters(in: .whitespacesAndNewlines) }
     /// Senza accenti e in minuscolo, per confrontare.
     var piana: String { folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "it_IT")).lowercased() }
+
+    /// «08:30» → «8:30», «16:00» → «16»
+    var senzaZero: String {
+        var s = hasPrefix("0") ? String(dropFirst()) : self
+        if s.hasSuffix(":00") { s.removeLast(3) }
+        return s
+    }
 }

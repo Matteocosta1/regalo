@@ -108,6 +108,15 @@ struct Interruttore: View {
 
 // MARK: - Scheda dal basso
 
+@MainActor
+enum Schermo {
+    /// Lo spazio in basso della barretta di casa (0 sui telefoni col tasto).
+    static var sotto: CGFloat {
+        let w = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.windows.first }.first
+        return w?.safeAreaInsets.bottom ?? 0
+    }
+}
+
 /// La scheda che sale dal basso. Si chiude toccando fuori o trascinandola giù.
 struct OspiteScheda<T: Identifiable, C: View>: View {
     @Binding var scheda: T?
@@ -115,7 +124,8 @@ struct OspiteScheda<T: Identifiable, C: View>: View {
 
     var body: some View {
         GeometryReader { g in
-            let sotto = g.safeAreaInsets.bottom
+            // con la tastiera aperta il fondo è la tastiera, non il bordo del telefono
+            let tastiera = g.safeAreaInsets.bottom > Schermo.sotto + 60, sotto = tastiera ? 0 : Schermo.sotto
             ZStack(alignment: .bottom) {
                 Color.clear
                 if scheda != nil {
@@ -128,7 +138,7 @@ struct OspiteScheda<T: Identifiable, C: View>: View {
                         .transition(.opacity)
                 }
                 if let s = scheda {
-                    Pannello(massima: (g.size.height + sotto) * 0.88, sotto: sotto, chiudi: { scheda = nil }) { contenuto(s) }
+                    Pannello(massima: (g.size.height + sotto) * (tastiera ? 0.98 : 0.88), sotto: sotto, chiudi: { scheda = nil }) { contenuto(s) }
                         .id(s.id)
                         .transition(.move(edge: .bottom))
                 }

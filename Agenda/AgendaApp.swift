@@ -49,10 +49,10 @@ struct Radice: View {
             }
         }
         .environment(\.tema, .agenda)
-        .statusBarHidden(!m.aperta || m.visore != nil)
+        .statusBarHidden(!m.aperta || m.visore != nil || m.camera != nil || m.mostrata != nil)
         .animation(.easeOut(duration: 0.22), value: m.camera != nil || m.mostrata != nil)
         .onAppear(perform: avvia)
-        .onChange(of: fase) { _, f in
+        .onChange(of: fase, initial: true) { _, f in
             switch f {
             case .background:
                 via = Date()
@@ -159,6 +159,8 @@ struct Interno: View {
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .transition(.opacity)
+                .animation(.easeOut(duration: 0.22), value: m.sezione)
                 .zIndex(1)
                 barra(g.safeAreaInsets.bottom)
             }

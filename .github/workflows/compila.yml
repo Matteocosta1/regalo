@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mac: [macos-26, xcode-27]
+        mac: [macos-26, xcode-27, macos-15]
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 45
     steps:
@@ -34,6 +34,8 @@ jobs:
       - name: Prova delle frasi
         run: |
           mkdir -p esito
+          # sul Mac più vecchio si usa l'Xcode più nuovo che c'è
+          if [ "${{ matrix.mac }}" = macos-15 ]; then X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1); [ -n "$X" ] && sudo xcode-select -s "$X/Contents/Developer"; fi
           xcodebuild -version | tee esito/xcode.txt
           swiftc -O Comune/Giorno.swift Agenda/Frasario.swift prove/frasi/main.swift -o /tmp/frasi > esito/frasi.txt 2>&1 && /tmp/frasi >> esito/frasi.txt 2>&1 || true
           cat esito/frasi.txt

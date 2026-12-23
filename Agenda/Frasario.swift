@@ -101,7 +101,7 @@ enum Frasario {
     static func ora(_ s: inout String) -> String? {
         if trova(s, " a mezzogiorno ") != nil { togli(&s, " a mezzogiorno "); return "12:00" }
         let parole = numeri.keys.sorted { $0.count > $1.count }.joined(separator: "|")
-        guard let m = trova(s, " (?:all[e']|verso le|dalle) ?(\\d{1,2}|\(parole))(?:[:.](\\d{2}))?( e mezz[ao]| e un quarto| e trenta| e quindici)?(?: in punto)?(?: (di mattina|del mattino|della mattina|del pomeriggio|di pomeriggio|di sera|della sera))? "),
+        guard let m = trova(s, " (?:all[e']|verso le|dalle) ?(\\d{1,2}|\(parole))(?:(?:[:.]| e )(\\d{2}))?( e mezz[ao]| e un quarto| e trenta| e quindici)?(?: in punto)?(?: (di mattina|del mattino|della mattina|del pomeriggio|di pomeriggio|di sera|della sera))? "),
               var h = Int(m[1]) ?? numeri[m[1].lowercased()], h < 25 else { return nil }
         togli(&s, m[0])
         var mi = Int(m[2]) ?? 0

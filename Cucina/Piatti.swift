@@ -150,6 +150,7 @@ enum Dispensa {
     static func nome(_ riga: String) -> String {
         var s = riga.pulita
         let u = "kg|g|gr|ml|cl|l|litro|litri|cucchiai|cucchiaio|cucchiaini|cucchiaino|bustina|bustine|spicchi|spicchio|foglie|ciuffo|mazzetto|pizzico|bicchiere|fette|fetta"
+        s = s.replacingOccurrences(of: "^(q\\.?\\s?b\\.?|un|una|uno|mezzo|mezza|qualche)\\s+(di\\s+)?", with: "", options: [.regularExpression, .caseInsensitive])
         s = s.replacingOccurrences(of: "^[\\d.,/½¼]+\\s*", with: "", options: .regularExpression)
         s = s.replacingOccurrences(of: "^(?:(?:\(u))\\.?\\s+)?(?:di |d')?", with: "", options: [.regularExpression, .caseInsensitive])
         s = s.replacingOccurrences(of: "\\s*\\(.*\\)$", with: "", options: .regularExpression)
@@ -157,7 +158,7 @@ enum Dispensa {
     }
 
     private static let reparti: [(String, String)] = [
-        ("Ortofrutta", "melanzan|pomodor|zucchin|aranc|limon|finocch|basilic|sedano|cipoll|aglio|carot|insalat|lattug|rucola|patat|\\bmel[ae]\\b|\\bper[ae]\\b|banan|fragol|pesch|uva\\b|prezzemol|peperon|frutta|verdur|zucca|spinac|carciof|cavol|broccol|fung|asparag|radicch|piselli freschi|menta|salvia|rosmarino|avocado|cetriol|kiwi|mandarin|friariell"),
+        ("Ortofrutta", "melanzan|pomodor|zucchin|aranc|limon|finocch|basilic|sedano|cipoll|aglio|carot|insalat|lattug|rucola|patat|\\bmel[ae]\\b|\\bper[ae]\\b|banan|fragol|pesch|uva\\b|prezzemol|peperon|frutta|verdur|zucca|spinac|carciof|cavol|broccol|fung|asparag|radicch|pisell|menta|salvia|rosmarino|avocado|cetriol|kiwi|mandarin|friariell"),
         ("Latticini", "latte|uov|ricotta|parmigian|pecorin|burro|yogurt|mozzarell|formagg|panna|caciocavall|provol|scamorz|stracchin|gorgonzol|mascarpon|grana"),
         ("Carne e pesce", "pollo|manzo|carne|pesce|tonno fresco|sard[ea]|salsicc|prosciutt|guancial|vitell|maial|tacchin|pancett|speck|salam|bresaol|orata|merluzz|calamar|cozz|vongol|gamber|salmon|wurstel"),
         ("Dispensa", "pasta|maccheron|spaghett|bucatin|penne|rigaton|riso|pane|pangratt|caff|olio|\\bsale\\b|zuccher|farina|passata|capper|olive|frollin|biscott|aceto|pelati|tonno|legum|fagiol|lenticch|ceci|lievit|marmellat|miele|cioccolat|cacao|cereal|fette biscottate|cracker|brodo|dado|spezi|pepe|uvetta|pinoli|mandorl|zafferan"),

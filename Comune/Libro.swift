@@ -286,7 +286,7 @@ final class LibroController: UIViewController {
         foto = [:]
         retroFoto = nil
         retroRigidoFoto = nil
-        regole.misurata(m)
+        DispatchQueue.main.async { [weak self] in self?.regole.misurata(m) }
         mostraViva()
         prepara()
     }
