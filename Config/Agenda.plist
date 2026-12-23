@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>UIAppFonts</key>
+	<array>
+		<string>BarlowCondensed_600SemiBold.ttf</string>
+		<string>BarlowCondensed_800ExtraBold_Italic.ttf</string>
+		<string>Barlow_400Regular.ttf</string>
+		<string>Barlow_500Medium.ttf</string>
+		<string>Barlow_600SemiBold.ttf</string>
+		<string>Barlow_700Bold.ttf</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>SfondoLancio</string>
+	</dict>
+	<key>UIUserInterfaceStyle</key>
+	<string>Light</string>
+	<key>ServizioIndirizzo</key>
+	<string>$(SERVIZIO_INDIRIZZO)</string>
+	<key>ServizioGettone</key>
+	<string>$(SERVIZIO_GETTONE)</string>
+</dict>
+</plist>
