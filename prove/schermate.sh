@@ -14,14 +14,22 @@ xcrun simctl spawn "$ID" log stream --level error --predicate "process == \"$APP
 LOG=$!
 touch /tmp/inizio
 grep "^$APP " prove/scene.txt > /tmp/scene.txt
+# prove/solo.txt, se c'è, limita le scene
+if [ -s prove/solo.txt ]; then grep -Ew "$(tr '\n' '|' < prove/solo.txt | sed 's/|$//')" /tmp/scene.txt > /tmp/scelte.txt; mv /tmp/scelte.txt /tmp/scene.txt; fi
 while read -r a scena secondi; do
   xcrun simctl terminate "$ID" "$B" >/dev/null 2>&1 < /dev/null || true
   xcrun simctl launch "$ID" "$B" -prova "$scena" >> esito/avvii.txt 2>&1 < /dev/null || true
   sleep "$secondi"
   xcrun simctl io "$ID" screenshot --type=png /tmp/s.png >/dev/null 2>&1 < /dev/null || true
   sips -s format jpeg -s formatOptions 82 -Z 1500 /tmp/s.png --out "esito/$scena.jpg" >/dev/null 2>&1 || true
+  if [ -s prove/solo.txt ]; then
+    sample "$APP" 1 -file "esito/$scena-campione.txt" > /dev/null 2>&1 < /dev/null || true
+    sleep 5; xcrun simctl io "$ID" screenshot --type=png /tmp/s.png >/dev/null 2>&1 < /dev/null || true
+    sips -s format jpeg -s formatOptions 82 -Z 1500 /tmp/s.png --out "esito/$scena-dopo.jpg" >/dev/null 2>&1 || true
+  fi
 done < /tmp/scene.txt
 kill $LOG 2>/dev/null || true
+grep -a "PROVA" esito/registro.txt > esito/note.txt || true
 tail -c 40000 esito/registro.txt > /tmp/r.txt; mv /tmp/r.txt esito/registro.txt
 find ~/Library/Logs/DiagnosticReports -name "*.ips" -newer /tmp/inizio -exec cp {} esito/ \; 2>/dev/null || true
 date >> esito/tempi.txt

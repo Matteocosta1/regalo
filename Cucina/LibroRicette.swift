@@ -5,7 +5,9 @@ import SwiftUI
 // Il libro delle ricette: copertina rigida in maiolica, indice, ricette, pagina per aggiungerne.
 
 enum Lettera {
-    static func titolo(_ s: CGFloat) -> Font { .custom("BodoniModa-Bold", fixedSize: s) }
+    /// Il Bodoni ha righe molto alte: nei titoli si usa la versione con l'interlinea stretta, uguale nel disegno.
+    static func titolo(_ s: CGFloat) -> Font { .custom("BodoniModaFitto-Bold", fixedSize: s) }
+    static func cifra(_ s: CGFloat) -> Font { .custom("BodoniModa-Bold", fixedSize: s) }
     static func dolce(_ s: CGFloat) -> Font { .custom("BodoniModa-Medium", fixedSize: s) }
     static func corsivo(_ s: CGFloat) -> Font { .custom("BodoniModa-MediumItalic", fixedSize: s) }
     static func normale(_ s: CGFloat) -> Font { .custom("Figtree-Regular", fixedSize: s) }
@@ -186,7 +188,7 @@ struct PaginaRicettario: View {
             ForEach(Array(modello.dati.libro.dropFirst(p * perIndice).prefix(perIndice))) { r in
                 Button { modello.libro.vai(Cambusa.chiave(r)) } label: {
                     HStack(alignment: .lastTextBaseline, spacing: 7) {
-                        Text(r.nome).font(Lettera.dolce(18.5)).lineLimit(1)
+                        Text(r.nome).font(Lettera.dolce(18.5)).lineLimit(1).layoutPriority(1)
                         Canvas { x, m in
                             var q = Path()
                             for i in stride(from: 1.0, to: m.width, by: 4) { q.addEllipse(in: CGRect(x: i, y: m.height - 1.7, width: 1.6, height: 1.6)) }

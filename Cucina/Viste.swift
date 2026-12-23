@@ -127,7 +127,7 @@ struct VistaCucina: View {
 
     private func riga(_ p: Piatto, _ manca: Int) -> some View {
         HStack(spacing: 12) {
-            Text("\(p.minuti)′").font(Lettera.titolo(p.minuti > 99 ? 12.5 : 14)).foregroundStyle(Color.cobalto).frame(width: 42, height: 42)
+            Text("\(p.minuti)′").font(Lettera.cifra(p.minuti > 99 ? 12.5 : 14)).foregroundStyle(Color.cobalto).frame(width: 42, height: 42)
                 .overlay(Circle().strokeBorder(Color.cobalto, lineWidth: 1)).overlay(Circle().inset(by: 2.4).strokeBorder(Color.cobalto, lineWidth: 1))
             VStack(alignment: .leading, spacing: 1) {
                 Text(p.nome).font(Lettera.titolo(18)).lineLimit(2).multilineTextAlignment(.leading)
@@ -626,7 +626,7 @@ struct SchedaGuida: View {
             VStack(alignment: .leading, spacing: 8) {
                 ForEach(Array(g.1.enumerated()), id: \.offset) { i, t in
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        Text("\(i + 1).").font(Lettera.titolo(15)).foregroundStyle(Color.cobalto).frame(width: 18, alignment: .trailing)
+                        Text("\(i + 1).").font(Lettera.cifra(15)).foregroundStyle(Color.cobalto).frame(width: 18, alignment: .trailing)
                         Text(t).font(Lettera.normale(14.5)).lineSpacing(3.5).fixedSize(horizontal: false, vertical: true)
                     }
                 }

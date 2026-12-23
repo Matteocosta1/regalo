@@ -125,6 +125,9 @@ struct OspiteScheda<T: Identifiable, C: View>: View {
     @ViewBuilder let contenuto: (T) -> C
 
     var body: some View {
+        #if DEBUG
+        let _ = Prova.nota("ospite: \(scheda == nil ? "vuoto" : "pieno")")
+        #endif
         GeometryReader { g in
             // con la tastiera aperta il fondo è la tastiera, non il bordo del telefono
             let tastiera = g.safeAreaInsets.bottom > Schermo.sotto + 60, sotto = tastiera ? 0 : Schermo.sotto
@@ -497,5 +500,6 @@ enum Prova {
         return a[i + 1]
     }()
     static var attiva: Bool { nome != nil }
+    static func nota(_ s: String) { NSLog("PROVA %@", s) }
 }
 #endif

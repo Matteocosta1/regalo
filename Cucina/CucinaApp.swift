@@ -139,7 +139,7 @@ struct Interno: View {
     private var testata: some View {
         let m = modello, p = m.parte ?? .cucina, lungo = p == .libro || p == .scelte
         return HStack(spacing: p == .libro ? 9 : 12) {
-            Text(p.titolo).font(Lettera.titolo(lungo ? 25 : 38)).foregroundStyle(Color.cobalto).lineLimit(2).minimumScaleFactor(0.7).lineSpacing(-4)
+            Text(p.titolo).font(Lettera.titolo(lungo ? 25 : 38)).foregroundStyle(Color.cobalto).lineLimit(2).minimumScaleFactor(0.7)
                 .frame(maxWidth: .infinity, minHeight: 54, alignment: .leading)
                 .id(p).transition(.opacity)
                 .accessibilityAddTraits(.isHeader)

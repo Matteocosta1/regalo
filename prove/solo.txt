@@ -1,0 +1,5 @@
+giorno
+impegno
+persona
+assistente
+codice

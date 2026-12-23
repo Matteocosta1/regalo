@@ -105,7 +105,7 @@ struct Radice: View {
         serratura.apri()
         if n == "sbloccata" { return }
         m.aperta = true
-        func poi(_ s: Double, _ f: @escaping @MainActor () -> Void) { Task { try? await Task.sleep(for: .seconds(s)); f() } }
+        func poi(_ s: Double, _ f: @escaping @MainActor () -> Void) { Task { try? await Task.sleep(for: .seconds(s)); Prova.nota("prima"); f(); Prova.nota("dopo \(m.scheda?.id ?? "-")") } }
         switch n {
         case "sfoglio": poi(1.5) { m.libroGiorni.posa(0.36) }
         case "sfoglio2": poi(1.5) { m.libroGiorni.posa(0.68) }
@@ -328,6 +328,9 @@ struct SchedeAgenda: View {
 
     var body: some View {
         let m = modello
+        #if DEBUG
+        let _ = Prova.nota("schede: \(m.scheda?.id ?? "nessuna")")
+        #endif
         OspiteScheda(scheda: m.scheda, chiudi: { m.scheda = nil }) { s in
             switch s {
             case .impegno(let i, let n): SchedaImpegno(modello: m, impegno: i, nuovo: n)

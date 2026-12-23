@@ -117,15 +117,13 @@ struct PaginaGiorno: View {
     private func riga(_ h: Int, _ lista: [Impegno], _ carta: Int) -> some View {
         HStack(spacing: 10) {
             Text("\(h)").font(Testo.stretto(17)).monospacedDigit().foregroundStyle(Color(hex: 0x8F96AB)).frame(width: 46)
-            HStack(spacing: 6) {
+            Affiancati(spazio: 6) {
                 ForEach(lista) { i in
                     Button { modello.scheda = .impegno(i, nuovo: false) } label: { etichetta(i) }
                         .buttonStyle(Premi(scala: 0.96))
-                        .frame(width: lista.count > 1 && i.id != lista.last?.id ? larga(i) : nil, alignment: .leading)
-                        .fixedSize(horizontal: false, vertical: true)
                 }
-                Spacer(minLength: 0)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.trailing, 10)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -136,12 +134,6 @@ struct PaginaGiorno: View {
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Ore \(h)")
         .overlay(alignment: .bottom) { if h < 20 { Carta.riga(carta).frame(height: 1).allowsHitTesting(false) } }
-    }
-
-    /// Se nella stessa ora ci sono due impegni, il primo occupa solo il suo spazio.
-    private func larga(_ i: Impegno) -> CGFloat {
-        func m(_ t: String, _ f: String, _ s: CGFloat) -> CGFloat { (t as NSString).size(withAttributes: [.font: UIFont(name: f, size: s) ?? .systemFont(ofSize: s)]).width }
-        return min(190, (m(i.ora, "BarlowCondensed-SemiBold", 15) + m(i.titolo, "Barlow-Medium", 14.5) + 30).rounded(.up))
     }
 
     private func etichetta(_ i: Impegno) -> some View {
@@ -157,6 +149,36 @@ struct PaginaGiorno: View {
                 UnevenRoundedRectangle(bottomTrailingRadius: 7, topTrailingRadius: 7).fill(.white.opacity(0.55))
                 Color.rosso.frame(width: 3)
             }
+        }
+    }
+}
+
+/// Gli impegni della stessa ora, uno accanto all'altro: ognuno prende il suo spazio e, se non basta, si accorcia solo il più lungo.
+struct Affiancati: Layout {
+    var spazio: CGFloat
+
+    private func larghe(_ s: Subviews, _ totale: CGFloat) -> [CGFloat] {
+        let ideali = s.map { $0.sizeThatFits(.unspecified).width.rounded(.up) }
+        var resto = max(0, totale - spazio * CGFloat(max(0, s.count - 1)))
+        if ideali.reduce(0, +) <= resto { return ideali }
+        var esito = ideali
+        for (n, i) in ideali.indices.sorted(by: { ideali[$0] < ideali[$1] }).enumerated() {
+            esito[i] = min(ideali[i], resto / CGFloat(ideali.count - n))
+            resto -= esito[i]
+        }
+        return esito
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let l = larghe(subviews, proposal.width ?? .infinity)
+        return CGSize(width: l.reduce(0, +) + spazio * CGFloat(max(0, l.count - 1)), height: subviews.map { $0.sizeThatFits(.unspecified).height }.max() ?? 0)
+    }
+
+    func placeSubviews(in b: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var x = b.minX
+        for (v, l) in zip(subviews, larghe(subviews, b.width)) {
+            v.place(at: CGPoint(x: x, y: b.midY), anchor: .leading, proposal: ProposedViewSize(width: l, height: nil))
+            x += l + spazio
         }
     }
 }
