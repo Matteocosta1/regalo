@@ -1,6 +1,7 @@
 #!/bin/bash
 # Compila un'app per il simulatore e la prova con il dito (prove/tocchi/Tocchi.swift). Note e schermate in esito/.
 mkdir -p esito /tmp/tocchi && rm -f /tmp/tocchi/*
+xcodebuild -version > esito/simulatori.txt; xcrun simctl list runtimes >> esito/simulatori.txt; xcrun simctl list devices available | grep iPhone >> esito/simulatori.txt
 ID=$(xcrun simctl list devices available | grep -E "iPhone 1[5-9]( Pro)? \(" | head -1 | grep -oE "[0-9A-F-]{36}")
 if [ -s prove/telefono.txt ]; then
   read -r VERS MOD < prove/telefono.txt
