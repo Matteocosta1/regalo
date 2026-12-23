@@ -286,7 +286,7 @@ struct PaginaAppunto: View {
                 Verticale(carta: carta)
                 Text("\(indice + 1)").font(Testo.corsivo(17)).foregroundStyle(Color.rosso).frame(width: 46).padding(.top, 18)
                 HStack(alignment: .top) {
-                    Text(a.titolo.isEmpty ? "TITOLO" : a.titolo.uppercased()).font(Testo.corsivo(25)).lineLimit(1).minimumScaleFactor(0.6)
+                    Text(a.titolo.isEmpty ? "Titolo" : a.titolo).font(Testo.corsivo(25)).lineLimit(1).minimumScaleFactor(0.6)
                         .foregroundStyle(Color.blu.opacity(a.titolo.isEmpty ? 0.32 : 1)).frame(height: 32)
                     Spacer(minLength: 8)
                     Text(Giorno.breve(a.giorno)).font(Testo.normale(12)).foregroundStyle(Color(hex: 0x7D8398)).padding(.top, 9).fixedSize()

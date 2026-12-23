@@ -208,6 +208,7 @@ enum Dis {
     static let annulla = "M9 7L4 12l5 5M4 12h10a5 5 0 0 1 0 10h-2"
     static let cestino = "M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"
     static let piu = "M12 5v14M5 12h14"
+    static let condividi = "M12 15V3.5M8 7l4-3.8L16 7M7 11H5.5v9.5h13V11H17"
     static let ingrandisci = "M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"
     static let guida = "M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"
     static let regolaLinee = "M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12"

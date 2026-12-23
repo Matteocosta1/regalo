@@ -27,6 +27,8 @@ Agenda oggetto 4
 Agenda testo 4
 Agenda traduzione 4
 Agenda visore 4
+Agenda evidenzia 5
+Agenda condividi 5
 Cucina piatto 9
 Cucina cucina 4
 Cucina piatto-libero 4

@@ -116,6 +116,10 @@ struct Radice: View {
         case "nota": m.nota = Modello.chiave(m.dati.appunti[1]); m.sezione = .appunti
         case "mano": m.nota = Modello.chiave(m.dati.appunti[0]); m.sezione = .appunti
         case "penna": m.nota = Modello.chiave(m.dati.appunti[0]); m.sezione = .appunti; poi(1.2) { m.richiesta = .penna }
+        case "evidenzia": m.nota = Modello.chiave(m.dati.appunti[0]); m.sezione = .appunti; poi(1.2) { m.richiesta = .penna }; poi(2.2) { m.penna.scegli(.evidenzia) }
+        case "condividi": m.nota = Modello.chiave(m.dati.appunti[1]); m.sezione = .appunti
+            // si vede proprio l'immagine che verrebbe mandata
+            poi(2) { if let i = m.daMandare(scala: 3)?.first as? UIImage { m.visore = FotoAperta(immagine: i, titolo: "Condividi", da: .zero) } }
         case "tastiera": m.nota = Modello.chiave(m.dati.appunti[2]); m.sezione = .appunti; poi(1.2) { m.richiesta = .tastiera }
         case "rubrica": m.lettera = "2.0"; m.sezione = .rubrica
         case "persona": m.sezione = .rubrica; poi(1) { m.scheda = .persona(m.dati.rubrica[4]) }
@@ -143,6 +147,8 @@ struct Interno: View {
     let chiudi: () -> Void
     @State private var detta = Ascolto()
     @State private var primaDetta = ""
+    @State private var manda: DaCondividere?
+    @Environment(\.displayScale) private var scala
 
     var body: some View {
         let m = modello
@@ -196,6 +202,13 @@ struct Interno: View {
                 .font(Testo.forte(15)).foregroundStyle(Color.blu).padding(.horizontal, 15).frame(height: 37).overlay(Capsule().strokeBorder(Color.blu, lineWidth: 1.6))
                 .buttonStyle(Premi())
             } else if m.sezione != .impostazioni {
+                if m.sezione == .appunti, m.appunto(m.nota) != nil {
+                    Button { if let c = m.daMandare(scala: scala) { manda = DaCondividere(cose: c) } } label: {
+                        Icona(Dis.condividi, 19, 1.8).foregroundStyle(Color.blu).frame(width: 37, height: 37).overlay(Circle().strokeBorder(Color.blu, lineWidth: 1.6)).contentShape(Rectangle().inset(by: -5))
+                    }
+                    .buttonStyle(Premi(scala: 0.92))
+                    .accessibilityLabel("Condividi")
+                }
                 Button(action: nuovo) {
                     Icona(Dis.piu, 21, 1.9).foregroundStyle(Color.blu).frame(width: 37, height: 37).overlay(Circle().strokeBorder(Color.blu, lineWidth: 1.6)).contentShape(Rectangle().inset(by: -5))
                 }
@@ -204,6 +217,7 @@ struct Interno: View {
             }
         }
         .padding(EdgeInsets(top: 7, leading: 14, bottom: 4, trailing: 12))
+        .sheet(item: $manda) { Condividi(cose: $0.cose).presentationDetents([.medium, .large]) }
     }
 
     private var titolo: String { modello.sezione == .agenda ? Giorno.nome(modello.giorno) : modello.sezione.rawValue.maiuscola }

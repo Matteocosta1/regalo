@@ -8,11 +8,18 @@ import SwiftUI
 @Observable
 final class Penna: NSObject, PKCanvasViewDelegate {
     enum Strumento: Int { case penna, evidenzia, gomma, tastiera }
-    static let colori: [UIColor] = [UIColor(hex: 0x1B3A9C), UIColor(hex: 0x17181C), UIColor(hex: 0xCF2A20)]
+    /// I primi tre sono di tutti e due; il giallo è solo dell'evidenziatore.
+    static let colori: [UIColor] = [UIColor(hex: 0x1B3A9C), UIColor(hex: 0x17181C), UIColor(hex: 0xCF2A20), UIColor(hex: 0xF3C21B)]
+    static let nomi = ["Blu", "Nero", "Rosso", "Giallo"]
 
     private(set) var attiva = false
     private(set) var strumento: Strumento = .penna
-    private(set) var colore = 0
+    /// Penna ed evidenziatore ricordano ognuno il proprio colore.
+    private(set) var tinte: [Strumento: Int] = [.penna: 0, .evidenzia: 3]
+    /// L'ultimo che scriveva: è lui che cambia colore, anche se intanto si è presa la gomma.
+    private(set) var ultimo: Strumento = .penna
+    var colore: Int { tinte[ultimo] ?? 0 }
+    var tavolozza: [Int] { ultimo == .evidenzia ? [0, 1, 2, 3] : [0, 1, 2] }
     /// Una Pencil ha già scritto: da lì in poi il dito sfoglia sempre.
     private(set) var matita = false
 
@@ -72,8 +79,8 @@ final class Penna: NSObject, PKCanvasViewDelegate {
     }
 
     func scegli(colore c: Int) {
-        colore = c
-        if strumento != .penna { strumento = .penna }
+        if strumento != .penna, strumento != .evidenzia { strumento = ultimo }
+        tinte[strumento] = c
         applica()
         Tocco.lieve()
     }
@@ -90,10 +97,12 @@ final class Penna: NSObject, PKCanvasViewDelegate {
     }
 
     private func applica() {
+        if strumento == .penna || strumento == .evidenzia { ultimo = strumento }
         switch strumento {
-        case .gomma: tela.tool = PKEraserTool(.vector)
-        case .evidenzia: tela.tool = PKInkingTool(.marker, color: UIColor(hex: 0xF3C21B, 0.42), width: 17)
-        default: tela.tool = PKInkingTool(.pen, color: Self.colori[colore], width: 3.2)
+        // la gomma toglie solo dove passa, non tutto il tratto
+        case .gomma: tela.tool = PKEraserTool(.fixedWidthBitmap, width: 15)
+        case .evidenzia: tela.tool = PKInkingTool(.marker, color: Self.colori[tinte[.evidenzia] ?? 3].withAlphaComponent(0.4), width: 17)
+        default: tela.tool = PKInkingTool(.pen, color: Self.colori[tinte[.penna] ?? 0], width: 3.2)
         }
         tela.drawingPolicy = attiva && strumento != .tastiera && !matita ? .anyInput : .pencilOnly
         tocco.isEnabled = !attiva || strumento == .tastiera
@@ -161,14 +170,15 @@ struct BarraPenna: View {
             tasto(Dis.penna, "Penna", .penna)
             tasto(Dis.evidenzia, "Evidenziatore", .evidenzia)
             tasto(Dis.gomma, "Gomma", .gomma)
-            ForEach(0..<3, id: \.self) { i in
+            ForEach(penna.tavolozza, id: \.self) { i in
                 let c = Color(uiColor: Penna.colori[i])
                 Button { penna.scegli(colore: i) } label: {
                     Circle().fill(c).frame(width: 17, height: 17)
                         .overlay(Circle().inset(by: -3.2).stroke(c, lineWidth: 1.6).opacity(penna.colore == i ? 1 : 0))
                         .frame(maxWidth: 31, minHeight: 44).frame(maxWidth: .infinity)
                 }
-                .accessibilityLabel(["Blu", "Nero", "Rosso"][i])
+                .accessibilityLabel(Penna.nomi[i])
+                .accessibilityAddTraits(penna.colore == i ? .isSelected : [])
             }
             tasto(Dis.tastiera, "Tastiera", .tastiera)
             if let voce { semplice(Dis.microfono, "Voce", detta ? rosso : nil, voce) }

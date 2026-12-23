@@ -146,12 +146,16 @@ nonisolated enum Lettura {
         return p == p.uppercased() ? p.lowercased().maiuscola : p.maiuscola
     }
 
-    static func pdf(_ i: UIImage, nome: String) -> URL? {
+    static func pdf(_ i: UIImage, nome: String) -> URL? { pdf([i], nome: nome) }
+
+    static func pdf(_ fogli: [UIImage], nome: String) -> URL? {
         let a4 = CGRect(x: 0, y: 0, width: 595, height: 842)
         let d = UIGraphicsPDFRenderer(bounds: a4).pdfData { c in
-            c.beginPage()
-            let k = min((a4.width - 36) / i.size.width, (a4.height - 36) / i.size.height), m = CGSize(width: i.size.width * k, height: i.size.height * k)
-            i.draw(in: CGRect(x: (a4.width - m.width) / 2, y: (a4.height - m.height) / 2, width: m.width, height: m.height))
+            for i in fogli {
+                c.beginPage()
+                let k = min((a4.width - 36) / i.size.width, (a4.height - 36) / i.size.height), m = CGSize(width: i.size.width * k, height: i.size.height * k)
+                i.draw(in: CGRect(x: (a4.width - m.width) / 2, y: (a4.height - m.height) / 2, width: m.width, height: m.height))
+            }
         }
         let pulito = nome.components(separatedBy: CharacterSet.alphanumerics.union(.whitespaces).inverted).joined(separator: " ").trimmingCharacters(in: .whitespaces)
         let u = URL.temporaryDirectory.appendingPathComponent((pulito.isEmpty ? "Documento" : pulito) + ".pdf")

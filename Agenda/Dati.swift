@@ -224,6 +224,32 @@ final class Modello {
         }
     }
 
+    /// Cosa si manda quando si condivide l'appunto aperto: il testo se è scritto a tastiera,
+    /// la pagina intera se c'è scrittura a mano o una foto (un PDF se i fogli sono più di uno).
+    func daMandare(scala: CGFloat) -> [Any]? {
+        guard let (i, _) = appunto(nota) else { return nil }
+        let a = dati.appunti[i], conFoto = a.foto.map { f in dati.foto.contains { $0.id == f } } ?? false
+        if a.inchiostro.isEmpty, !conFoto {
+            let t = [a.titolo.pulita, a.testo.pulita].filter { !$0.isEmpty }.joined(separator: "\n\n")
+            if t.isEmpty { avvisi.mostra("L'appunto è vuoto"); return nil }
+            return [t]
+        }
+        let m = libroAppunti.misura
+        guard m.width > 50 else { return nil }
+        let fogli = max(Impagina.pagine(a.testo, largo: m.width - 74, alta: m.height, foto: conFoto).count, (a.inchiostro.keys.max() ?? 0) + 1)
+        let pagine: [UIImage] = (0..<fogli).compactMap { f in
+            let r = ImageRenderer(content: PaginaAppunto(modello: self, indice: i, foglio: f, misura: m, viva: false, scala: 3).frame(width: m.width, height: m.height)
+                .background(Color.foglio).environment(\.colorScheme, .light))
+            r.scale = 3
+            r.isOpaque = true
+            return r.uiImage
+        }
+        guard !pagine.isEmpty else { return nil }
+        let nome = a.titolo.pulita.isEmpty ? "Appunto" : a.titolo.pulita
+        if pagine.count > 1, let u = Lettura.pdf(pagine, nome: nome) { return [u] }
+        return pagine
+    }
+
     func elimina(_ f: FotoSalvata) {
         dati.foto.removeAll { $0.id == f.id }
         for i in dati.appunti.indices where dati.appunti[i].foto == f.id { dati.appunti[i].foto = nil }

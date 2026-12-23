@@ -276,9 +276,8 @@ struct Scrittura: View {
                     Verticale(carta: carta)
                     if m.dati.appunti.indices.contains(indice) {
                         VStack(alignment: .leading, spacing: 0) {
-                            TextField("TITOLO", text: $m.dati.appunti[indice].titolo)
+                            TextField("Titolo", text: $m.dati.appunti[indice].titolo)
                                 .font(Testo.corsivo(25))
-                                .textCase(.uppercase)
                                 .foregroundStyle(Color.blu)
                                 .focused($fuoco, equals: .titolo)
                                 .submitLabel(.next)
