@@ -50,6 +50,7 @@ struct Tasto: ButtonStyle {
             .foregroundStyle(k)
             .lineLimit(1)
             .minimumScaleFactor(0.8)
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.vertical, stretto ? 7 : 11)
             .padding(.horizontal, stretto ? 14 : 16)
             .frame(maxWidth: pieno ? .infinity : nil)
@@ -119,7 +120,8 @@ enum Schermo {
 
 /// La scheda che sale dal basso. Si chiude toccando fuori o trascinandola giù.
 struct OspiteScheda<T: Identifiable, C: View>: View {
-    @Binding var scheda: T?
+    let scheda: T?
+    let chiudi: () -> Void
     @ViewBuilder let contenuto: (T) -> C
 
     var body: some View {
@@ -132,13 +134,13 @@ struct OspiteScheda<T: Identifiable, C: View>: View {
                     Color(hex: 0x0A0E1E, 0.38)
                         .ignoresSafeArea()
                         .contentShape(Rectangle())
-                        .onTapGesture { scheda = nil }
+                        .onTapGesture(perform: chiudi)
                         .accessibilityLabel("Chiudi")
                         .accessibilityAddTraits(.isButton)
                         .transition(.opacity)
                 }
                 if let s = scheda {
-                    Pannello(massima: (g.size.height + sotto) * (tastiera ? 0.98 : 0.88), sotto: sotto, chiudi: { scheda = nil }) { contenuto(s) }
+                    Pannello(massima: (g.size.height + sotto) * (tastiera ? 0.98 : 0.88), sotto: sotto, chiudi: chiudi) { contenuto(s) }
                         .id(s.id)
                         .transition(.move(edge: .bottom))
                 }

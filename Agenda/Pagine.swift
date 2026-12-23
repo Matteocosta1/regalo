@@ -82,7 +82,6 @@ struct Taglio: View {
         .clipShape(UnevenRoundedRectangle(bottomTrailingRadius: 14, topTrailingRadius: 14))
         .shadow(color: Color(hex: 0x1E180A, 0.3), radius: 6, y: 5)
         .padding(EdgeInsets(top: 2, leading: 0, bottom: -1, trailing: -5))
-        .drawingGroup()
     }
 }
 
@@ -122,7 +121,7 @@ struct PaginaGiorno: View {
                 ForEach(lista) { i in
                     Button { modello.scheda = .impegno(i, nuovo: false) } label: { etichetta(i) }
                         .buttonStyle(Premi(scala: 0.96))
-                        .frame(maxWidth: lista.count > 1 && i.id != lista.last?.id ? 190 : nil, alignment: .leading)
+                        .frame(width: lista.count > 1 && i.id != lista.last?.id ? larga(i) : nil, alignment: .leading)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
@@ -137,6 +136,12 @@ struct PaginaGiorno: View {
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Ore \(h)")
         .overlay(alignment: .bottom) { if h < 20 { Carta.riga(carta).frame(height: 1).allowsHitTesting(false) } }
+    }
+
+    /// Se nella stessa ora ci sono due impegni, il primo occupa solo il suo spazio.
+    private func larga(_ i: Impegno) -> CGFloat {
+        func m(_ t: String, _ f: String, _ s: CGFloat) -> CGFloat { (t as NSString).size(withAttributes: [.font: UIFont(name: f, size: s) ?? .systemFont(ofSize: s)]).width }
+        return min(190, (m(i.ora, "BarlowCondensed-SemiBold", 15) + m(i.titolo, "Barlow-Medium", 14.5) + 30).rounded(.up))
     }
 
     private func etichetta(_ i: Impegno) -> some View {

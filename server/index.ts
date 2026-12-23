@@ -87,7 +87,7 @@ Deno.serve(async (req) => {
   try {
     if (cosa === "chiedi") {
       const d = await modello(app, {
-        max_tokens: 260, system: VOCE[app],
+        max_tokens: 260, system: VOCE[app], thinking: { type: "disabled" },   // risposta svelta: è una voce, non un tema
         messages: [{ role: "user", content: `<contesto>\n${String(c.contesto ?? "").slice(0, 6000)}\n</contesto>\n\nDomanda: ${String(c.domanda ?? "").slice(0, 600)}` }],
       });
       const testo = (d.content ?? []).filter((x: { type: string }) => x.type === "text").map((x: { text: string }) => x.text).join(" ").replace(/[*_#`]/g, "").trim();

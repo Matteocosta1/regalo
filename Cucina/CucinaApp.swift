@@ -16,6 +16,7 @@ struct Radice: View {
 
     var body: some View {
         @Bindable var m = modello
+        let _ = m.web
         ZStack {
             Color.ceramica.ignoresSafeArea()
             Interno(modello: m).ignoresSafeArea(.keyboard).accessibilityHidden(m.intro)
@@ -346,8 +347,8 @@ struct SchedeCucina: View {
     let modello: Cambusa
 
     var body: some View {
-        @Bindable var m = modello
-        OspiteScheda(scheda: $m.scheda) { s in
+        let m = modello
+        OspiteScheda(scheda: m.scheda, chiudi: { m.scheda = nil }) { s in
             switch s {
             case .piatto(let n): SchedaPiatto(modello: m, nome: n)
             case .prodotto(let p): SchedaProdotto(modello: m, prodotto: p)

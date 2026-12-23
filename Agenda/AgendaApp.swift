@@ -327,8 +327,8 @@ struct SchedeAgenda: View {
     let serratura: Serratura
 
     var body: some View {
-        @Bindable var m = modello
-        OspiteScheda(scheda: $m.scheda) { s in
+        let m = modello
+        OspiteScheda(scheda: m.scheda, chiudi: { m.scheda = nil }) { s in
             switch s {
             case .impegno(let i, let n): SchedaImpegno(modello: m, impegno: i, nuovo: n)
             case .persona(let p): SchedaPersona(modello: m, persona: p)
