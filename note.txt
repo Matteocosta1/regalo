@@ -1,0 +1,58 @@
+2026-12-23 23:39:15.435597+0000 0x6052     Default     0x0                  6581   0    Agenda: (Foundation) PROVA spia radice-due ObjectIdentifier(0x0000000100d11bf0): nessuna
+2026-12-23 23:39:15.435889+0000 0x6052     Default     0x0                  6581   0    Agenda: (Foundation) PROVA spia radice ObjectIdentifier(0x0000000100d11bf0): nessuna
+2026-12-23 23:39:15.436039+0000 0x6052     Default     0x0                  6581   0    Agenda: (Foundation) PROVA schede: nessuna
+2026-12-23 23:39:15.436167+0000 0x6052     Default     0x0                  6581   0    Agenda: (Foundation) PROVA ospite: vuoto
+2026-12-23 23:39:15.498909+0000 0x6052     Default     0x0                  6581   0    Agenda: (Foundation) PROVA spia interno ObjectIdentifier(0x0000000100d11bf0): nessuna
+2026-12-23 23:39:17.380774+0000 0x6052     Default     0x0                  6581   0    Agenda: (Foundation) PROVA prima
+2026-12-23 23:39:17.381033+0000 0x6052     Default     0x0                  6581   0    Agenda: (Foundation) PROVA dopo ObjectIdentifier(0x0000000100d11bf0) iC6974B18-FBA5-48B6-B4FF-11D54E750CDF
+2026-12-23 23:39:17.381405+0000 0x6052     Default     0x0                  6581   0    Agenda: (Foundation) PROVA spia radice ObjectIdentifier(0x0000000100d11bf0): iC6974B18-FBA5-48B6-B4FF-11D54E750CDF
+2026-12-23 23:39:17.381526+0000 0x6052     Default     0x0                  6581   0    Agenda: (Foundation) PROVA schede: iC6974B18-FBA5-48B6-B4FF-11D54E750CDF
+2026-12-23 23:39:17.381606+0000 0x6052     Default     0x0                  6581   0    Agenda: (Foundation) PROVA ospite: pieno
+2026-12-23 23:39:17.532920+0000 0x6052     Default     0x0                  6581   0    Agenda: (Foundation) PROVA spia interno ObjectIdentifier(0x0000000100d11bf0): iC6974B18-FBA5-48B6-B4FF-11D54E750CDF
+2026-12-23 23:39:17.533858+0000 0x6052     Default     0x0                  6581   0    Agenda: (Foundation) PROVA spia radice-due ObjectIdentifier(0x0000000100d11bf0): iC6974B18-FBA5-48B6-B4FF-11D54E750CDF
+2026-12-23 23:40:25.894174+0000 0x704d     Default     0x0                  7967   0    Agenda: (Foundation) PROVA spia radice-due ObjectIdentifier(0x000000010300be50): nessuna
+2026-12-23 23:40:25.894760+0000 0x704d     Default     0x0                  7967   0    Agenda: (Foundation) PROVA spia radice ObjectIdentifier(0x000000010300be50): nessuna
+2026-12-23 23:40:25.895018+0000 0x704d     Default     0x0                  7967   0    Agenda: (Foundation) PROVA schede: nessuna
+2026-12-23 23:40:25.895133+0000 0x704d     Default     0x0                  7967   0    Agenda: (Foundation) PROVA ospite: vuoto
+2026-12-23 23:40:26.043788+0000 0x704d     Default     0x0                  7967   0    Agenda: (Foundation) PROVA spia interno ObjectIdentifier(0x000000010300be50): nessuna
+2026-12-23 23:40:27.292604+0000 0x704d     Default     0x0                  7967   0    Agenda: (Foundation) PROVA prima
+2026-12-23 23:40:27.293018+0000 0x704d     Default     0x0                  7967   0    Agenda: (Foundation) PROVA dopo ObjectIdentifier(0x000000010300be50) iDC1E44B4-104A-4CA5-917F-A1A14043E807
+2026-12-23 23:40:27.294035+0000 0x704d     Default     0x0                  7967   0    Agenda: (Foundation) PROVA spia radice ObjectIdentifier(0x000000010300be50): iDC1E44B4-104A-4CA5-917F-A1A14043E807
+2026-12-23 23:40:27.295703+0000 0x704d     Default     0x0                  7967   0    Agenda: (Foundation) PROVA spia interno ObjectIdentifier(0x000000010300be50): iDC1E44B4-104A-4CA5-917F-A1A14043E807
+2026-12-23 23:40:27.299129+0000 0x704d     Default     0x0                  7967   0    Agenda: (Foundation) PROVA spia radice-due ObjectIdentifier(0x000000010300be50): iDC1E44B4-104A-4CA5-917F-A1A14043E807
+2026-12-23 23:40:50.904051+0000 0x7e42     Default     0x0                  9399   0    Agenda: (Foundation) PROVA spia radice-due ObjectIdentifier(0x00000001034094e0): nessuna
+2026-12-23 23:40:50.904535+0000 0x7e42     Default     0x0                  9399   0    Agenda: (Foundation) PROVA spia radice ObjectIdentifier(0x00000001034094e0): nessuna
+2026-12-23 23:40:50.904666+0000 0x7e42     Default     0x0                  9399   0    Agenda: (Foundation) PROVA schede: nessuna
+2026-12-23 23:40:50.904745+0000 0x7e42     Default     0x0                  9399   0    Agenda: (Foundation) PROVA ospite: vuoto
+2026-12-23 23:40:50.963933+0000 0x7e42     Default     0x0                  9399   0    Agenda: (Foundation) PROVA spia interno ObjectIdentifier(0x00000001034094e0): nessuna
+2026-12-23 23:40:52.355667+0000 0x7e42     Default     0x0                  9399   0    Agenda: (Foundation) PROVA prima
+2026-12-23 23:40:52.356146+0000 0x7e42     Default     0x0                  9399   0    Agenda: (Foundation) PROVA dopo ObjectIdentifier(0x00000001034094e0) p369802EB-E92F-4DF5-ACEE-7BE41A83681C
+2026-12-23 23:40:52.356691+0000 0x7e42     Default     0x0                  9399   0    Agenda: (Foundation) PROVA spia radice ObjectIdentifier(0x00000001034094e0): p369802EB-E92F-4DF5-ACEE-7BE41A83681C
+2026-12-23 23:40:52.356815+0000 0x7e42     Default     0x0                  9399   0    Agenda: (Foundation) PROVA schede: p369802EB-E92F-4DF5-ACEE-7BE41A83681C
+2026-12-23 23:40:52.356895+0000 0x7e42     Default     0x0                  9399   0    Agenda: (Foundation) PROVA ospite: pieno
+2026-12-23 23:40:52.396867+0000 0x7e42     Default     0x0                  9399   0    Agenda: (Foundation) PROVA spia interno ObjectIdentifier(0x00000001034094e0): p369802EB-E92F-4DF5-ACEE-7BE41A83681C
+2026-12-23 23:40:52.399321+0000 0x7e42     Default     0x0                  9399   0    Agenda: (Foundation) PROVA spia radice-due ObjectIdentifier(0x00000001034094e0): p369802EB-E92F-4DF5-ACEE-7BE41A83681C
+2026-12-23 23:41:10.006575+0000 0x8499     Default     0x0                  9985   0    Agenda: (Foundation) PROVA spia radice-due ObjectIdentifier(0x0000000104d0e450): nessuna
+2026-12-23 23:41:10.007273+0000 0x8499     Default     0x0                  9985   0    Agenda: (Foundation) PROVA spia radice ObjectIdentifier(0x0000000104d0e450): nessuna
+2026-12-23 23:41:10.007508+0000 0x8499     Default     0x0                  9985   0    Agenda: (Foundation) PROVA schede: nessuna
+2026-12-23 23:41:10.007602+0000 0x8499     Default     0x0                  9985   0    Agenda: (Foundation) PROVA ospite: vuoto
+2026-12-23 23:41:10.082027+0000 0x8499     Default     0x0                  9985   0    Agenda: (Foundation) PROVA spia interno ObjectIdentifier(0x0000000104d0e450): nessuna
+2026-12-23 23:41:11.344045+0000 0x8499     Default     0x0                  9985   0    Agenda: (Foundation) PROVA prima
+2026-12-23 23:41:11.344457+0000 0x8499     Default     0x0                  9985   0    Agenda: (Foundation) PROVA dopo ObjectIdentifier(0x0000000104d0e450) a
+2026-12-23 23:41:11.344921+0000 0x8499     Default     0x0                  9985   0    Agenda: (Foundation) PROVA spia radice ObjectIdentifier(0x0000000104d0e450): a
+2026-12-23 23:41:11.345054+0000 0x8499     Default     0x0                  9985   0    Agenda: (Foundation) PROVA schede: a
+2026-12-23 23:41:11.345175+0000 0x8499     Default     0x0                  9985   0    Agenda: (Foundation) PROVA ospite: pieno
+2026-12-23 23:41:11.653509+0000 0x8499     Default     0x0                  9985   0    Agenda: (Foundation) PROVA spia interno ObjectIdentifier(0x0000000104d0e450): a
+2026-12-23 23:41:11.654736+0000 0x8499     Default     0x0                  9985   0    Agenda: (Foundation) PROVA spia radice-due ObjectIdentifier(0x0000000104d0e450): a
+2026-12-23 23:41:27.643324+0000 0x8ad1     Default     0x0                  10597  0    Agenda: (Foundation) PROVA spia radice-due ObjectIdentifier(0x0000000102c0d420): nessuna
+2026-12-23 23:41:27.644000+0000 0x8ad1     Default     0x0                  10597  0    Agenda: (Foundation) PROVA spia radice ObjectIdentifier(0x0000000102c0d420): nessuna
+2026-12-23 23:41:27.644143+0000 0x8ad1     Default     0x0                  10597  0    Agenda: (Foundation) PROVA schede: nessuna
+2026-12-23 23:41:27.644252+0000 0x8ad1     Default     0x0                  10597  0    Agenda: (Foundation) PROVA ospite: vuoto
+2026-12-23 23:41:27.705221+0000 0x8ad1     Default     0x0                  10597  0    Agenda: (Foundation) PROVA spia interno ObjectIdentifier(0x0000000102c0d420): nessuna
+2026-12-23 23:41:28.987763+0000 0x8ad1     Default     0x0                  10597  0    Agenda: (Foundation) PROVA prima
+2026-12-23 23:41:28.988280+0000 0x8ad1     Default     0x0                  10597  0    Agenda: (Foundation) PROVA dopo ObjectIdentifier(0x0000000102c0d420) nc
+2026-12-23 23:41:28.988946+0000 0x8ad1     Default     0x0                  10597  0    Agenda: (Foundation) PROVA spia radice ObjectIdentifier(0x0000000102c0d420): nc
+2026-12-23 23:41:28.989089+0000 0x8ad1     Default     0x0                  10597  0    Agenda: (Foundation) PROVA schede: nc
+2026-12-23 23:41:28.989173+0000 0x8ad1     Default     0x0                  10597  0    Agenda: (Foundation) PROVA ospite: pieno
+2026-12-23 23:41:29.053480+0000 0x8ad1     Default     0x0                  10597  0    Agenda: (Foundation) PROVA spia interno ObjectIdentifier(0x0000000102c0d420): nc
+2026-12-23 23:41:29.054985+0000 0x8ad1     Default     0x0                  10597  0    Agenda: (Foundation) PROVA spia radice-due ObjectIdentifier(0x0000000102c0d420): nc
