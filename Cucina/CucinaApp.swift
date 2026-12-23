@@ -36,6 +36,7 @@ struct Radice: View {
             }
             if let f = m.visore { Visore(foto: f) { m.visore = nil }.ignoresSafeArea().zIndex(6) }
         }
+        .modifier(Schermo.Misura())
         .environment(\.tema, .cucina)
         .animation(.easeOut(duration: 0.22), value: m.camera)
         .sheet(item: $m.web) { Navigatore(url: $0.url, tinta: UIColor(Color.cobalto)).ignoresSafeArea() }

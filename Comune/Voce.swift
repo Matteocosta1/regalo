@@ -91,7 +91,7 @@ final class Ascolto {
     /// Volume della voce, da 0 a 1, per muovere le barre
     private(set) var livello: CGFloat = 0
 
-    @ObservationIgnored private let riconoscitore = SFSpeechRecognizer(locale: Locale(identifier: "it-IT"))
+    @ObservationIgnored private lazy var riconoscitore = SFSpeechRecognizer(locale: Locale(identifier: "it-IT"))
     @ObservationIgnored private var motore: AVAudioEngine?
     @ObservationIgnored private var richiesta: SFSpeechAudioBufferRecognitionRequest?
     @ObservationIgnored private var compito: SFSpeechRecognitionTask?

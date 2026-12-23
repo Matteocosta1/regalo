@@ -28,10 +28,12 @@ grep "^$APP " prove/scene.txt > /tmp/scene.txt
 if [ -s prove/solo.txt ]; then grep -Ew "$(tr '\n' '|' < prove/solo.txt | sed 's/|$//')" /tmp/scene.txt > /tmp/scelte.txt; mv /tmp/scelte.txt /tmp/scene.txt; fi
 while read -r a scena secondi; do
   xcrun simctl terminate "$ID" "$B" >/dev/null 2>&1 < /dev/null || true
-  xcrun simctl launch "$ID" "$B" -prova "$scena" >> esito/avvii.txt 2>&1 < /dev/null || true
+  rm -f /tmp/err.txt; xcrun simctl launch --stderr=/tmp/err.txt "$ID" "$B" -prova "$scena" >> esito/avvii.txt 2>&1 < /dev/null || true
   sleep "$secondi"
   xcrun simctl io "$ID" screenshot --type=png /tmp/s.png >/dev/null 2>&1 < /dev/null || true
   sips -s format jpeg -s formatOptions 82 -Z 1500 /tmp/s.png --out "esito/$scena.jpg" >/dev/null 2>&1 || true
+  # gli avvisi di SwiftUI (cicli, stati cambiati mentre disegna) escono qui
+  grep -avE "PROVA|^$" /tmp/err.txt 2>/dev/null | sed "s/^/$scena: /" | cut -c1-400 | sort -u >> esito/avvisi.txt || true
   if [ -s prove/solo.txt ]; then
     sample "$APP" 1 -file "esito/$scena-campione.txt" > /dev/null 2>&1 < /dev/null || true
     sleep 5; xcrun simctl io "$ID" screenshot --type=png /tmp/s.png >/dev/null 2>&1 < /dev/null || true

@@ -112,9 +112,20 @@ struct Interruttore: View {
 @MainActor
 enum Schermo {
     /// Lo spazio in basso della barretta di casa (0 sui telefoni col tasto).
+    /// Si misura una volta dalla radice: chiederlo alla finestra mentre SwiftUI disegna può bloccare l'aggiornamento della vista.
+    private static var misurato: CGFloat = 0
     static var sotto: CGFloat {
-        let w = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.windows.first }.first
-        return w?.safeAreaInsets.bottom ?? 0
+        #if DEBUG
+        if Prova.nome?.hasSuffix("-vecchio") == true { return UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.windows.first }.first?.safeAreaInsets.bottom ?? 0 }
+        #endif
+        return misurato
+    }
+
+    /// Da mettere sulla radice. Con la tastiera aperta il valore è molto più alto e non si prende.
+    struct Misura: ViewModifier {
+        func body(content: Content) -> some View {
+            content.background { Color.clear.onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { if $0 < 60 { Schermo.misurato = $0 } } }
+        }
     }
 }
 

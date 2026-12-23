@@ -52,6 +52,7 @@ struct Radice: View {
                 Visore(foto: f) { m.visore = nil }.ignoresSafeArea().zIndex(5)
             }
         }
+        .modifier(Schermo.Misura())
         .environment(\.tema, .agenda)
         .statusBarHidden(!m.aperta || m.visore != nil || m.camera != nil || m.mostrata != nil)
         .animation(.easeOut(duration: 0.22), value: m.camera != nil || m.mostrata != nil)
