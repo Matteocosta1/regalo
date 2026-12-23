@@ -1,0 +1,6 @@
+Agenda/AssistenteAgenda.swift:28:99: error: expression is 'async' but is not marked with 'await'
+Comune/Fotocamera.swift:179:26: error: call to main actor-isolated static method 'ridotta(_:lato:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+Comune/Libro.swift:491:18: error: cannot use optional chaining on non-optional value of type 'String'
+Comune/Libro.swift:491:20: error: value of type 'String' has no member 'isHidden'
+Comune/Voce.swift:128:79: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+Comune/Voce.swift:136:37: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]

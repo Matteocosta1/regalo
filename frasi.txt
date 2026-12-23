@@ -1,0 +1,7 @@
+Agenda/Frasario.swift:118:93: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+116 |     static func leggi(_ lista: [Impegno], _ nome: String) -> String {
+117 |         guard !lista.isEmpty else { return nome.maiuscola + " non ha impegni." }
+118 |         var s = nome.maiuscola + " ha " + (lista.count == 1 ? "un impegno" : "\(lista.count) impegni") + ": "
+    |                                                                                             `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+119 |             + lista.map { "alle \($0.ora.senzaZero) \($0.titolo.minuscolaIniziale)" }.joined(separator: ", ") + "."
+120 |         for (a, b) in zip(lista, lista.dropFirst()) where b.minuti - a.minuti < 45 {
