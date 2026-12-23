@@ -8,10 +8,6 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: prove-cucina
-  cancel-in-progress: true
-
 env:
   SENZA_FIRMA: CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
   APP: Cucina
@@ -20,6 +16,9 @@ jobs:
   prove:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[prove-cucina]')
     runs-on: macos-26
+    concurrency:
+      group: prove-cucina
+      cancel-in-progress: true
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4

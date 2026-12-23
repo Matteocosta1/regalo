@@ -8,10 +8,6 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: prove-agenda
-  cancel-in-progress: true
-
 env:
   SENZA_FIRMA: CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
   APP: Agenda
@@ -20,6 +16,9 @@ jobs:
   prove:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[prove-agenda]')
     runs-on: macos-26
+    concurrency:
+      group: prove-agenda
+      cancel-in-progress: true
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4

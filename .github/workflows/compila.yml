@@ -12,10 +12,6 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: compila-${{ github.ref }}
-  cancel-in-progress: true
-
 env:
   SENZA_FIRMA: CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
 
@@ -26,8 +22,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mac: [macos-26, xcode-27, macos-15]
+        mac: [macos-26, xcode-27]
     runs-on: ${{ matrix.mac }}
+    concurrency:
+      group: compila-${{ matrix.mac }}
+      cancel-in-progress: true
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4

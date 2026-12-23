@@ -1,0 +1,29 @@
+#!/bin/bash
+# Compila un'app per il simulatore e la prova con il dito (prove/tocchi/Tocchi.swift). Note e schermate in esito/.
+mkdir -p esito /tmp/tocchi && rm -f /tmp/tocchi/*
+ID=$(xcrun simctl list devices available | grep -E "iPhone 1[5-9]( Pro)? \(" | head -1 | grep -oE "[0-9A-F-]{36}")
+if [ -s prove/telefono.txt ]; then
+  read -r VERS MOD < prove/telefono.txt
+  RT=com.apple.CoreSimulator.SimRuntime.iOS-${VERS//./-}
+  if [ "$VERS" != 26 ]; then
+    xcrun simctl list runtimes | grep -q "$RT" || xcodebuild -downloadPlatform iOS -buildVersion "$VERS" 2>&1 | tail -3 >> esito/simulatori.txt
+  else RT=$(xcrun simctl list runtimes | grep -oE "com.apple.CoreSimulator.SimRuntime.iOS-26-[0-9]+" | tail -1); fi
+  NUOVO=$(xcrun simctl create Prova "com.apple.CoreSimulator.SimDeviceType.$MOD" "$RT" 2>> esito/simulatori.txt) && ID=$NUOVO
+fi
+echo "telefono: $(xcrun simctl list devices | grep "$ID")" >> esito/simulatori.txt
+(xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b) > /dev/null 2>&1 &
+xcodebuild -project Regalo.xcodeproj -scheme $APP -configuration Debug -sdk iphonesimulator -destination "id=$ID" -derivedDataPath /tmp/sim $SENZA_FIRMA build > sim.log 2>&1 || { grep -E "error:" sim.log | sort -u > esito/errori.txt; tail -30 sim.log >> esito/errori.txt; exit 0; }
+wait
+P=$(find /tmp/sim/Build/Products/Debug-iphonesimulator -maxdepth 1 -name "$APP.app")
+xcrun simctl install "$ID" "$P"
+xcrun simctl spawn "$ID" notifyutil -s com.apple.BiometricKit.enrollmentChanged 1; xcrun simctl spawn "$ID" notifyutil -p com.apple.BiometricKit.enrollmentChanged
+(while true; do xcrun simctl spawn "$ID" notifyutil -p com.apple.BiometricKit_Sim.pearl.match; sleep 2; done) > /dev/null 2>&1 &
+VOLTO=$!
+touch /tmp/inizio
+cd prove/tocchi && xcodebuild test -project Tocchi.xcodeproj -scheme Tocchi -destination "id=$ID" -derivedDataPath /tmp/dt -only-testing:Tocchi/${APP}Tocchi > ../../tocchi.log 2>&1; cd ../..
+kill $VOLTO 2>/dev/null || true
+grep -E "error:|Test Case|Executed|\*\* TEST" tocchi.log | tail -120 > esito/prove.txt
+tail -40 tocchi.log > esito/coda.txt
+cp /tmp/tocchi/note.txt esito/ 2>/dev/null || true
+for f in /tmp/tocchi/*.png; do sips -s format jpeg -s formatOptions 80 -Z 1300 "$f" --out "esito/$(basename "${f%.png}").jpg" > /dev/null 2>&1 || true; done
+find ~/Library/Logs/DiagnosticReports -name "*.ips" -newer /tmp/inizio -exec cp {} esito/ \; 2>/dev/null || true
