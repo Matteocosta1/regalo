@@ -271,6 +271,8 @@ struct Scrittura: View {
     var body: some View {
         @Bindable var m = modello
         let carta = modello.dati.scelte.carta
+        // la foto attaccata resta al suo posto anche mentre si scrive
+        let foto = m.dati.appunti.indices.contains(indice) ? m.dati.appunti[indice].foto.flatMap { f in m.dati.foto.first { $0.id == f } }.flatMap { Fototeca.mini($0.file, lato: 140) } : nil
         Foglio(carta: carta) {
             ScrollView {
                 ZStack(alignment: .topLeading) {
@@ -291,6 +293,7 @@ struct Scrittura: View {
                                 .lineSpacing(Impagina.passo - 19.8)
                                 .focused($fuoco, equals: .testo)
                                 .padding(.top, 14 + 5.6)
+                                .padding(.trailing, foto == nil ? 0 : 122)
                                 .frame(maxWidth: .infinity, alignment: .topLeading)
                             Color.clear.frame(height: 320).contentShape(Rectangle()).onTapGesture { fuoco = .testo }
                         }
@@ -298,6 +301,7 @@ struct Scrittura: View {
                         .padding(.leading, 58)
                         .padding(.trailing, 16)
                     }
+                    if let foto { FotoAttaccata(immagine: foto).padding(.top, 68).padding(.trailing, 18).frame(maxWidth: .infinity, alignment: .trailing).allowsHitTesting(false) }
                 }
             }
             .scrollIndicators(.hidden)

@@ -169,6 +169,14 @@ enum Pelle {
 
     struct Copertina: @unchecked Sendable { var pelle: UIImage; var cinghia: UIImage }
 
+    /// La stessa pelle, già dipinta e più leggera: si vede subito, finché non è pronta quella a piena risoluzione.
+    @MainActor private static var pronta: Copertina?
+    @MainActor static func attesa(_ m: CGSize) -> Copertina? {
+        guard anno == 2027, m.height > 0, abs(m.width / m.height - 402 / 874) < 0.02 else { return nil }
+        if pronta == nil { pronta = Copertina(pelle: Immagini.prendi("copertina-2027", "jpg"), cinghia: Immagini.prendi("cinghia-2027", "png")) }
+        return pronta
+    }
+
     /// Copertina e cinghia per questo schermo. La prima volta si dipingono, poi si rileggono.
     nonisolated static func copertina(_ m: CGSize, scala: CGFloat) async -> Copertina? {
         let anno = Pelle.anno

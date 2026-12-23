@@ -97,7 +97,18 @@ final class GestoSfoglio: UIGestureRecognizer {
         Tocco.prepara()
     }
 
+    /// Sfogliare vince su tutto quello che sta sulla pagina.
+    override func canBePrevented(by altro: UIGestureRecognizer) -> Bool {
+        #if DEBUG
+        Prova.nota("lo ferma \(type(of: altro)) \(altro.view.map { String(describing: type(of: $0)) } ?? "-")")
+        #endif
+        return false
+    }
+
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent) {
+        #if DEBUG
+        Prova.nota("mosso dito \(dito != nil) stato \(state.rawValue) x \(Int(touches.first?.location(in: view?.window).x ?? -1))")
+        #endif
         guard let t = dito, touches.contains(t) else { return }
         let p = t.location(in: view?.window)
         let nuovo = state == .possible

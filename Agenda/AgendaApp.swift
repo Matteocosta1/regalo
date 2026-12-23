@@ -43,11 +43,7 @@ struct Radice: View {
             if m.camera != nil || m.mostrata != nil {
                 VistaCamera(modello: m, inizio: m.camera, salvata: m.mostrata).transition(.opacity).zIndex(3)
             }
-            SchedeAgenda(modello: m, serratura: serratura, scheda: m.scheda).zIndex(4)
-            #if DEBUG
-            Spia(modello: m, nome: "radice").zIndex(9)
-            SpiaDue(modello: m, serratura: serratura, nome: "radice-due").zIndex(8)
-            #endif
+            SchedeAgenda(modello: m, serratura: serratura).zIndex(4)
             if let f = m.visore {
                 Visore(foto: f) { m.visore = nil }.ignoresSafeArea().zIndex(5)
             }
@@ -110,7 +106,7 @@ struct Radice: View {
         serratura.apri()
         if n == "sbloccata" { return }
         m.aperta = true
-        func poi(_ s: Double, _ f: @escaping @MainActor () -> Void) { Task { try? await Task.sleep(for: .seconds(s)); Prova.nota("prima"); f(); Prova.nota("dopo \(ObjectIdentifier(m)) \(m.scheda?.id ?? "-")") } }
+        func poi(_ s: Double, _ f: @escaping @MainActor () -> Void) { Task { try? await Task.sleep(for: .seconds(s)); f() } }
         switch n {
         case "sfoglio": poi(1.5) { m.libroGiorni.posa(0.36) }
         case "sfoglio2": poi(1.5) { m.libroGiorni.posa(0.68) }
@@ -175,9 +171,6 @@ struct Interno: View {
                 .zIndex(1)
                 barra(g.safeAreaInsets.bottom)
             }
-            #if DEBUG
-            .background { Spia(modello: m, nome: "interno") }
-            #endif
             .overlay(alignment: .bottom) { VistaAvviso(avvisi: m.avvisi).padding(.bottom, 86 + g.safeAreaInsets.bottom * 0.4) }
             .ignoresSafeArea(.container, edges: .bottom)
         }
@@ -329,38 +322,14 @@ struct Interno: View {
     }
 }
 
-#if DEBUG
-struct Spia: View {
-    let modello: Modello
-    let nome: String
-    var body: some View {
-        let _ = Prova.nota("spia \(nome) \(ObjectIdentifier(modello)): \(modello.scheda?.id ?? "nessuna")")
-        Color.clear.allowsHitTesting(false)
-    }
-}
-struct SpiaDue: View {
-    let modello: Modello
-    let serratura: Serratura
-    let nome: String
-    var body: some View {
-        let _ = Prova.nota("spia \(nome) \(ObjectIdentifier(modello)): \(modello.scheda?.id ?? "nessuna")")
-        Color.clear.allowsHitTesting(false)
-    }
-}
-#endif
-
 /// Le schede che salgono dal basso.
 struct SchedeAgenda: View {
     let modello: Modello
     let serratura: Serratura
-    let scheda: SchedaAgenda?
 
     var body: some View {
         let m = modello
-        #if DEBUG
-        let _ = Prova.nota("schede: \(scheda?.id ?? "nessuna")")
-        #endif
-        OspiteScheda(scheda: scheda, chiudi: { m.scheda = nil }) { s in
+        OspiteScheda(scheda: m.scheda, chiudi: { m.scheda = nil }) { s in
             switch s {
             case .impegno(let i, let n): SchedaImpegno(modello: m, impegno: i, nuovo: n)
             case .persona(let p): SchedaPersona(modello: m, persona: p)

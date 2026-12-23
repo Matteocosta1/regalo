@@ -173,8 +173,15 @@ final class AgendaTocchi: Base {
         vedi("sfoglio avanti", ce(app.staticTexts[data(1)]))
         trascina((0.15, 0.5), (0.85, 0.5))
         vedi("sfoglio indietro", ce(app.staticTexts[data(0)]))
-        trascina((0.3, 0.4), (0.9, 0.42))
-        vedi("ancora indietro", ce(app.staticTexts[data(-1)]))
+        if bottone("Salva").exists { foto("indietro-scheda"); punto(0.5, 0.12).tap(); dormi(1) }
+        trascina((0.45, 0.4), (0.95, 0.42))
+        foto("indietro")
+        vedi("ancora indietro", !app.staticTexts[data(0)].exists && !app.staticTexts[data(1)].exists)
+        if bottone("Salva").exists { punto(0.5, 0.12).tap(); dormi(1) }
+        punto(0.3, 0.6).press(forDuration: 0.05, thenDragTo: punto(0.95, 0.6), withVelocity: 500, thenHoldForDuration: 0.05)
+        dormi(1.5)
+        foto("indietro-piano")
+        if bottone("Salva").exists { punto(0.5, 0.12).tap(); dormi(1) }
         tocca(bottone("Oggi"), "Oggi")
         dormi(1)
         for _ in 0..<5 { punto(0.85, 0.5).press(forDuration: 0.01, thenDragTo: punto(0.2, 0.5), withVelocity: .fast, thenHoldForDuration: 0) }

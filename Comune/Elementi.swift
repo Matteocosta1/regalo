@@ -112,19 +112,13 @@ struct Interruttore: View {
 @MainActor
 enum Schermo {
     /// Lo spazio in basso della barretta di casa (0 sui telefoni col tasto).
-    /// Si misura una volta dalla radice: chiederlo alla finestra mentre SwiftUI disegna può bloccare l'aggiornamento della vista.
-    private static var misurato: CGFloat = 0
-    static var sotto: CGFloat {
-        #if DEBUG
-        if Prova.nome?.hasSuffix("-vecchio") == true { return UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.windows.first }.first?.safeAreaInsets.bottom ?? 0 }
-        #endif
-        return misurato
-    }
+    /// Si misura una volta dalla radice: chiederlo alla finestra mentre SwiftUI disegna blocca l'aggiornamento della vista (le schede non salivano più).
+    private(set) static var sotto: CGFloat = 0
 
     /// Da mettere sulla radice. Con la tastiera aperta il valore è molto più alto e non si prende.
     struct Misura: ViewModifier {
         func body(content: Content) -> some View {
-            content.background { Color.clear.onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { if $0 < 60 { Schermo.misurato = $0 } } }
+            content.background { Color.clear.onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { if $0 < 60 { Schermo.sotto = $0 } } }
         }
     }
 }
@@ -136,9 +130,6 @@ struct OspiteScheda<T: Identifiable, C: View>: View {
     @ViewBuilder let contenuto: (T) -> C
 
     var body: some View {
-        #if DEBUG
-        let _ = Prova.nota("ospite: \(scheda == nil ? "vuoto" : "pieno")")
-        #endif
         GeometryReader { g in
             // con la tastiera aperta il fondo è la tastiera, non il bordo del telefono
             let tastiera = g.safeAreaInsets.bottom > Schermo.sotto + 60, sotto = tastiera ? 0 : Schermo.sotto

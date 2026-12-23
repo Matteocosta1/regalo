@@ -1,4 +1,0 @@
-impegno
-persona
-assistente
-codice

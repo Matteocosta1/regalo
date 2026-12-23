@@ -154,9 +154,11 @@ final class CopertinaUI: UIView {
 
     func vesti(_ c: Pelle.Copertina?) {
         guard let c, vestita !== c.pelle else { return }
+        let prima = vestita == nil
         vestita = c.pelle
         CATransaction.begin()
         CATransaction.setAnimationDuration(0.35)
+        CATransaction.setDisableActions(prima)
         piatto.contents = c.pelle.cgImage
         cinghia.contents = c.cinghia.cgImage
         cinghia.isHidden = false
@@ -270,7 +272,7 @@ struct VistaCopertina: View {
         GeometryReader { g in
             let m = CGSize(width: g.size.width, height: g.size.height)
             ZStack(alignment: .bottom) {
-                CopertinaPelle(pelle: pelle, libera: serratura.stato == .libera) {
+                CopertinaPelle(pelle: pelle ?? Pelle.attesa(m), libera: serratura.stato == .libera) {
                     if modello.dati.scelte.saluto { Voce.comune.di(Giorno.saluto + ", " + modello.dati.scelte.nome + ".") }
                 } aperta: {
                     modello.aperta = true
