@@ -40,7 +40,12 @@ class Base: XCTestCase {
         try? XCUIScreen.main.screenshot().pngRepresentation.write(to: u)
     }
 
-    func bottone(_ s: String) -> XCUIElement { app.buttons[s].firstMatch }
+    /// Il bottone che si vede davvero, se ce n'è più d'uno con lo stesso nome.
+    func bottone(_ s: String) -> XCUIElement {
+        let q = app.buttons.matching(NSPredicate(format: "label == %@", s))
+        for i in 0..<min(q.count, 6) where q.element(boundBy: i).isHittable { return q.element(boundBy: i) }
+        return q.firstMatch
+    }
     func conTesto(_ s: String) -> XCUIElement { app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", s)).firstMatch }
     func bottoneCon(_ s: String) -> XCUIElement { app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", s)).firstMatch }
     func ce(_ e: XCUIElement, _ t: TimeInterval = 3) -> Bool { e.waitForExistence(timeout: t) }
@@ -54,6 +59,22 @@ class Base: XCTestCase {
         guard ce(e) else { vedi("trovato " + nome, false); return }
         if e.isHittable { e.tap() } else { e.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
         dormi(0.7)
+    }
+
+    func campo(_ s: String) -> XCUIElement {
+        let q = app.textFields.matching(NSPredicate(format: "placeholderValue == %@", s))
+        for i in 0..<min(q.count, 4) where q.element(boundBy: i).isHittable { return q.element(boundBy: i) }
+        return q.firstMatch
+    }
+
+    /// Tocca un campo e ci scrive; al primo uso il simulatore mostra una pagina di aiuto sulla tastiera.
+    func batti(_ e: XCUIElement, _ t: String) {
+        guard ce(e) else { vedi("campo per scrivere " + t.prefix(8), false); return }
+        e.tap()
+        dormi(0.8)
+        for n in ["Continue", "Continua"] where app.buttons[n].exists { app.buttons[n].tap(); dormi(0.5) }
+        e.typeText(t)
+        dormi(0.3)
     }
 
     func punto(_ x: CGFloat, _ y: CGFloat) -> XCUICoordinate { app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)) }
@@ -84,8 +105,11 @@ final class AgendaTocchi: Base {
         dormi(2)
         permessi()
         dormi(4)
-        trascina((0.92, 0.5), (0.08, 0.5))
-        if !ce(bottone("Nuovo"), 3) { trascina((0.92, 0.5), (0.08, 0.5)) }
+        for _ in 0..<6 {
+            if bottone("Nuovo").exists, bottone("Nuovo").isHittable { return }
+            trascina((0.92, 0.5), (0.08, 0.5))
+            dormi(1)
+        }
     }
 
     func test1AperturaEMemoria() {
@@ -93,14 +117,13 @@ final class AgendaTocchi: Base {
         foto("copertina")
         apriConVolto()
         foto("aperta")
-        vedi("Face ID e copertina che si apre", ce(bottone("Nuovo"), 4))
+        vedi("Face ID e copertina che si apre", ce(bottone("Nuovo"), 4) && bottone("Nuovo").isHittable)
         let nome = "Prova memoria"
         tocca(bottone("Nuovo"), "Nuovo")
         vedi("la scheda del nuovo impegno sale", ce(app.textFields.firstMatch))
         dormi(0.6)
         foto("nuovo-tastiera")
-        app.textFields.firstMatch.tap()
-        app.textFields.firstMatch.typeText(nome)
+        batti(app.textFields.firstMatch, nome)
         tocca(bottone("Salva"), "Salva")
         dormi(1.2)
         permessi()
@@ -131,8 +154,7 @@ final class AgendaTocchi: Base {
         vedi("toccando fuori la scheda si chiude", via(bottone("Elimina")))
         app.otherElements["Ore 9"].firstMatch.tap()
         vedi("tocco su un'ora vuota: nuovo impegno", ce(bottone("Salva")))
-        app.textFields.firstMatch.tap()
-        app.textFields.firstMatch.typeText("Dentista")
+        batti(app.textFields.firstMatch, "Dentista")
         foto("dentista")
         tocca(bottone("Salva"), "Salva")
         permessi()
@@ -151,6 +173,10 @@ final class AgendaTocchi: Base {
         vedi("sfoglio avanti", ce(app.staticTexts[data(1)]))
         trascina((0.15, 0.5), (0.85, 0.5))
         vedi("sfoglio indietro", ce(app.staticTexts[data(0)]))
+        trascina((0.3, 0.4), (0.9, 0.42))
+        vedi("ancora indietro", ce(app.staticTexts[data(-1)]))
+        tocca(bottone("Oggi"), "Oggi")
+        dormi(1)
         for _ in 0..<5 { punto(0.85, 0.5).press(forDuration: 0.01, thenDragTo: punto(0.2, 0.5), withVelocity: .fast, thenHoldForDuration: 0) }
         dormi(1.5)
         foto("cinque-pagine")
@@ -185,8 +211,9 @@ final class AgendaTocchi: Base {
         dormi(0.5)
         foto("scritto")
         vedi("si scrive nell'appunto", conTesto("prova").exists || (app.textViews.firstMatch.value as? String ?? "").contains("prova"))
-        if ce(bottone("Fine"), 1) { bottone("Fine").tap() } else { app.swipeDown() }
+        tocca(bottone("Fine"), "Fine della scrittura")
         dormi(1)
+        vedi("Fine chiude la tastiera", !app.keyboards.firstMatch.exists)
         foto("dopo-scrittura")
         tocca(bottone("Nuovo"), "Nuovo")
         dormi(1.4)
@@ -229,8 +256,7 @@ final class AgendaTocchi: Base {
         vedi("modifica del contatto", ce(bottone("Salva")))
         foto("modifica")
         tocca(bottone("Salva"), "Salva")
-        app.textFields.firstMatch.tap()
-        app.textFields.firstMatch.typeText("pier")
+        batti(app.textFields.firstMatch, "pier")
         dormi(1.2)
         foto("cerca")
         vedi("cerca trova Pier", bottoneCon("Pier").exists)
@@ -244,7 +270,7 @@ final class AgendaTocchi: Base {
         tocca(bottone("Cambia"), "Cambia")
         vedi("tastierino", ce(bottone("5")))
         foto("tastierino")
-        for _ in 0..<2 { for c in ["1", "2", "3", "4"] { bottone(c).tap() }; dormi(0.8) }
+        for _ in 0..<2 { for c in ["1", "2", "3", "4"] { tocca(bottone(c), "tasto " + c) }; dormi(0.8) }
         vedi("codice cambiato", ce(conTesto("Codice cambiato")))
         foto("codice-cambiato")
         if bottone("Annulla").exists { bottone("Annulla").tap() }
@@ -254,15 +280,13 @@ final class AgendaTocchi: Base {
         apri("giorno")
         tocca(bottone("Assistente"), "Assistente")
         vedi("assistente aperto", ce(bottone("Invia")))
-        app.textFields["Scrivi"].firstMatch.tap()
-        app.textFields["Scrivi"].firstMatch.typeText("Cosa ho domani?")
+        batti(campo("Scrivi"), "Cosa ho domani?")
         foto("domanda-tastiera")
         tocca(bottone("Invia"), "Invia")
         dormi(1.5)
         foto("risposta")
         vedi("risponde su domani", conTesto("ssicurazione mezzi").exists)
-        app.textFields["Scrivi"].firstMatch.tap()
-        app.textFields["Scrivi"].firstMatch.typeText("Segna venerdì alle 15 il notaio")
+        batti(campo("Scrivi"), "Segna venerdì alle 15 il notaio")
         tocca(bottone("Invia"), "Invia")
         dormi(1.5)
         foto("segna")
@@ -293,9 +317,7 @@ final class CucinaTocchi: Base {
         vedi("dal piatto si entra in cucina", ce(bottone("Spesa")) && bottone("Spesa").isHittable)
         tocca(bottone("Spesa"), "Spesa")
         dormi(0.8)
-        let c = app.textFields.matching(NSPredicate(format: "placeholderValue == 'Aggiungi'")).firstMatch
-        tocca(c, "campo Aggiungi")
-        c.typeText("Capperi\n")
+        batti(campo("Aggiungi"), "Capperi\n")
         dormi(1)
         foto("capperi")
         vedi("aggiunto alla spesa", ce(conTesto("Capperi")))
@@ -318,6 +340,7 @@ final class CucinaTocchi: Base {
         foto("piatto-scheda")
         tocca(bottone("Spesa"), "Spesa nella scheda")
         foto("manca-in-spesa")
+        vedi("quello che manca va nella spesa", via(bottone("Spesa"), 1) || !bottone("Spesa").isHittable)
         tocca(bottone("Apri ricetta"), "Apri ricetta")
         dormi(4)
         foto("web")
@@ -326,10 +349,8 @@ final class CucinaTocchi: Base {
 
     func test3Cerca() {
         apri("cucina")
-        let c = app.textFields.matching(NSPredicate(format: "placeholderValue == 'Cerca'")).firstMatch
-        tocca(c, "Cerca")
-        c.typeText("carbonara")
-        dormi(1)
+        batti(campo("Cerca"), "carbonara\n")
+        dormi(1.2)
         foto("cerca")
         vedi("cerca la carbonara", conTesto("arbonara").exists)
     }
@@ -367,10 +388,11 @@ final class CucinaTocchi: Base {
         punto(0.5, 0.08).tap()
         dormi(0.8)
         tocca(bottone("Aggiungi una ricetta"), "Aggiungi una ricetta")
-        let n = app.textFields.firstMatch
-        tocca(n, "Nome")
-        n.typeText("Caponata di Sara")
+        batti(app.textFields.firstMatch, "Caponata di Sara")
         foto("nuova-ricetta")
+        tocca(bottone("Fine"), "Fine sopra la tastiera")
+        dormi(0.8)
+        vedi("Salva si vede", bottone("Salva").isHittable)
         tocca(bottone("Salva"), "Salva")
         dormi(2)
         foto("salvata")

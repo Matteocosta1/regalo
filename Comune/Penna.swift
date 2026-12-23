@@ -1,3 +1,4 @@
+import CryptoKit
 import Observation
 import PencilKit
 import SwiftUI
@@ -24,7 +25,8 @@ final class Penna: NSObject, PKCanvasViewDelegate {
     private(set) var matita = false
 
     @ObservationIgnored let tela = PKCanvasView()
-    @ObservationIgnored private(set) var chiave: String?
+    /// La pagina che sta sulla tela: finché c'è, la pagina viva non disegna il suo inchiostro.
+    private(set) var chiave: String?
     @ObservationIgnored var cambiato: (String, PKDrawing) -> Void = { _, _ in }
     /// Tocco del dito sulla pagina quando la tela è lì solo per la Pencil
     @ObservationIgnored var toccata: (CGPoint) -> Void = { _ in }
@@ -58,7 +60,7 @@ final class Penna: NSObject, PKCanvasViewDelegate {
         tela.undoManager?.removeAllActions(withTarget: tela)
     }
 
-    func dimentica() { chiave = nil }
+    func dimentica() { if chiave != nil { chiave = nil } }
 
     func apri(_ s: Strumento? = nil) {
         if let s { strumento = s }
@@ -142,7 +144,8 @@ enum Inchiostro {
 
     static func immagine(_ d: Data?, largo: Double, misura: CGSize, scala: CGFloat) -> UIImage? {
         guard let d, misura.width > 0 else { return nil }
-        let k = "\(d.hashValue)-\(d.count)-\(Int(misura.width))x\(Int(misura.height))" as NSString
+        // Data.hashValue guarda solo i primi byte: per non confondere due disegni serve l'impronta intera
+        let k = "\(Insecure.MD5.hash(data: d).map { String($0, radix: 16) }.joined())-\(Int(misura.width))x\(Int(misura.height))" as NSString
         if let i = memoria.object(forKey: k) { return i }
         let p = disegno(d, largo: largo, su: misura.width)
         guard !p.strokes.isEmpty else { return nil }

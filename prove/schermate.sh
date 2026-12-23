@@ -41,6 +41,7 @@ while read -r a scena secondi; do
   fi
 done < /tmp/scene.txt
 kill $LOG 2>/dev/null || true
+C=$(xcrun simctl get_app_container "$ID" "$B" data 2>/dev/null); for f in "$C"/Library/Caches/pelle3*; do [ -f "$f" ] && sips -s format png "$f" --out "esito/$(basename "$f" .heic).png" > /dev/null 2>&1; done || true
 grep -a "PROVA" esito/registro.txt > esito/note.txt || true
 tail -c 40000 esito/registro.txt > /tmp/r.txt; mv /tmp/r.txt esito/registro.txt
 find ~/Library/Logs/DiagnosticReports -name "*.ips" -newer /tmp/inizio -exec cp {} esito/ \; 2>/dev/null || true

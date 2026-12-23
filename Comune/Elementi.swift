@@ -154,7 +154,7 @@ struct OspiteScheda<T: Identifiable, C: View>: View {
                         .transition(.opacity)
                 }
                 if let s = scheda {
-                    Pannello(massima: (g.size.height + sotto) * (tastiera ? 0.98 : 0.88), sotto: sotto, chiudi: chiudi) { contenuto(s) }
+                    Pannello(massima: (g.size.height + sotto) * (tastiera ? 0.98 : 0.88), sotto: sotto, tastiera: tastiera, chiudi: chiudi) { contenuto(s) }
                         .id(s.id)
                         .transition(.move(edge: .bottom))
                 }
@@ -169,6 +169,7 @@ struct OspiteScheda<T: Identifiable, C: View>: View {
 private struct Pannello<C: View>: View {
     let massima: CGFloat
     let sotto: CGFloat
+    let tastiera: Bool
     let chiudi: () -> Void
     @ViewBuilder let contenuto: () -> C
     @Environment(\.tema) private var tema
@@ -194,6 +195,15 @@ private struct Pannello<C: View>: View {
             .scrollDismissesKeyboard(.interactively)
             .frame(height: max(40, min(alta, spazio)))
             Color.clear.frame(height: sotto)
+        }
+        .overlay(alignment: .bottomTrailing) {
+            // la scheda è più lunga dello spazio sopra la tastiera: un tasto la abbassa
+            if tastiera, alta > spazio {
+                Button("Fine") { UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil) }
+                    .font(tema.forte(15)).foregroundStyle(tema.tinta).padding(.horizontal, 16).frame(height: 38)
+                    .background(tema.fondo, in: Capsule()).overlay(Capsule().strokeBorder(tema.tinta, lineWidth: 1.6))
+                    .buttonStyle(Premi()).padding(12)
+            }
         }
         .foregroundStyle(tema.inchiostro)
         .background(tema.fondo)

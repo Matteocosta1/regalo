@@ -129,6 +129,8 @@ final class Modello {
     /// Quello che la barra della penna chiede alla pagina degli appunti
     enum Richiesta { case penna, tastiera, titolo, fine }
     var richiesta: Richiesta?
+    /// Si sta scrivendo con la tastiera in un appunto
+    var scrivendo = false
 
     @ObservationIgnored let avvisi = Avvisi()
     @ObservationIgnored let penna = Penna()

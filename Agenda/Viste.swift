@@ -120,7 +120,7 @@ struct VistaAppunti: View {
             .animation(.spring(duration: 0.26, bounce: 0.3), value: conMatita)
         }
         .onAppear(perform: collega)
-        .onDisappear { chiudiPenna() }
+        .onDisappear { chiudiPenna(); modello.scrivendo = false }
         .onChange(of: modello.penna.attiva) { _, si in if !si { chiudiPenna() } }
         .onChange(of: modello.richiesta) { _, r in
             guard let r else { return }
@@ -244,11 +244,13 @@ struct VistaAppunti: View {
         guard modello.appunto(modello.nota) != nil else { return }
         if modello.penna.attiva { modello.penna.chiudi() }
         scrive = r
+        modello.scrivendo = true
     }
 
     private func finisci() {
         guard scrive != nil else { return }
         scrive = nil
+        modello.scrivendo = false
         if let (i, _) = modello.appunto(modello.nota) {
             // il testo può essersi allungato o accorciato: si resta su una pagina che esiste
             let a = modello.dati.appunti[i]

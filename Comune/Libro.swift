@@ -87,6 +87,9 @@ final class GestoSfoglio: UIGestureRecognizer {
             touches.forEach { ignore($0, for: event) }
             return
         }
+        #if DEBUG
+        Prova.nota("tocco a \(Int(t.location(in: view?.window).x)),\(Int(t.location(in: view?.window).y))")
+        #endif
         if salta(t) { state = .failed; return }
         dito = t
         da = t.location(in: view?.window)
@@ -104,7 +107,11 @@ final class GestoSfoglio: UIGestureRecognizer {
                 if abs(dy) > tolleranza { state = .failed }
                 return
             }
-            guard inizia(dx < 0 ? 1 : -1) else { state = .failed; return }
+            let parte = inizia(dx < 0 ? 1 : -1)
+            #if DEBUG
+            Prova.nota("sfoglio dx \(Int(dx)) dy \(Int(dy)) parte \(parte)")
+            #endif
+            guard parte else { state = .failed; return }
             via = da.x + (dx < 0 ? -soglia : soglia)
         }
         for c in event.coalescedTouches(for: t) ?? [t] { storia.append((c.timestamp, c.location(in: view?.window).x)) }
@@ -119,6 +126,9 @@ final class GestoSfoglio: UIGestureRecognizer {
         let x = t.location(in: view?.window).x
         var v: CGFloat = 0
         if let a = storia.first, t.timestamp - a.0 > 0.004 { v = (x - a.1) / CGFloat(t.timestamp - a.0) }
+        #if DEBUG
+        Prova.nota("sfoglio finito v \(Int(v)) annullato \(annullato)")
+        #endif
         finisce(v, annullato)
         state = annullato ? .cancelled : .ended
     }

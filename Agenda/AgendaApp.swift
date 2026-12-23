@@ -203,9 +203,9 @@ struct Interno: View {
             .transition(.opacity)
             .animation(.easeOut(duration: 0.22), value: m.giorno)
             .frame(maxWidth: .infinity, alignment: .leading)
-            if m.penna.attiva {
+            if m.penna.attiva || m.scrivendo {
                 Button("Fine") {
-                    withAnimation(.easeOut(duration: 0.26)) { m.penna.chiudi() }
+                    if m.scrivendo { m.richiesta = .fine } else { withAnimation(.easeOut(duration: 0.26)) { m.penna.chiudi() } }
                 }
                 .font(Testo.forte(15)).foregroundStyle(Color.blu).padding(.horizontal, 15).frame(height: 37).overlay(Capsule().strokeBorder(Color.blu, lineWidth: 1.6))
                 .buttonStyle(Premi())

@@ -19,9 +19,12 @@ xcrun simctl install "$ID" "$P"
 xcrun simctl spawn "$ID" notifyutil -s com.apple.BiometricKit.enrollmentChanged 1; xcrun simctl spawn "$ID" notifyutil -p com.apple.BiometricKit.enrollmentChanged
 (while true; do xcrun simctl spawn "$ID" notifyutil -p com.apple.BiometricKit_Sim.pearl.match; sleep 2; done) > /dev/null 2>&1 &
 VOLTO=$!
+xcrun simctl spawn "$ID" log stream --level default --predicate "process == \"$APP\" AND eventMessage CONTAINS \"PROVA\"" > /tmp/registro.txt 2>&1 &
+LOG=$!
 touch /tmp/inizio
 cd prove/tocchi && xcodebuild test -project Tocchi.xcodeproj -scheme Tocchi -destination "id=$ID" -derivedDataPath /tmp/dt -only-testing:Tocchi/${APP}Tocchi > ../../tocchi.log 2>&1; cd ../..
-kill $VOLTO 2>/dev/null || true
+kill $VOLTO $LOG 2>/dev/null || true
+sed "s/^\(.\{23\}\).*PROVA/\1/" /tmp/registro.txt | tail -400 > esito/registro.txt
 grep -E "error:|Test Case|Executed|\*\* TEST" tocchi.log | tail -120 > esito/prove.txt
 tail -40 tocchi.log > esito/coda.txt
 cp /tmp/tocchi/note.txt esito/ 2>/dev/null || true
