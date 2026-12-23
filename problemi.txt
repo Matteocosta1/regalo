@@ -1,0 +1,1 @@
+Cucina/VistaCamera.swift:211:58: error: ambiguous use of operator '-'
