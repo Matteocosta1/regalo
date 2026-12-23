@@ -73,6 +73,10 @@ final class GestoSfoglio: UIGestureRecognizer {
     var inizia: (Int) -> Bool = { _ in true }
     var muove: (CGFloat) -> Void = { _ in }
     var finisce: (CGFloat, Bool) -> Void = { _, _ in }
+    /// Quanti punti servono per partire, e quanto il gesto deve essere orizzontale
+    var soglia: CGFloat = 5
+    var rapporto: CGFloat = 0.6
+    var tolleranza: CGFloat = 24
     private weak var dito: UITouch?
     private var da = CGPoint.zero
     private var via: CGFloat = 0
@@ -96,12 +100,12 @@ final class GestoSfoglio: UIGestureRecognizer {
         let nuovo = state == .possible
         if nuovo {
             let dx = p.x - da.x, dy = p.y - da.y
-            guard abs(dx) >= 5, abs(dx) >= abs(dy) * 0.6 else {
-                if abs(dy) > 24 { state = .failed }
+            guard abs(dx) >= soglia, abs(dx) >= abs(dy) * rapporto else {
+                if abs(dy) > tolleranza { state = .failed }
                 return
             }
             guard inizia(dx < 0 ? 1 : -1) else { state = .failed; return }
-            via = da.x + (dx < 0 ? -5 : 5)
+            via = da.x + (dx < 0 ? -soglia : soglia)
         }
         for c in event.coalescedTouches(for: t) ?? [t] { storia.append((c.timestamp, c.location(in: view?.window).x)) }
         while storia.count > 2, t.timestamp - storia[0].0 > 0.08 { storia.removeFirst() }

@@ -21,12 +21,13 @@ enum Servizio {
         var frase: String
     }
 
-    struct Frigo: Decodable { var prodotti: [String] }
+    struct Cosa: Decodable { var nome: String; var x: Double; var y: Double }
+    struct Contenuto: Decodable { var prodotti: [Cosa] }
     struct Testo: Decodable { var testo: String }
 
     static func riconosci(_ i: UIImage) async throws -> Oggetto { try await chiama("riconosci", immagine: i) }
-    static func frigo(_ i: UIImage) async throws -> [String] {
-        let f: Frigo = try await chiama("frigo", immagine: i)
+    static func frigo(_ i: UIImage) async throws -> [Cosa] {
+        let f: Contenuto = try await chiama("frigo", immagine: i)
         return f.prodotti
     }
     static func trascrivi(_ i: UIImage) async throws -> String {
