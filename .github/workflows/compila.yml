@@ -22,7 +22,12 @@ env:
 jobs:
   compila:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[compila]')
-    runs-on: xcode-27
+    # due Mac: Xcode 26 e Xcode 27. L'app deve essere pulita su tutti e due.
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-26, xcode-27]
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -47,16 +52,17 @@ jobs:
       - name: Salva l'esito
         if: always()
         run: |
-          cp -R esito /tmp/esito && cd /tmp/esito && git init -q -b esito && git add -A
+          R=esito-${{ matrix.mac }}
+          cp -R esito /tmp/esito && cd /tmp/esito && git init -q -b "$R" && git add -A
           git -c user.name=compila -c user.email=compila@users.noreply.github.com commit -qm "Esito di ${GITHUB_SHA::7}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" esito
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" "$R"
       - name: Verdetto
         run: |
           ! grep -q "BUILD FAILED" esito/riassunto.txt && [ ! -s esito/problemi.txt ]
 
   prove:
     if: contains(github.event.head_commit.message, '[prove')
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 60
     strategy:
       fail-fast: false
