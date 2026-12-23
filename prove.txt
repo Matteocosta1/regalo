@@ -1,0 +1,25 @@
+Test Case '-[Tocchi.AgendaTocchi test1AperturaEMemoria]' started.
+Test Case '-[Tocchi.AgendaTocchi test1AperturaEMemoria]' passed (77.255 seconds).
+Test Case '-[Tocchi.AgendaTocchi test2Impegni]' started.
+Test Case '-[Tocchi.AgendaTocchi test2Impegni]' passed (29.586 seconds).
+Test Case '-[Tocchi.AgendaTocchi test3Sfoglio]' started.
+/Users/runner/work/regalo/regalo/prove/tocchi/Tocchi.swift:35: error: -[Tocchi.AgendaTocchi test3Sfoglio] : XCTAssertTrue failed - sfoglio indietro
+/Users/runner/work/regalo/regalo/prove/tocchi/Tocchi.swift:35: error: -[Tocchi.AgendaTocchi test3Sfoglio] : XCTAssertTrue failed - ancora indietro
+/Users/runner/work/regalo/regalo/prove/tocchi/Tocchi.swift:35: error: -[Tocchi.AgendaTocchi test3Sfoglio] : XCTAssertTrue failed - cinque sfogli di fila
+Test Case '-[Tocchi.AgendaTocchi test3Sfoglio]' failed (47.503 seconds).
+Test Case '-[Tocchi.AgendaTocchi test4Appunti]' started.
+Test Case '-[Tocchi.AgendaTocchi test4Appunti]' passed (39.412 seconds).
+Test Case '-[Tocchi.AgendaTocchi test5Penna]' started.
+Test Case '-[Tocchi.AgendaTocchi test5Penna]' passed (32.995 seconds).
+Test Case '-[Tocchi.AgendaTocchi test6Rubrica]' started.
+Test Case '-[Tocchi.AgendaTocchi test6Rubrica]' passed (26.552 seconds).
+Test Case '-[Tocchi.AgendaTocchi test7Impostazioni]' started.
+Test Case '-[Tocchi.AgendaTocchi test7Impostazioni]' passed (37.412 seconds).
+Test Case '-[Tocchi.AgendaTocchi test8Assistente]' started.
+Test Case '-[Tocchi.AgendaTocchi test8Assistente]' passed (30.552 seconds).
+Test Case '-[Tocchi.AgendaTocchi test9Foto]' started.
+Test Case '-[Tocchi.AgendaTocchi test9Foto]' passed (11.847 seconds).
+	 Executed 9 tests, with 3 failures (0 unexpected) in 333.113 (333.122) seconds
+	 Executed 9 tests, with 3 failures (0 unexpected) in 333.113 (333.123) seconds
+	 Executed 9 tests, with 3 failures (0 unexpected) in 333.113 (333.125) seconds
+** TEST FAILED **

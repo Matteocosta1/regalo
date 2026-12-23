@@ -1,0 +1,188 @@
+getpwuid_r did not find a match for uid 501
+Filtering the log data ""
+Timestamp                       Thread     Type        Activity             PID    TTL  
+2026-12-23 23:35:30.246 spia radice-due ObjectIdentifier(0x0000000101086520): nessuna
+2026-12-23 23:35:30.247 spia radice ObjectIdentifier(0x0000000101086520): nessuna
+2026-12-23 23:35:30.253 schede: nessuna
+2026-12-23 23:35:30.254 ospite: vuoto
+2026-12-23 23:35:30.383 spia interno ObjectIdentifier(0x0000000101086520): nessuna
+2026-12-23 23:35:42.205 tocco a 370,437
+2026-12-23 23:35:42.240 sfoglio dx -9 dy 0 parte false
+2026-12-23 23:35:45.474 tocco a 370,437
+2026-12-23 23:35:45.539 sfoglio dx -9 dy 0 parte true
+2026-12-23 23:35:45.989 sfoglio finito v -385 annullato false
+2026-12-23 23:35:52.701 spia radice ObjectIdentifier(0x0000000101086520): iC633C9C3-CD45-4C8E-AF8B-377AEFF3A039
+2026-12-23 23:35:52.701 schede: iC633C9C3-CD45-4C8E-AF8B-377AEFF3A039
+2026-12-23 23:35:52.701 ospite: pieno
+2026-12-23 23:35:53.038 spia interno ObjectIdentifier(0x0000000101086520): iC633C9C3-CD45-4C8E-AF8B-377AEFF3A039
+2026-12-23 23:35:53.041 spia radice-due ObjectIdentifier(0x0000000101086520): iC633C9C3-CD45-4C8E-AF8B-377AEFF3A039
+2026-12-23 23:36:03.919 spia radice ObjectIdentifier(0x0000000101086520): nessuna
+2026-12-23 23:36:03.919 schede: nessuna
+2026-12-23 23:36:03.919 ospite: vuoto
+2026-12-23 23:36:03.928 spia interno ObjectIdentifier(0x0000000101086520): nessuna
+2026-12-23 23:36:03.932 spia radice-due ObjectIdentifier(0x0000000101086520): nessuna
+2026-12-23 23:36:12.353 spia radice-due ObjectIdentifier(0x0000000102913f50): nessuna
+2026-12-23 23:36:12.353 spia radice ObjectIdentifier(0x0000000102913f50): nessuna
+2026-12-23 23:36:12.354 schede: nessuna
+2026-12-23 23:36:12.354 ospite: vuoto
+2026-12-23 23:36:12.425 spia interno ObjectIdentifier(0x0000000102913f50): nessuna
+2026-12-23 23:36:22.079 tocco a 370,437
+2026-12-23 23:36:22.106 sfoglio dx -9 dy 0 parte true
+2026-12-23 23:36:22.573 sfoglio finito v -384 annullato false
+2026-12-23 23:36:28.455 tocco a 133,272
+2026-12-23 23:36:28.497 spia radice ObjectIdentifier(0x0000000102913f50): iC633C9C3-CD45-4C8E-AF8B-377AEFF3A039
+2026-12-23 23:36:28.498 schede: iC633C9C3-CD45-4C8E-AF8B-377AEFF3A039
+2026-12-23 23:36:28.498 ospite: pieno
+2026-12-23 23:36:28.738 spia interno ObjectIdentifier(0x0000000102913f50): iC633C9C3-CD45-4C8E-AF8B-377AEFF3A039
+2026-12-23 23:36:28.741 spia radice-due ObjectIdentifier(0x0000000102913f50): iC633C9C3-CD45-4C8E-AF8B-377AEFF3A039
+2026-12-23 23:36:31.107 spia radice ObjectIdentifier(0x0000000102913f50): nessuna
+2026-12-23 23:36:31.108 schede: nessuna
+2026-12-23 23:36:31.108 ospite: vuoto
+2026-12-23 23:36:31.120 spia interno ObjectIdentifier(0x0000000102913f50): nessuna
+2026-12-23 23:36:31.128 spia radice-due ObjectIdentifier(0x0000000102913f50): nessuna
+2026-12-23 23:36:33.524 spia radice ObjectIdentifier(0x0000000102913f50): nessuna
+2026-12-23 23:36:33.525 spia interno ObjectIdentifier(0x0000000102913f50): nessuna
+2026-12-23 23:36:33.528 spia radice-due ObjectIdentifier(0x0000000102913f50): nessuna
+2026-12-23 23:36:40.430 spia radice-due ObjectIdentifier(0x0000000103319820): nessuna
+2026-12-23 23:36:40.431 spia radice ObjectIdentifier(0x0000000103319820): nessuna
+2026-12-23 23:36:40.431 schede: nessuna
+2026-12-23 23:36:40.431 ospite: vuoto
+2026-12-23 23:36:40.527 spia interno ObjectIdentifier(0x0000000103319820): nessuna
+2026-12-23 23:36:46.325 tocco a 173,566
+2026-12-23 23:36:46.377 spia radice ObjectIdentifier(0x0000000103319820): iDB546024-786C-4969-9B48-0366D16CAE10
+2026-12-23 23:36:46.378 schede: iDB546024-786C-4969-9B48-0366D16CAE10
+2026-12-23 23:36:46.378 ospite: pieno
+2026-12-23 23:36:46.633 spia interno ObjectIdentifier(0x0000000103319820): iDB546024-786C-4969-9B48-0366D16CAE10
+2026-12-23 23:36:46.637 spia radice-due ObjectIdentifier(0x0000000103319820): iDB546024-786C-4969-9B48-0366D16CAE10
+2026-12-23 23:36:49.444 spia radice ObjectIdentifier(0x0000000103319820): nessuna
+2026-12-23 23:36:49.444 schede: nessuna
+2026-12-23 23:36:49.444 ospite: vuoto
+2026-12-23 23:36:49.452 spia interno ObjectIdentifier(0x0000000103319820): nessuna
+2026-12-23 23:36:49.455 spia radice-due ObjectIdentifier(0x0000000103319820): nessuna
+2026-12-23 23:36:50.097 tocco a 196,272
+2026-12-23 23:36:50.176 spia radice ObjectIdentifier(0x0000000103319820): i7C161EF7-919B-44CC-B4CA-7254F3F3D282
+2026-12-23 23:36:50.177 schede: i7C161EF7-919B-44CC-B4CA-7254F3F3D282
+2026-12-23 23:36:50.177 ospite: pieno
+2026-12-23 23:36:50.262 spia interno ObjectIdentifier(0x0000000103319820): i7C161EF7-919B-44CC-B4CA-7254F3F3D282
+2026-12-23 23:36:50.263 spia radice-due ObjectIdentifier(0x0000000103319820): i7C161EF7-919B-44CC-B4CA-7254F3F3D282
+2026-12-23 23:36:58.484 spia radice ObjectIdentifier(0x0000000103319820): nessuna
+2026-12-23 23:36:58.484 schede: nessuna
+2026-12-23 23:36:58.485 ospite: vuoto
+2026-12-23 23:36:58.499 spia interno ObjectIdentifier(0x0000000103319820): nessuna
+2026-12-23 23:36:58.513 spia radice-due ObjectIdentifier(0x0000000103319820): nessuna
+2026-12-23 23:37:02.909 spia radice ObjectIdentifier(0x0000000103319820): i82FB88EF-97E3-44F5-A597-724F0B94EA4A
+2026-12-23 23:37:02.909 schede: i82FB88EF-97E3-44F5-A597-724F0B94EA4A
+2026-12-23 23:37:02.909 ospite: pieno
+2026-12-23 23:37:02.967 spia interno ObjectIdentifier(0x0000000103319820): i82FB88EF-97E3-44F5-A597-724F0B94EA4A
+2026-12-23 23:37:02.969 spia radice-due ObjectIdentifier(0x0000000103319820): i82FB88EF-97E3-44F5-A597-724F0B94EA4A
+2026-12-23 23:37:04.625 spia radice ObjectIdentifier(0x0000000103319820): nessuna
+2026-12-23 23:37:04.625 schede: nessuna
+2026-12-23 23:37:04.626 ospite: vuoto
+2026-12-23 23:37:04.635 spia interno ObjectIdentifier(0x0000000103319820): nessuna
+2026-12-23 23:37:04.639 spia radice-due ObjectIdentifier(0x0000000103319820): nessuna
+2026-12-23 23:37:09.266 spia radice-due ObjectIdentifier(0x0000000101204290): nessuna
+2026-12-23 23:37:09.267 spia radice ObjectIdentifier(0x0000000101204290): nessuna
+2026-12-23 23:37:09.267 schede: nessuna
+2026-12-23 23:37:09.267 ospite: vuoto
+2026-12-23 23:37:09.365 spia interno ObjectIdentifier(0x0000000101204290): nessuna
+2026-12-23 23:37:14.920 tocco a 341,437
+2026-12-23 23:37:14.963 sfoglio dx -9 dy 0 parte true
+2026-12-23 23:37:15.341 sfoglio finito v -479 annullato false
+2026-12-23 23:37:17.966 tocco a 60,437
+2026-12-23 23:37:18.376 spia radice ObjectIdentifier(0x0000000101204290): i2CF24219-37BC-4D76-98AA-40C37C2BA901
+2026-12-23 23:37:18.376 schede: i2CF24219-37BC-4D76-98AA-40C37C2BA901
+2026-12-23 23:37:18.377 ospite: pieno
+2026-12-23 23:37:18.552 spia interno ObjectIdentifier(0x0000000101204290): i2CF24219-37BC-4D76-98AA-40C37C2BA901
+2026-12-23 23:37:18.555 spia radice-due ObjectIdentifier(0x0000000101204290): i2CF24219-37BC-4D76-98AA-40C37C2BA901
+2026-12-23 23:37:30.275 spia radice ObjectIdentifier(0x0000000101204290): nessuna
+2026-12-23 23:37:30.275 schede: nessuna
+2026-12-23 23:37:30.275 ospite: vuoto
+2026-12-23 23:37:30.283 spia interno ObjectIdentifier(0x0000000101204290): nessuna
+2026-12-23 23:37:30.287 spia radice-due ObjectIdentifier(0x0000000101204290): nessuna
+2026-12-23 23:37:32.673 tocco a 341,437
+2026-12-23 23:37:32.693 sfoglio dx -9 dy 0 parte true
+2026-12-23 23:37:33.023 sfoglio finito v -564 annullato false
+2026-12-23 23:37:33.440 tocco a 341,437
+2026-12-23 23:37:33.475 sfoglio dx -9 dy 0 parte true
+2026-12-23 23:37:33.807 sfoglio finito v -565 annullato false
+2026-12-23 23:37:34.207 tocco a 341,437
+2026-12-23 23:37:34.231 sfoglio dx -9 dy 0 parte true
+2026-12-23 23:37:34.556 sfoglio finito v -565 annullato false
+2026-12-23 23:37:35.008 tocco a 341,437
+2026-12-23 23:37:35.048 sfoglio dx -9 dy 0 parte true
+2026-12-23 23:37:35.373 sfoglio finito v -564 annullato false
+2026-12-23 23:37:35.841 tocco a 341,437
+2026-12-23 23:37:35.864 sfoglio dx -9 dy 0 parte true
+2026-12-23 23:37:36.191 sfoglio finito v -565 annullato false
+2026-12-23 23:37:46.663 tocco a 341,437
+2026-12-23 23:37:46.725 sfoglio dx -7 dy 0 parte true
+2026-12-23 23:37:46.909 sfoglio finito v -189 annullato false
+2026-12-23 23:37:59.964 spia radice-due ObjectIdentifier(0x0000000100f462a0): nessuna
+2026-12-23 23:37:59.965 spia radice ObjectIdentifier(0x0000000100f462a0): nessuna
+2026-12-23 23:37:59.965 schede: nessuna
+2026-12-23 23:37:59.966 ospite: vuoto
+2026-12-23 23:38:00.115 spia interno ObjectIdentifier(0x0000000100f462a0): nessuna
+2026-12-23 23:38:08.074 tocco a 196,220
+2026-12-23 23:38:20.956 tocco a 181,279
+2026-12-23 23:38:36.314 spia radice-due ObjectIdentifier(0x0000000105119c00): nessuna
+2026-12-23 23:38:36.315 spia radice ObjectIdentifier(0x0000000105119c00): nessuna
+2026-12-23 23:38:36.315 schede: nessuna
+2026-12-23 23:38:36.315 ospite: vuoto
+2026-12-23 23:38:36.390 spia interno ObjectIdentifier(0x0000000105119c00): nessuna
+2026-12-23 23:38:46.866 tocco a 100,437
+2026-12-23 23:38:52.783 tocco a 100,507
+2026-12-23 23:38:56.465 tocco a 100,577
+2026-12-23 23:39:00.314 tocco a 201,393
+2026-12-23 23:39:09.322 spia radice-due ObjectIdentifier(0x0000000104e34fc0): nessuna
+2026-12-23 23:39:09.323 spia radice ObjectIdentifier(0x0000000104e34fc0): nessuna
+2026-12-23 23:39:09.323 schede: nessuna
+2026-12-23 23:39:09.323 ospite: vuoto
+2026-12-23 23:39:09.394 spia interno ObjectIdentifier(0x0000000104e34fc0): nessuna
+2026-12-23 23:39:18.339 tocco a 189,249
+2026-12-23 23:39:18.410 spia radice ObjectIdentifier(0x0000000104e34fc0): pF58972AB-D7D4-493F-A288-8BA254F5CA9F
+2026-12-23 23:39:18.410 schede: pF58972AB-D7D4-493F-A288-8BA254F5CA9F
+2026-12-23 23:39:18.410 ospite: pieno
+2026-12-23 23:39:18.450 spia interno ObjectIdentifier(0x0000000104e34fc0): pF58972AB-D7D4-493F-A288-8BA254F5CA9F
+2026-12-23 23:39:18.451 spia radice-due ObjectIdentifier(0x0000000104e34fc0): pF58972AB-D7D4-493F-A288-8BA254F5CA9F
+2026-12-23 23:39:22.077 spia radice ObjectIdentifier(0x0000000104e34fc0): mF58972AB-D7D4-493F-A288-8BA254F5CA9F
+2026-12-23 23:39:22.078 schede: mF58972AB-D7D4-493F-A288-8BA254F5CA9F
+2026-12-23 23:39:22.078 ospite: pieno
+2026-12-23 23:39:22.294 spia interno ObjectIdentifier(0x0000000104e34fc0): mF58972AB-D7D4-493F-A288-8BA254F5CA9F
+2026-12-23 23:39:22.296 spia radice-due ObjectIdentifier(0x0000000104e34fc0): mF58972AB-D7D4-493F-A288-8BA254F5CA9F
+2026-12-23 23:39:26.145 spia radice ObjectIdentifier(0x0000000104e34fc0): nessuna
+2026-12-23 23:39:26.147 schede: nessuna
+2026-12-23 23:39:26.148 ospite: vuoto
+2026-12-23 23:39:26.158 spia interno ObjectIdentifier(0x0000000104e34fc0): nessuna
+2026-12-23 23:39:26.167 spia radice-due ObjectIdentifier(0x0000000104e34fc0): nessuna
+2026-12-23 23:39:36.795 spia radice-due ObjectIdentifier(0x0000000100c4d550): nessuna
+2026-12-23 23:39:36.796 spia radice ObjectIdentifier(0x0000000100c4d550): nessuna
+2026-12-23 23:39:36.796 schede: nessuna
+2026-12-23 23:39:36.796 ospite: vuoto
+2026-12-23 23:39:36.853 spia interno ObjectIdentifier(0x0000000100c4d550): nessuna
+2026-12-23 23:39:45.828 spia radice ObjectIdentifier(0x0000000100c4d550): nc
+2026-12-23 23:39:45.828 schede: nc
+2026-12-23 23:39:45.828 ospite: pieno
+2026-12-23 23:39:45.907 spia interno ObjectIdentifier(0x0000000100c4d550): nc
+2026-12-23 23:39:45.908 spia radice-due ObjectIdentifier(0x0000000100c4d550): nc
+2026-12-23 23:40:06.733 spia radice ObjectIdentifier(0x0000000100c4d550): nessuna
+2026-12-23 23:40:06.739 schede: nessuna
+2026-12-23 23:40:06.740 ospite: vuoto
+2026-12-23 23:40:06.741 spia interno ObjectIdentifier(0x0000000100c4d550): nessuna
+2026-12-23 23:40:06.743 spia radice-due ObjectIdentifier(0x0000000100c4d550): nessuna
+2026-12-23 23:40:13.652 spia radice-due ObjectIdentifier(0x0000000100a04e60): nessuna
+2026-12-23 23:40:13.652 spia radice ObjectIdentifier(0x0000000100a04e60): nessuna
+2026-12-23 23:40:13.652 schede: nessuna
+2026-12-23 23:40:13.652 ospite: vuoto
+2026-12-23 23:40:13.714 spia interno ObjectIdentifier(0x0000000100a04e60): nessuna
+2026-12-23 23:40:19.464 spia radice ObjectIdentifier(0x0000000100a04e60): a
+2026-12-23 23:40:19.464 schede: a
+2026-12-23 23:40:19.464 ospite: pieno
+2026-12-23 23:40:19.764 spia interno ObjectIdentifier(0x0000000100a04e60): a
+2026-12-23 23:40:19.766 spia radice-due ObjectIdentifier(0x0000000100a04e60): a
+2026-12-23 23:40:44.193 spia radice-due ObjectIdentifier(0x0000000105704e50): nessuna
+2026-12-23 23:40:44.194 spia radice ObjectIdentifier(0x0000000105704e50): nessuna
+2026-12-23 23:40:44.194 schede: nessuna
+2026-12-23 23:40:44.194 ospite: vuoto
+2026-12-23 23:40:44.269 spia interno ObjectIdentifier(0x0000000105704e50): nessuna
+2026-12-23 23:40:49.560 tocco a 120,306
+Child process terminated with signal 15: Terminated

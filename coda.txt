@@ -1,0 +1,40 @@
+    t =     0.06s         Terminate it.discosizer.agendamessina:17119
+    t =     1.99s         Setting up automation session
+    t =     2.78s         Wait for it.discosizer.agendamessina to idle
+    t =     8.32s Tap Application 'it.discosizer.agendamessina'[0.30, 0.35]
+    t =     8.32s     Wait for it.discosizer.agendamessina to idle
+    t =     8.33s     Find the Application 'it.discosizer.agendamessina'
+    t =     8.39s     Check for interrupting elements affecting "Agenda" Application
+    t =     8.42s     Synthesize event
+    t =     8.43s         Find the Application 'it.discosizer.agendamessina'
+    t =     8.45s         Find the Application 'it.discosizer.agendamessina'
+    t =     8.46s         Find the Application 'it.discosizer.agendamessina'
+    t =     8.77s     Wait for it.discosizer.agendamessina to idle
+    t =    10.49s Get number of matches for: Elements matching predicate 'label == "Chiudi"'
+    t =    10.52s Find the Button (Element at index 0)
+    t =    10.56s Waiting 3.0s for Button (Element at index 0) to exist
+    t =    11.59s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =    11.59s         Checking existence of `Button (Element at index 0)`
+    t =    11.62s Tear Down
+Test Case '-[Tocchi.AgendaTocchi test9Foto]' passed (11.847 seconds).
+Test Suite 'AgendaTocchi' failed at 2026-12-23 23:40:52.894.
+	 Executed 9 tests, with 3 failures (0 unexpected) in 333.113 (333.122) seconds
+Test Suite 'Tocchi.xctest' failed at 2026-12-23 23:40:52.896.
+	 Executed 9 tests, with 3 failures (0 unexpected) in 333.113 (333.123) seconds
+Test Suite 'Selected tests' failed at 2026-12-23 23:40:52.896.
+	 Executed 9 tests, with 3 failures (0 unexpected) in 333.113 (333.125) seconds
+2026-12-23 23:41:29.375 xcodebuild[6629:24262] [MT] IDETestOperationsObserverDebug: 457.157 elapsed -- Testing started completed.
+2026-12-23 23:41:29.376 xcodebuild[6629:24262] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 23:41:29.376 xcodebuild[6629:24262] [MT] IDETestOperationsObserverDebug: 457.157 sec, +457.157 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dt/Logs/Test/Test-Tocchi-2026.12.23_23-33-33-+0000.xcresult
+
+Failing tests:
+	AgendaTocchi.test3Sfoglio()
+	AgendaTocchi.test3Sfoglio()
+	AgendaTocchi.test3Sfoglio()
+
+** TEST FAILED **
+
+Testing started
