@@ -208,7 +208,9 @@ enum Frigo {
             for x in e {
                 let t = x.nome as NSString, a: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: UIColor(Color.cobalto)]
                 let b = t.size(withAttributes: a), w = b.width + s * 1.5, h = s * 1.95
-                let r = CGRect(x: max(4, min(m.width - w - 4, m.width * x.x / 100 - w / 2)), y: max(4, min(m.height - h - 4, m.height * x.y / 100 - h / 2)), width: w, height: h)
+                let cx: CGFloat = m.width * CGFloat(x.x) / 100, cy: CGFloat = m.height * CGFloat(x.y) / 100
+                let sx: CGFloat = max(4, min(m.width - w - 4, cx - w / 2)), sy: CGFloat = max(4, min(m.height - h - 4, cy - h / 2))
+                let r = CGRect(x: sx, y: sy, width: w, height: h)
                 let p = UIBezierPath(roundedRect: r, cornerRadius: h / 2)
                 UIColor(Color.ceramica).withAlphaComponent(0.94).setFill()
                 p.fill()
