@@ -25,7 +25,7 @@ struct AssistenteAgenda {
             }.max { $0.nome.count < $1.nome.count }
             guard let t = trovata else { return "Non trovo questo nome in rubrica." }
             if f.piana.contains("chiama") || f.piana.contains("telefona") {
-                if let u = URL(string: "tel:" + t.telefono.filter { $0.isNumber || $0 == "+" }) { UIApplication.shared.open(u) }
+                if let u = URL(string: "tel:" + t.telefono.filter { $0.isNumber || $0 == "+" }) { UIApplication.shared.open(u, options: [:], completionHandler: nil) }
                 return "Chiamo \(t.nome)."
             }
             return "Il numero di \(t.nome) è \(t.telefono)."

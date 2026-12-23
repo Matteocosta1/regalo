@@ -173,6 +173,7 @@ struct Anteprima: UIViewRepresentable {
     func updateUIView(_ v: Vetro, context: Context) {}
 }
 
+@MainActor
 extension UIImage {
     /// Tiene la parte centrale con le proporzioni del riquadro: quello che si vedeva è quello che resta.
     func ritagliata(_ proporzione: CGFloat) -> UIImage {

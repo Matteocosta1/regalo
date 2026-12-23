@@ -125,15 +125,15 @@ final class Ascolto {
         req.taskHint = .dictation
         req.addsPunctuation = true
         let m = AVAudioEngine()
-        guard Self.collega(m, a: req, livello: { v in Task { @MainActor [weak self] in self?.suona(v, mio) } }) else { return false }
+        guard Self.collega(m, a: req, livello: { [weak self] v in Task { @MainActor in self?.suona(v, mio) } }) else { return false }
         self.pausa = pausa
         self.fine = fine
         motore = m
         richiesta = req
         testo = ""
         attivo = true
-        compito = Self.riconosci(r, req) { t, ultimo, errore in
-            Task { @MainActor [weak self] in self?.arrivato(t, ultimo: ultimo, errore: errore, mio) }
+        compito = Self.riconosci(r, req) { [weak self] t, ultimo, errore in
+            Task { @MainActor in self?.arrivato(t, ultimo: ultimo, errore: errore, mio) }
         }
         punta(attesa)
         return true

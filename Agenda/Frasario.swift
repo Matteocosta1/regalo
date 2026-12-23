@@ -115,8 +115,9 @@ enum Frasario {
 
     static func leggi(_ lista: [Impegno], _ nome: String) -> String {
         guard !lista.isEmpty else { return nome.maiuscola + " non ha impegni." }
-        var s = nome.maiuscola + " ha " + (lista.count == 1 ? "un impegno" : "\(lista.count) impegni") + ": "
-            + lista.map { "alle \($0.ora.senzaZero) \($0.titolo.minuscolaIniziale)" }.joined(separator: ", ") + "."
+        let quanti = lista.count == 1 ? "un impegno" : "\(lista.count) impegni"
+        let voci: [String] = lista.map { "alle \($0.ora.senzaZero) \($0.titolo.minuscolaIniziale)" }
+        var s = "\(nome.maiuscola) ha \(quanti): \(voci.joined(separator: ", "))."
         for (a, b) in zip(lista, lista.dropFirst()) where b.minuti - a.minuti < 45 {
             let d = b.minuti - a.minuti
             s += d == 0 ? " \(a.titolo) e \(b.titolo.minuscolaIniziale) sono alla stessa ora." : " Tra \(a.titolo.minuscolaIniziale) e \(b.titolo.minuscolaIniziale) ci sono solo \(d) minuti: Le conviene avvisare che potrebbe tardare."

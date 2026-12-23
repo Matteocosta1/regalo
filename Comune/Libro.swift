@@ -488,7 +488,7 @@ final class LibroController: UIViewController {
             sotto.isHidden = false
             scena.isHidden = false
             viva.view.isHidden = true
-            sopra?.isHidden = true
+            self.sopra?.isHidden = true
         }
         return true
     }
