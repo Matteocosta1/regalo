@@ -1,0 +1,21 @@
+OK  CucinaTocchi dal piatto si entra in cucina
+OK  CucinaTocchi aggiunto alla spesa
+OK  CucinaTocchi dopo la chiusura la spesa c'è ancora
+OK  CucinaTocchi scheda del piatto
+OK  CucinaTocchi si apre la pagina della ricetta
+NO  CucinaTocchi cerca la carbonara
+OK  CucinaTocchi si spunta
+NO  CucinaTocchi un tocco aggiunge i soliti
+OK  CucinaTocchi si può annullare
+OK  CucinaTocchi annullato: la lista torna
+OK  CucinaTocchi il libro si apre col dito
+OK  CucinaTocchi preparazione
+OK  CucinaTocchi modulo della ricetta dal libro
+NO  CucinaTocchi ricetta nuova nel libro
+OK  CucinaTocchi scorrendo si passa a Scanner
+OK  CucinaTocchi sezione Spesa
+OK  CucinaTocchi sezione Libro
+OK  CucinaTocchi sezione Impostazioni
+OK  CucinaTocchi sezione Cucina
+OK  CucinaTocchi guida
+OK  CucinaTocchi l'assistente risponde

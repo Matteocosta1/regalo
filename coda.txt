@@ -1,0 +1,40 @@
+    t =    31.12s Tap "Assistente" Button
+    t =    31.12s     Wait for it.discosizer.incucina to idle
+    t =    31.12s     Find the "Assistente" Button
+    t =    31.14s     Check for interrupting elements affecting "Assistente" Button
+    t =    31.24s     Synthesize event
+    t =    31.55s     Wait for it.discosizer.incucina to idle
+    t =    36.33s Waiting 3.0s for "Come si fa la carbonara?" Button to exist
+    t =    37.37s     Checking `Expect predicate `existsNoRetry == 1` for object "Come si fa la carbonara?" Button`
+    t =    37.37s         Checking existence of `"Come si fa la carbonara?" Button`
+    t =    37.43s Find the "Come si fa la carbonara?" Button
+    t =    37.49s Tap "Come si fa la carbonara?" Button
+    t =    37.49s     Wait for it.discosizer.incucina to idle
+    t =    37.50s     Find the "Come si fa la carbonara?" Button
+    t =    37.54s     Check for interrupting elements affecting "Come si fa la carbonara?" Button
+    t =    37.67s     Synthesize event
+    t =    41.31s     Wait for it.discosizer.incucina to idle
+    t =    44.39s Checking existence of `Any (First Match)`
+    t =    44.96s Tear Down
+Test Case '-[Tocchi.CucinaTocchi test6Sezioni]' passed (45.401 seconds).
+Test Suite 'CucinaTocchi' failed at 2026-12-23 23:18:45.712.
+	 Executed 6 tests, with 3 failures (0 unexpected) in 229.913 (229.924) seconds
+Test Suite 'Tocchi.xctest' failed at 2026-12-23 23:18:45.714.
+	 Executed 6 tests, with 3 failures (0 unexpected) in 229.913 (229.926) seconds
+Test Suite 'Selected tests' failed at 2026-12-23 23:18:45.715.
+	 Executed 6 tests, with 3 failures (0 unexpected) in 229.913 (229.929) seconds
+2026-12-23 23:20:13.237 xcodebuild[5928:23554] [MT] IDETestOperationsObserverDebug: 362.955 elapsed -- Testing started completed.
+2026-12-23 23:20:13.238 xcodebuild[5928:23554] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 23:20:13.240 xcodebuild[5928:23554] [MT] IDETestOperationsObserverDebug: 362.957 sec, +362.957 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dt/Logs/Test/Test-Tocchi-2026.12.23_23-12-44-+0000.xcresult
+
+Failing tests:
+	CucinaTocchi.test3Cerca()
+	CucinaTocchi.test4Spesa()
+	CucinaTocchi.test5Libro()
+
+** TEST FAILED **
+
+Testing started

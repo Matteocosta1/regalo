@@ -1,0 +1,19 @@
+Test Case '-[Tocchi.CucinaTocchi test1AperturaEMemoria]' started.
+Test Case '-[Tocchi.CucinaTocchi test1AperturaEMemoria]' passed (61.263 seconds).
+Test Case '-[Tocchi.CucinaTocchi test2Ricette]' started.
+Test Case '-[Tocchi.CucinaTocchi test2Ricette]' passed (25.403 seconds).
+Test Case '-[Tocchi.CucinaTocchi test3Cerca]' started.
+/Users/runner/work/regalo/regalo/prove/tocchi/Tocchi.swift:35: error: -[Tocchi.CucinaTocchi test3Cerca] : XCTAssertTrue failed - cerca la carbonara
+Test Case '-[Tocchi.CucinaTocchi test3Cerca]' failed (18.342 seconds).
+Test Case '-[Tocchi.CucinaTocchi test4Spesa]' started.
+/Users/runner/work/regalo/regalo/prove/tocchi/Tocchi.swift:35: error: -[Tocchi.CucinaTocchi test4Spesa] : XCTAssertTrue failed - un tocco aggiunge i soliti
+Test Case '-[Tocchi.CucinaTocchi test4Spesa]' failed (29.412 seconds).
+Test Case '-[Tocchi.CucinaTocchi test5Libro]' started.
+/Users/runner/work/regalo/regalo/prove/tocchi/Tocchi.swift:35: error: -[Tocchi.CucinaTocchi test5Libro] : XCTAssertTrue failed - ricetta nuova nel libro
+Test Case '-[Tocchi.CucinaTocchi test5Libro]' failed (50.092 seconds).
+Test Case '-[Tocchi.CucinaTocchi test6Sezioni]' started.
+Test Case '-[Tocchi.CucinaTocchi test6Sezioni]' passed (45.401 seconds).
+	 Executed 6 tests, with 3 failures (0 unexpected) in 229.913 (229.924) seconds
+	 Executed 6 tests, with 3 failures (0 unexpected) in 229.913 (229.926) seconds
+	 Executed 6 tests, with 3 failures (0 unexpected) in 229.913 (229.929) seconds
+** TEST FAILED **
