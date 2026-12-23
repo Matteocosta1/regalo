@@ -1,0 +1,27 @@
+#!/bin/bash
+# Compila un'app per il simulatore, la apre su ogni scena di prove/scene.txt e salva le schermate.
+mkdir -p esito && date > esito/tempi.txt
+xcrun simctl list runtimes > esito/simulatori.txt
+xcrun simctl list devices available >> esito/simulatori.txt
+ID=$(xcrun simctl list devices available | grep -E "iPhone 1[5-9]( Pro)? \(" | head -1 | grep -oE "[0-9A-F-]{36}")
+(xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b) > /dev/null 2>&1 &
+xcodebuild -project Regalo.xcodeproj -scheme $APP -configuration Debug -sdk iphonesimulator -destination "id=$ID" -derivedDataPath /tmp/sim $SENZA_FIRMA build > sim.log 2>&1 || { grep -E "error:" sim.log | sed "s#$GITHUB_WORKSPACE/##" | sort -u > esito/errori.txt; tail -30 sim.log >> esito/errori.txt; exit 0; }
+wait; date >> esito/tempi.txt
+P=$(find /tmp/sim/Build/Products/Debug-iphonesimulator -maxdepth 1 -name "$APP.app")
+xcrun simctl install "$ID" "$P"
+B=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$P/Info.plist")
+xcrun simctl spawn "$ID" log stream --level error --predicate "process == \"$APP\"" > esito/registro.txt 2>&1 &
+LOG=$!
+touch /tmp/inizio
+grep "^$APP " prove/scene.txt > /tmp/scene.txt
+while read -r a scena secondi; do
+  xcrun simctl terminate "$ID" "$B" >/dev/null 2>&1 < /dev/null || true
+  xcrun simctl launch "$ID" "$B" -prova "$scena" >> esito/avvii.txt 2>&1 < /dev/null || true
+  sleep "$secondi"
+  xcrun simctl io "$ID" screenshot --type=png /tmp/s.png >/dev/null 2>&1 < /dev/null || true
+  sips -s format jpeg -s formatOptions 82 -Z 1500 /tmp/s.png --out "esito/$scena.jpg" >/dev/null 2>&1 || true
+done < /tmp/scene.txt
+kill $LOG 2>/dev/null || true
+tail -c 40000 esito/registro.txt > /tmp/r.txt; mv /tmp/r.txt esito/registro.txt
+find ~/Library/Logs/DiagnosticReports -name "*.ips" -newer /tmp/inizio -exec cp {} esito/ \; 2>/dev/null || true
+date >> esito/tempi.txt

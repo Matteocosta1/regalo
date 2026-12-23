@@ -1,0 +1,33 @@
+name: Prove Agenda
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prove-agenda
+  cancel-in-progress: true
+
+env:
+  SENZA_FIRMA: CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+  APP: Agenda
+
+jobs:
+  prove:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[prove-agenda]')
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Schermate nel simulatore
+        run: bash prove/schermate.sh
+      - name: Salva le schermate
+        if: always()
+        run: |
+          cp -R esito /tmp/esito && cd /tmp/esito && git init -q -b prove-agenda && git add -A
+          git -c user.name=compila -c user.email=compila@users.noreply.github.com commit -qm "Prove di ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" prove-agenda

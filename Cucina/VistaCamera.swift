@@ -66,20 +66,31 @@ struct VistaObiettivo: View {
             if uso == .codice {
                 RoundedRectangle(cornerRadius: 14).strokeBorder(.white, lineWidth: 2).frame(width: m.width * 0.8, height: m.height * 0.42)
             }
-            ForEach(Array(trovati.prefix(visti).enumerated()), id: \.offset) { _, e in
-                Text(e.nome).font(Lettera.forte(11)).foregroundStyle(Color.cobalto).padding(.horizontal, 8).frame(height: 21)
-                    .background(Color.ceramica.opacity(0.94), in: Capsule()).overlay(Capsule().strokeBorder(Color.cobalto, lineWidth: 1.2)).fixedSize()
-                    .position(x: max(44, min(m.width - 44, m.width * e.x / 100)), y: max(16, min(m.height - 16, m.height * e.y / 100)))
-                    .transition(.scale(scale: 0.6).combined(with: .opacity))
-            }
-            if lavora || (uso == .codice && obiettivo.stato == .pronto) {
-                Rectangle().fill(Color.limone).frame(height: 3).shadow(color: .limone, radius: 8).shadow(color: .limone, radius: 4)
-                    .position(x: m.width / 2, y: giu ? m.height - 2 : 2)
-                    .onAppear { withAnimation(.linear(duration: 1.25).repeatForever(autoreverses: true)) { giu = true } }
-                    .onDisappear { giu = false }
-            }
+            ForEach(Array(trovati.prefix(visti).enumerated()), id: \.offset) { _, e in etichetta(e, m) }
+            if lavora || (uso == .codice && obiettivo.stato == .pronto) { linea(m) }
             Color.white.opacity(lampo).allowsHitTesting(false)
         }
+    }
+
+    private func etichetta(_ e: Etichetta, _ m: CGSize) -> some View {
+        let x: CGFloat = m.width * CGFloat(e.x) / 100, y: CGFloat = m.height * CGFloat(e.y) / 100
+        let dove = CGPoint(x: max(44, min(m.width - 44, x)), y: max(16, min(m.height - 16, y)))
+        return Text(e.nome).font(Lettera.forte(11)).foregroundStyle(Color.cobalto).padding(.horizontal, 8).frame(height: 21)
+            .background(Color.ceramica.opacity(0.94), in: Capsule())
+            .overlay(Capsule().strokeBorder(Color.cobalto, lineWidth: 1.2))
+            .fixedSize()
+            .position(dove)
+            .transition(.scale(scale: 0.6).combined(with: .opacity))
+    }
+
+    /// La riga di luce che scorre mentre si legge.
+    private func linea(_ m: CGSize) -> some View {
+        let y: CGFloat = giu ? m.height - 2 : 2
+        return Rectangle().fill(Color.limone).frame(height: 3)
+            .shadow(color: .limone, radius: 8)
+            .position(x: m.width / 2, y: y)
+            .onAppear { withAnimation(.linear(duration: 1.25).repeatForever(autoreverses: true)) { giu = true } }
+            .onDisappear { giu = false }
     }
 
     @ViewBuilder

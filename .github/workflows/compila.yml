@@ -2,7 +2,7 @@ name: Compila
 
 # Compila le due app su un Mac di GitHub e fallisce se c'è anche un solo errore o avviso.
 # Parte SOLO quando il messaggio del commit contiene [compila].
-# Con [prove] apre anche le app nel simulatore e salva le schermate. Gli esiti vanno nei rami «esito» e «prove-…».
+# Le schermate nel simulatore sono a parte: [prove-agenda] e [prove-cucina]. Gli esiti vanno nei rami «esito-…» e «prove-…».
 
 on:
   push:
@@ -61,50 +61,3 @@ jobs:
       - name: Verdetto
         run: |
           ! grep -q "BUILD FAILED" esito/riassunto.txt && [ ! -s esito/problemi.txt ]
-
-  prove:
-    if: contains(github.event.head_commit.message, '[prove')
-    runs-on: macos-26
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        app: [Agenda, Cucina]
-    steps:
-      - uses: actions/checkout@v4
-      - name: Schermate nel simulatore
-        env:
-          APP: ${{ matrix.app }}
-        run: |
-          mkdir -p esito && date > esito/tempi.txt
-          xcrun simctl list runtimes > esito/simulatori.txt
-          xcrun simctl list devices available >> esito/simulatori.txt
-          ID=$(xcrun simctl list devices available | grep -E "iPhone 1[5-9]( Pro)? \(" | head -1 | grep -oE "[0-9A-F-]{36}")
-          (xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b) > /dev/null 2>&1 &
-          xcodebuild -project Regalo.xcodeproj -scheme $APP -configuration Debug -sdk iphonesimulator -destination "id=$ID" -derivedDataPath /tmp/sim $SENZA_FIRMA build > sim.log 2>&1 || { grep -E "error:" sim.log | sed "s#$GITHUB_WORKSPACE/##" | sort -u > esito/errori.txt; tail -30 sim.log >> esito/errori.txt; exit 0; }
-          wait; date >> esito/tempi.txt
-          P=$(find /tmp/sim/Build/Products/Debug-iphonesimulator -maxdepth 1 -name "$APP.app")
-          xcrun simctl install "$ID" "$P"
-          B=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$P/Info.plist")
-          xcrun simctl spawn "$ID" log stream --level error --predicate "process == \"$APP\"" > esito/registro.txt 2>&1 &
-          LOG=$!
-          touch /tmp/inizio
-          grep "^$APP " prove/scene.txt > /tmp/scene.txt
-          while read -r a scena secondi; do
-            xcrun simctl terminate "$ID" "$B" >/dev/null 2>&1 < /dev/null || true
-            xcrun simctl launch "$ID" "$B" -prova "$scena" >> esito/avvii.txt 2>&1 < /dev/null || true
-            sleep "$secondi"
-            xcrun simctl io "$ID" screenshot --type=png /tmp/s.png >/dev/null 2>&1 < /dev/null || true
-            sips -s format jpeg -s formatOptions 82 -Z 1500 /tmp/s.png --out "esito/$scena.jpg" >/dev/null 2>&1 || true
-          done < /tmp/scene.txt
-          kill $LOG 2>/dev/null || true
-          tail -c 40000 esito/registro.txt > /tmp/r.txt; mv /tmp/r.txt esito/registro.txt
-          find ~/Library/Logs/DiagnosticReports -name "*.ips" -newer /tmp/inizio -exec cp {} esito/ \; 2>/dev/null || true
-          date >> esito/tempi.txt
-      - name: Salva le schermate
-        if: always()
-        run: |
-          R=$(echo "prove-${{ matrix.app }}" | tr A-Z a-z)
-          cp -R esito /tmp/esito && cd /tmp/esito && git init -q -b "$R" && git add -A
-          git -c user.name=compila -c user.email=compila@users.noreply.github.com commit -qm "Prove di ${GITHUB_SHA::7}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" "$R"
