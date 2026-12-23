@@ -4,6 +4,16 @@ mkdir -p esito && date > esito/tempi.txt
 xcrun simctl list runtimes > esito/simulatori.txt
 xcrun simctl list devices available >> esito/simulatori.txt
 ID=$(xcrun simctl list devices available | grep -E "iPhone 1[5-9]( Pro)? \(" | head -1 | grep -oE "[0-9A-F-]{36}")
+# prove/telefono.txt, se c'è: versione di iOS e modello su cui provare, per esempio «18.6 iPhone-SE-3rd-generation»
+if [ -s prove/telefono.txt ]; then
+  read -r VERS MOD < prove/telefono.txt
+  RT=com.apple.CoreSimulator.SimRuntime.iOS-${VERS//./-}
+  if [ "$VERS" != 26 ]; then
+    xcrun simctl list runtimes | grep -q "$RT" || xcodebuild -downloadPlatform iOS -buildVersion "$VERS" 2>&1 | tail -3 >> esito/simulatori.txt
+  else RT=$(xcrun simctl list runtimes | grep -oE "com.apple.CoreSimulator.SimRuntime.iOS-26-[0-9]+" | tail -1); fi
+  NUOVO=$(xcrun simctl create Prova "com.apple.CoreSimulator.SimDeviceType.$MOD" "$RT" 2>> esito/simulatori.txt) && ID=$NUOVO
+  echo "telefono: $VERS $MOD $RT $ID" >> esito/simulatori.txt
+fi
 (xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b) > /dev/null 2>&1 &
 xcodebuild -project Regalo.xcodeproj -scheme $APP -configuration Debug -sdk iphonesimulator -destination "id=$ID" -derivedDataPath /tmp/sim $SENZA_FIRMA build > sim.log 2>&1 || { grep -E "error:" sim.log | sed "s#$GITHUB_WORKSPACE/##" | sort -u > esito/errori.txt; tail -30 sim.log >> esito/errori.txt; exit 0; }
 wait; date >> esito/tempi.txt
