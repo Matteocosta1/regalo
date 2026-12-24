@@ -39,6 +39,8 @@ final class GuidaLibro {
     func scaduta(_ k: String) { libro?.scaduta(k) }
     var misura: CGSize { libro?.view.bounds.size ?? .zero }
     var sta: Bool { libro?.giro == nil }
+    /// Per i pulsanti che stanno sulle pagine: se il dito che li ha toccati sta sfogliando, non devono scattare.
+    func seFermo(_ f: () -> Void) { if sta { f() } }
     #if DEBUG
     func posa(_ p: CGFloat, verso: Int = 1) { libro?.posaFissa(p, verso: verso) }
     #endif
@@ -600,10 +602,7 @@ final class LibroController: UIViewController {
         let k = regole.passo(regole.corrente(), d)
         if d < 0, k == nil { return false }
         view.window?.endEditing(true)
-        guard comincia(d, k, tenuto: true) else { return false }
-        // il dito può essere partito da un pulsante della pagina: si annulla, altrimenti scatterebbe quando si alza
-        for g in viva.view.gestureRecognizers ?? [] where g.isEnabled { g.isEnabled = false; g.isEnabled = true }
-        return true
+        return comincia(d, k, tenuto: true)
     }
 
     private func bordo(_ d: Int, _ dx: CGFloat) -> CGFloat {

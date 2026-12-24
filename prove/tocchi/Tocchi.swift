@@ -387,6 +387,7 @@ final class CucinaTocchi: Base {
         foto("preparazione")
         vedi("preparazione", ce(conTesto("Preparazione")))
         trascina((0.12, 0.45), (0.88, 0.45))
+        vedi("sfogliando non si apre nulla", !bottone("Salva").exists)
         vedi("indietro nel libro", ce(bottoneCon("Spesa")) && conTesto("caciocavallo").exists)
         trascina((0.88, 0.5), (0.1, 0.5))
         tocca(bottone("Modifica"), "Modifica")

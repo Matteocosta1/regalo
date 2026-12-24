@@ -147,7 +147,7 @@ struct PaginaRicettario: View {
 
     var body: some View {
         if chiave == "C" {
-            CopertinaRicette(misura: misura).contentShape(Rectangle()).onTapGesture { modello.libro.vai("I0", verso: 1) }
+            CopertinaRicette(misura: misura).contentShape(Rectangle()).onTapGesture { modello.libro.seFermo { modello.libro.vai("I0", verso: 1) } }
         } else {
             FoglioRicette {
                 if chiave == "N" { nuova } else if chiave.hasPrefix("I") { indice } else if let (i, f) = modello.ricetta(chiave) {
@@ -162,7 +162,7 @@ struct PaginaRicettario: View {
 
     private var nuova: some View {
         VStack(spacing: 0) {
-            Button { modello.scheda = .ricetta(Ricetta(nome: ""), nuova: true) } label: {
+            Button { modello.libro.seFermo { modello.scheda = .ricetta(Ricetta(nome: ""), nuova: true) } } label: {
                 Icona(Dis.piu, 34, 1.6).foregroundStyle(Color.cobalto).frame(width: 84, height: 84)
                     .overlay(Circle().strokeBorder(Color.cobalto, lineWidth: 2)).overlay(Circle().inset(by: 6).strokeBorder(Color.limone, lineWidth: 1.5)).contentShape(Circle())
             }
@@ -170,8 +170,8 @@ struct PaginaRicettario: View {
             Text("Nuova ricetta").font(Lettera.titolo(29)).foregroundStyle(Color.cobalto)
             Ornamento().frame(maxWidth: 210).padding(.vertical, 6)
             HStack(spacing: 10) {
-                Button("Scrivi") { modello.scheda = .ricetta(Ricetta(nome: ""), nuova: true) }
-                Button("A mano") { modello.nuovaAMano() }
+                Button("Scrivi") { modello.libro.seFermo { modello.scheda = .ricetta(Ricetta(nome: ""), nuova: true) } }
+                Button("A mano") { modello.libro.seFermo { modello.nuovaAMano() } }
             }
             .buttonStyle(Tasto())
         }
@@ -186,7 +186,7 @@ struct PaginaRicettario: View {
             Text("Indice").font(Lettera.titolo(29)).foregroundStyle(Color.cobalto).padding(.top, 8)
             Ornamento()
             ForEach(Array(modello.dati.libro.dropFirst(p * perIndice).prefix(perIndice))) { r in
-                Button { modello.libro.vai(Cambusa.chiave(r)) } label: {
+                Button { modello.libro.seFermo { modello.libro.vai(Cambusa.chiave(r)) } } label: {
                     HStack(alignment: .lastTextBaseline, spacing: 7) {
                         Text(r.nome).font(Lettera.dolce(18.5)).lineLimit(1).layoutPriority(1)
                         Canvas { x, m in
@@ -300,7 +300,7 @@ struct PaginaRicettario: View {
     }
 
     private func modifica(_ r: Ricetta) -> some View {
-        Button { modello.scheda = .ricetta(r, nuova: false) } label: { EtichettaPagina(testo: "Modifica") }.buttonStyle(Premi(scala: 0.94))
+        Button { modello.libro.seFermo { modello.scheda = .ricetta(r, nuova: false) } } label: { EtichettaPagina(testo: "Modifica") }.buttonStyle(Premi(scala: 0.94))
     }
 }
 
@@ -323,8 +323,10 @@ struct TastoSpesa: View {
 
     var body: some View {
         Button {
-            modello.lancia(da: riq)
-            azione()
+            modello.libro.seFermo {
+                modello.lancia(da: riq)
+                azione()
+            }
         } label: {
             if piccolo {
                 Text(testo).font(Lettera.forte(12.5)).foregroundStyle(acceso ? Color.corallo : .foglia).padding(.horizontal, 12).frame(height: 29)

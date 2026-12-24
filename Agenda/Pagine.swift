@@ -119,7 +119,7 @@ struct PaginaGiorno: View {
             Text("\(h)").font(Testo.stretto(17)).monospacedDigit().foregroundStyle(Color(hex: 0x8F96AB)).frame(width: 46)
             Affiancati(spazio: 6) {
                 ForEach(lista) { i in
-                    Button { modello.scheda = .impegno(i, nuovo: false) } label: { etichetta(i) }
+                    Button { modello.libroGiorni.seFermo { modello.scheda = .impegno(i, nuovo: false) } } label: { etichetta(i) }
                         .buttonStyle(Premi(scala: 0.96))
                 }
             }
@@ -129,7 +129,7 @@ struct PaginaGiorno: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .contentShape(Rectangle())
         .onTapGesture {
-            modello.scheda = .impegno(Impegno(giorno: giorno, ora: String(format: "%02d:00", h), titolo: "", avviso: modello.dati.scelte.avviso), nuovo: true)
+            modello.libroGiorni.seFermo { modello.scheda = .impegno(Impegno(giorno: giorno, ora: String(format: "%02d:00", h), titolo: "", avviso: modello.dati.scelte.avviso), nuovo: true) }
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Ore \(h)")
@@ -261,7 +261,7 @@ struct PaginaIndice: View {
             Verticale(carta: carta)
             VStack(spacing: 0) {
                 ForEach(Array(tutti.enumerated().dropFirst(pagina * perPagina).prefix(perPagina)), id: \.element.id) { i, a in
-                    Button { apri(a) } label: {
+                    Button { modello.libroAppunti.seFermo { apri(a) } } label: {
                         HStack(spacing: 10) {
                             VStack(alignment: .leading, spacing: 0) {
                                 Text(a.titolo.isEmpty ? "Senza titolo" : a.titolo).font(Testo.stretto(20)).lineLimit(1)
@@ -369,7 +369,7 @@ struct PaginaRubrica: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text(titolo).font(Testo.corsivo(34)).tracking(0.7).foregroundStyle(Color.rosso).frame(height: 44).padding(.bottom, 4)
                 ForEach(lista) { p in
-                    Button { modello.scheda = .persona(p) } label: {
+                    Button { modello.libroRubrica.seFermo { modello.scheda = .persona(p) } } label: {
                         HStack(spacing: 12) {
                             Text(p.nome.prefix(1).uppercased()).font(Testo.stretto(16)).foregroundStyle(Color.blu).frame(width: 36, height: 36)
                                 .overlay(Circle().strokeBorder(Color.blu, lineWidth: 1.5))
@@ -440,7 +440,7 @@ struct PaginaAlbum: View {
     }
 
     private func tessera(_ f: FotoSalvata, _ w: CGFloat, _ h: CGFloat, pari: Bool) -> some View {
-        Button { modello.mostrata = f } label: {
+        Button { modello.libroFoto.seFermo { modello.mostrata = f } } label: {
             VStack(alignment: .leading, spacing: 0) {
                 Group {
                     if let im = Fototeca.mini(f.file, lato: 260) { Image(uiImage: im).resizable().scaledToFill() } else { Color(hex: 0xD8D2C6) }
