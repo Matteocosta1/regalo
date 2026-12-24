@@ -1,0 +1,29 @@
+name: Riprova
+
+# Sotto le feste i Mac di GitHub sono pochi e dopo un quarto d'ora il lavoro viene annullato: qui lo si rimette in coda da solo.
+
+on:
+  workflow_run:
+    workflows: [Compila, Tocchi, Prove Agenda, Prove Cucina]
+    types: [completed]
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  riprova:
+    if: github.event.workflow_run.conclusion == 'cancelled' && github.event.workflow_run.run_attempt < 30
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+          ID: ${{ github.event.workflow_run.id }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          # solo se è ancora l'ultima versione e se qualche lavoro non è mai partito
+          [ "$(gh api repos/$R/commits/main --jq .sha)" = "$SHA" ] || exit 0
+          N=$(gh api "repos/$R/actions/runs/$ID/jobs" --jq '[.jobs[] | select(.conclusion=="cancelled" and (.steps|length)==0)] | length')
+          echo "mai partiti: $N"
+          [ "$N" -gt 0 ] && gh run rerun "$ID" --failed -R "$R" || true
