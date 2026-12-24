@@ -527,5 +527,23 @@ enum Prova {
     }()
     static var attiva: Bool { nome != nil }
     static func nota(_ s: String) { NSLog("PROVA %@", s) }
+
+    /// Nelle prove col dito («-sentinella»): segna ogni volta che lo schermo resta fermo.
+    static func sentinella() {
+        guard ProcessInfo.processInfo.arguments.contains("-sentinella") else { return }
+        Thread.detachNewThread {
+            while true {
+                let da = DispatchTime.now(), risposta = DispatchSemaphore(value: 0)
+                DispatchQueue.main.async { risposta.signal() }
+                if risposta.wait(timeout: .now() + 0.4) == .timedOut {
+                    nota("BLOCCO")
+                    risposta.wait()
+                }
+                let ms = Int((DispatchTime.now().uptimeNanoseconds - da.uptimeNanoseconds) / 1_000_000)
+                if ms > 100 { nota("fermo per \(ms) ms") }
+                Thread.sleep(forTimeInterval: 0.02)
+            }
+        }
+    }
 }
 #endif

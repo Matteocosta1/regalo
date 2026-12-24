@@ -81,6 +81,7 @@ struct Radice: View {
     private func avvia() {
         _ = Voce.comune
         #if DEBUG
+        Prova.sentinella()
         if Prova.attiva { prova(); return }
         #endif
         if !modello.dati.scelte.volto { serratura.mostraCodice() }

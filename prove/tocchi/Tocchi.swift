@@ -16,7 +16,7 @@ class Base: XCTestCase {
 
     func apri(_ scena: String?, attesa: TimeInterval = 2.5) {
         app = XCUIApplication(bundleIdentifier: pacchetto)
-        app.launchArguments = (scena.map { ["-prova", $0] } ?? []) + ["-AppleLanguages", "(it)", "-AppleLocale", "it_IT"]
+        app.launchArguments = (scena.map { ["-prova", $0] } ?? []) + ["-AppleLanguages", "(it)", "-AppleLocale", "it_IT", "-sentinella"]
         app.launch()
         dormi(attesa)
     }
@@ -57,6 +57,11 @@ class Base: XCTestCase {
 
     func tocca(_ e: XCUIElement, _ nome: String) {
         guard ce(e) else { vedi("trovato " + nome, false); return }
+        // sugli schermi piccoli può stare più in basso: si scorre come farebbe una persona
+        for _ in 0..<4 where !e.isHittable && e.frame.midY > app.frame.height * 0.86 {
+            punto(0.5, 0.7).press(forDuration: 0.02, thenDragTo: punto(0.5, 0.42), withVelocity: .default, thenHoldForDuration: 0.1)
+            dormi(0.5)
+        }
         if e.isHittable { e.tap() } else { e.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
         dormi(0.7)
     }
@@ -367,10 +372,10 @@ final class CucinaTocchi: Base {
         tocca(bottone("Uova"), "Uova")
         vedi("un tocco aggiunge i soliti", ce(bottone("Preso Uova")))
         tocca(bottone("Svuota"), "Svuota")
-        dormi(0.6)
-        foto("svuotata")
-        vedi("si può annullare", ce(bottone("Annulla")))
-        tocca(bottone("Annulla"), "Annulla")
+        let annulla = bottone("Annulla")
+        let puo = ce(annulla)
+        if puo { annulla.tap() }
+        vedi("si può annullare", puo)
         vedi("annullato: la lista torna", ce(conTesto("Ricotta salata")))
         let riga = bottone("Preso Pane")
         if ce(riga) {

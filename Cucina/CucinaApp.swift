@@ -42,6 +42,7 @@ struct Radice: View {
         .sheet(item: $m.web) { Navigatore(url: $0.url, tinta: UIColor(Color.cobalto)).ignoresSafeArea() }
         .onAppear {
             #if DEBUG
+            Prova.sentinella()
             if Prova.attiva { prova(); return }
             #endif
             if !m.intro, !presentata { presentata = true; m.entrata += 1; m.benvenuto() }
