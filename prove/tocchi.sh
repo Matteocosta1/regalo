@@ -18,7 +18,7 @@ wait
 P=$(find /tmp/sim/Build/Products/Debug-iphonesimulator -maxdepth 1 -name "$APP.app")
 xcrun simctl install "$ID" "$P"
 xcrun simctl spawn "$ID" notifyutil -s com.apple.BiometricKit.enrollmentChanged 1; xcrun simctl spawn "$ID" notifyutil -p com.apple.BiometricKit.enrollmentChanged
-(while true; do xcrun simctl spawn "$ID" notifyutil -p com.apple.BiometricKit_Sim.pearl.match; sleep 2; done) > /dev/null 2>&1 &
+(while true; do xcrun simctl spawn "$ID" notifyutil -s com.apple.BiometricKit.enrollmentChanged 1; xcrun simctl spawn "$ID" notifyutil -p com.apple.BiometricKit.enrollmentChanged; xcrun simctl spawn "$ID" notifyutil -p com.apple.BiometricKit_Sim.pearl.match; sleep 2; done) > /dev/null 2>&1 &
 VOLTO=$!
 xcrun simctl spawn "$ID" log stream --level default --predicate "process == \"$APP\" AND eventMessage CONTAINS \"PROVA\"" > /tmp/registro.txt 2>&1 &
 LOG=$!

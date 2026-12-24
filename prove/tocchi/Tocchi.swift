@@ -173,15 +173,12 @@ final class AgendaTocchi: Base {
         vedi("sfoglio avanti", ce(app.staticTexts[data(1)]))
         trascina((0.15, 0.5), (0.85, 0.5))
         vedi("sfoglio indietro", ce(app.staticTexts[data(0)]))
-        if bottone("Salva").exists { foto("indietro-scheda"); punto(0.5, 0.12).tap(); dormi(1) }
-        trascina((0.45, 0.4), (0.95, 0.42))
+        let sopra = bottoneCon("Telefonata fornitore")
+        sopra.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).press(forDuration: 0.02, thenDragTo: punto(0.95, 0.62), withVelocity: .fast, thenHoldForDuration: 0)
+        dormi(1.3)
         foto("indietro")
-        vedi("ancora indietro", !app.staticTexts[data(0)].exists && !app.staticTexts[data(1)].exists)
-        if bottone("Salva").exists { punto(0.5, 0.12).tap(); dormi(1) }
-        punto(0.3, 0.6).press(forDuration: 0.05, thenDragTo: punto(0.95, 0.6), withVelocity: 500, thenHoldForDuration: 0.05)
-        dormi(1.5)
-        foto("indietro-piano")
-        if bottone("Salva").exists { punto(0.5, 0.12).tap(); dormi(1) }
+        vedi("sfoglio che parte da un impegno", ce(app.staticTexts[data(-1)]))
+        vedi("sfogliando non si apre l'impegno", !bottone("Salva").exists)
         tocca(bottone("Oggi"), "Oggi")
         dormi(1)
         for _ in 0..<5 { punto(0.85, 0.5).press(forDuration: 0.01, thenDragTo: punto(0.2, 0.5), withVelocity: .fast, thenHoldForDuration: 0) }
@@ -389,6 +386,9 @@ final class CucinaTocchi: Base {
         trascina((0.88, 0.5), (0.1, 0.5))
         foto("preparazione")
         vedi("preparazione", ce(conTesto("Preparazione")))
+        trascina((0.12, 0.45), (0.88, 0.45))
+        vedi("indietro nel libro", ce(bottoneCon("Spesa")) && conTesto("caciocavallo").exists)
+        trascina((0.88, 0.5), (0.1, 0.5))
         tocca(bottone("Modifica"), "Modifica")
         vedi("modulo della ricetta dal libro", ce(bottone("Salva")))
         foto("modulo-dal-libro")

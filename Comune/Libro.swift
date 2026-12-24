@@ -87,9 +87,6 @@ final class GestoSfoglio: UIGestureRecognizer {
             touches.forEach { ignore($0, for: event) }
             return
         }
-        #if DEBUG
-        Prova.nota("tocco a \(Int(t.location(in: view?.window).x)),\(Int(t.location(in: view?.window).y))")
-        #endif
         if salta(t) { state = .failed; return }
         dito = t
         da = t.location(in: view?.window)
@@ -97,18 +94,12 @@ final class GestoSfoglio: UIGestureRecognizer {
         Tocco.prepara()
     }
 
-    /// Sfogliare vince su tutto quello che sta sulla pagina.
+    /// Sfogliare vince su tutto quello che sta sulla pagina: senza, un dito che parte sopra un pulsante non sfogliava.
     override func canBePrevented(by altro: UIGestureRecognizer) -> Bool {
-        #if DEBUG
-        Prova.nota("lo ferma \(type(of: altro)) \(altro.view.map { String(describing: type(of: $0)) } ?? "-")")
-        #endif
-        return false
+        false
     }
 
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent) {
-        #if DEBUG
-        Prova.nota("mosso dito \(dito != nil) stato \(state.rawValue) x \(Int(touches.first?.location(in: view?.window).x ?? -1))")
-        #endif
         guard let t = dito, touches.contains(t) else { return }
         let p = t.location(in: view?.window)
         let nuovo = state == .possible
@@ -118,11 +109,7 @@ final class GestoSfoglio: UIGestureRecognizer {
                 if abs(dy) > tolleranza { state = .failed }
                 return
             }
-            let parte = inizia(dx < 0 ? 1 : -1)
-            #if DEBUG
-            Prova.nota("sfoglio dx \(Int(dx)) dy \(Int(dy)) parte \(parte)")
-            #endif
-            guard parte else { state = .failed; return }
+            guard inizia(dx < 0 ? 1 : -1) else { state = .failed; return }
             via = da.x + (dx < 0 ? -soglia : soglia)
         }
         for c in event.coalescedTouches(for: t) ?? [t] { storia.append((c.timestamp, c.location(in: view?.window).x)) }
@@ -137,9 +124,6 @@ final class GestoSfoglio: UIGestureRecognizer {
         let x = t.location(in: view?.window).x
         var v: CGFloat = 0
         if let a = storia.first, t.timestamp - a.0 > 0.004 { v = (x - a.1) / CGFloat(t.timestamp - a.0) }
-        #if DEBUG
-        Prova.nota("sfoglio finito v \(Int(v)) annullato \(annullato)")
-        #endif
         finisce(v, annullato)
         state = annullato ? .cancelled : .ended
     }
@@ -616,7 +600,10 @@ final class LibroController: UIViewController {
         let k = regole.passo(regole.corrente(), d)
         if d < 0, k == nil { return false }
         view.window?.endEditing(true)
-        return comincia(d, k, tenuto: true)
+        guard comincia(d, k, tenuto: true) else { return false }
+        // il dito può essere partito da un pulsante della pagina: si annulla, altrimenti scatterebbe quando si alza
+        for g in viva.view.gestureRecognizers ?? [] where g.isEnabled { g.isEnabled = false; g.isEnabled = true }
+        return true
     }
 
     private func bordo(_ d: Int, _ dx: CGFloat) -> CGFloat {
