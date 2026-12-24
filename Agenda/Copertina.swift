@@ -9,6 +9,8 @@ final class Serratura {
     enum Stato { case chiusa, guarda, fallita, libera }
     private(set) var stato: Stato = .chiusa
     @ObservationIgnored private var contesto: LAContext?
+    /// Quante volte di fila si è riprovato da soli dopo un'interruzione del telefono.
+    @ObservationIgnored private var riprese = 0
 
     static let chiaveCodice = "codice"
     static var codice: String? { Portachiavi.leggi(chiaveCodice) }
@@ -23,6 +25,7 @@ final class Serratura {
     func richiudi() {
         contesto?.invalidate()
         contesto = nil
+        riprese = 0
         stato = .chiusa
     }
 
@@ -45,10 +48,24 @@ final class Serratura {
         stato = .guarda
         contesto = c
         Task {
-            let ok = (try? await c.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, localizedReason: "Aprire l'agenda")) == true
+            var ok = false, errore: LAError.Code?
+            do { ok = try await c.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, localizedReason: "Aprire l'agenda") } catch { errore = (error as? LAError)?.code }
+            #if DEBUG
+            Prova.nota("volto: \(ok) errore \(errore?.rawValue ?? 0)")
+            #endif
             guard contesto === c else { return }
             contesto = nil
-            if ok { stato = .libera } else {
+            if ok {
+                riprese = 0
+                stato = .libera
+            } else if let errore, [.systemCancel, .appCancel, .notInteractive, .invalidContext].contains(errore), riprese < 3 {
+                // interrotto dal telefono (una chiamata, un avviso, l'app in secondo piano), non un volto sbagliato: si riprova
+                riprese += 1
+                stato = .chiusa
+                try? await Task.sleep(for: .milliseconds(600))
+                if stato == .chiusa, contesto == nil, UIApplication.shared.applicationState == .active { volto() }
+            } else {
+                riprese = 0
                 stato = .fallita
                 Tocco.errore()
             }

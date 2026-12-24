@@ -112,6 +112,9 @@ final class AgendaTocchi: Base {
         dormi(4)
         for _ in 0..<6 {
             if bottone("Nuovo").exists, bottone("Nuovo").isHittable { return }
+            // se la prima lettura è stata annullata si tocca il segno per riprovare
+            let segno = app.buttons.matching(NSPredicate(format: "label == 'Face ID' OR label == 'Touch ID'")).firstMatch
+            if segno.exists, segno.isHittable { segno.tap(); dormi(4) }
             trascina((0.92, 0.5), (0.08, 0.5))
             dormi(1)
         }
