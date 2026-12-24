@@ -37,6 +37,7 @@ final class GuidaLibro {
     func rinfresca() { libro?.rinfresca() }
     func copri(_ v: UIView?) { libro?.copri(v) }
     func scaduta(_ k: String) { libro?.scaduta(k) }
+    func aspetta() { libro?.aspetta() }
     var misura: CGSize { libro?.view.bounds.size ?? .zero }
     var sta: Bool { libro?.giro == nil }
     /// Per i pulsanti che stanno sulle pagine: se il dito che li ha toccati sta sfogliando, non devono scattare.
@@ -439,8 +440,11 @@ final class LibroController: UIViewController {
         attesa += 1
         let n = attesa
         coda = [k]
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { [weak self] in self?.pompa(n) }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [weak self] in self?.pompa(n) }
     }
+
+    /// Mentre si scrive a mano non si fotografa nulla: toglierebbe fluidità al tratto.
+    func aspetta() { attesa += 1 }
 
     func rinfresca() {
         foto = [:]

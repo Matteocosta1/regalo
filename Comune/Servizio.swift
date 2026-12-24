@@ -44,7 +44,7 @@ enum Servizio {
         var corpo = altro
         corpo["cosa"] = cosa
         if let immagine {
-            let r = await Fototeca.ridotta(immagine, lato: 1400)
+            let r = Fototeca.ridotta(immagine, lato: 1400)
             guard let d = r.jpegData(compressionQuality: 0.72) else { throw Guasto.risposta }
             corpo["immagine"] = d.base64EncodedString()
         }

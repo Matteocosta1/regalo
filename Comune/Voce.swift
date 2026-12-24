@@ -3,6 +3,43 @@ import Observation
 import Speech
 import SwiftUI
 
+/// Accendere e spegnere l'audio del telefono è lento: si fa su un filo a parte, così le animazioni non si fermano.
+@MainActor
+enum Suono {
+    nonisolated static let coda = DispatchQueue(label: "suono", qos: .userInitiated)
+    /// Quanti stanno usando l'audio: chi parla e chi ascolta.
+    private static var usi = 0
+    private static var rilascio: Task<Void, Never>?
+
+    static func perParlare() async {
+        await withCheckedContinuation { (c: CheckedContinuation<Void, Never>) in
+            coda.async {
+                let s = AVAudioSession.sharedInstance()
+                try? s.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+                try? s.setActive(true)
+                c.resume()
+            }
+        }
+    }
+
+    static func prendi() {
+        usi += 1
+        rilascio?.cancel()
+    }
+
+    /// Finito di parlare o di ascoltare: la musica delle altre app torna al suo volume, se intanto non è ripartito nulla.
+    static func lascia() {
+        usi = max(0, usi - 1)
+        guard usi == 0 else { return }
+        rilascio?.cancel()
+        rilascio = Task {
+            try? await Task.sleep(for: .milliseconds(600))
+            guard !Task.isCancelled, usi == 0 else { return }
+            coda.async { try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
+        }
+    }
+}
+
 /// La voce di Apple: la migliore italiana presente sul telefono (Premium, poi Migliorata, poi quella di base).
 @MainActor
 @Observable
@@ -13,8 +50,9 @@ final class Voce: NSObject {
     private(set) var nome = ""
     @ObservationIgnored private let sintesi = AVSpeechSynthesizer()
     @ObservationIgnored private var scelta: AVSpeechSynthesisVoice?
+    @ObservationIgnored private var cerca: Task<Void, Never>?
     @ObservationIgnored private var dopo: (() -> Void)?
-    @ObservationIgnored private var attuale: ObjectIdentifier?
+    @ObservationIgnored private var attuale: AVSpeechUtterance?
 
     override init() {
         super.init()
@@ -25,8 +63,17 @@ final class Voce: NSObject {
         }
     }
 
-    /// Fra le voci della stessa qualità, prima quelle che Apple ha fatto più naturali in italiano.
+    /// Cerca la voce migliore. Leggere l'elenco delle voci è lento: lo si fa lontano dallo schermo.
     func scegli() {
+        cerca = Task {
+            let m = await Task.detached(priority: .userInitiated) { Voce.migliore() }.value
+            scelta = m.flatMap { AVSpeechSynthesisVoice(identifier: $0.id) } ?? AVSpeechSynthesisVoice(language: "it-IT")
+            nome = m?.nome ?? ""
+        }
+    }
+
+    /// Fra le voci della stessa qualità, prima quelle che Apple ha fatto più naturali in italiano.
+    nonisolated private static func migliore() -> (id: String, nome: String)? {
         let ordine = ["federica", "emma", "alice", "luca", "paola"]
         func punti(_ v: AVSpeechSynthesisVoice) -> Int {
             let q = v.quality == .premium ? 200 : v.quality == .enhanced ? 100 : 0
@@ -36,42 +83,48 @@ final class Voce: NSObject {
             return q - i - (v.identifier.contains("eloquence") ? 90 : 0)
         }
         let italiane = AVSpeechSynthesisVoice.speechVoices().filter { $0.language == "it-IT" }
-        scelta = italiane.max { punti($0) < punti($1) } ?? AVSpeechSynthesisVoice(language: "it-IT")
-        guard let s = scelta else { nome = ""; return }
+        guard let s = italiane.max(by: { punti($0) < punti($1) }) ?? AVSpeechSynthesisVoice(language: "it-IT") else { return nil }
         let pulito = s.name.components(separatedBy: " (").first ?? s.name
-        nome = pulito + (s.quality == .premium ? " Premium" : s.quality == .enhanced ? " Migliorata" : "")
+        return (s.identifier, pulito + (s.quality == .premium ? " Premium" : s.quality == .enhanced ? " Migliorata" : ""))
     }
 
     func di(_ testo: String, poi: (() -> Void)? = nil) {
         zitta()
         guard !testo.isEmpty else { poi?(); return }
-        let s = AVAudioSession.sharedInstance()
-        try? s.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
-        try? s.setActive(true)
         let u = AVSpeechUtterance(string: testo)
-        u.voice = scelta
-        u.rate = AVSpeechUtteranceDefaultSpeechRate * 1.0
+        u.rate = AVSpeechUtteranceDefaultSpeechRate
         u.preUtteranceDelay = 0.05
         dopo = poi
         parla = true
-        attuale = ObjectIdentifier(u)
-        sintesi.speak(u)
+        attuale = u
+        Suono.prendi()
+        Task {
+            if scelta == nil { await cerca?.value }
+            await Suono.perParlare()
+            // nel frattempo può essere stata zittita, o avere un'altra frase da dire
+            guard attuale === u else { return }
+            u.voice = scelta
+            sintesi.speak(u)
+        }
     }
 
     func zitta() {
         dopo = nil
+        guard attuale != nil else { return }
         attuale = nil
         parla = false
         if sintesi.isSpeaking { sintesi.stopSpeaking(at: .immediate) }
+        Suono.lascia()
     }
 
     fileprivate func finita(_ id: ObjectIdentifier) {
-        guard id == attuale else { return }
+        guard let u = attuale, ObjectIdentifier(u) == id else { return }
         attuale = nil
         parla = false
         let d = dopo
         dopo = nil
-        if let d { d() } else { try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
+        Suono.lascia()
+        d?()
     }
 }
 
@@ -92,15 +145,20 @@ final class Ascolto {
     private(set) var livello: CGFloat = 0
 
     @ObservationIgnored private lazy var riconoscitore = SFSpeechRecognizer(locale: Locale(identifier: "it-IT"))
-    @ObservationIgnored private var motore: AVAudioEngine?
-    @ObservationIgnored private var richiesta: SFSpeechAudioBufferRecognitionRequest?
+    @ObservationIgnored private var presa: Presa?
     @ObservationIgnored private var compito: SFSpeechRecognitionTask?
     @ObservationIgnored private var sveglia: Task<Void, Never>?
     @ObservationIgnored private var fine: ((String) -> Void)?
     @ObservationIgnored private var turno = 0
     @ObservationIgnored private var pausa: Double = 1.4
 
-    static func permesso() async -> Bool {
+    /// Microfono e trascrizione: li usa solo il filo dell'audio.
+    private struct Presa: @unchecked Sendable {
+        let motore = AVAudioEngine()
+        let richiesta = SFSpeechAudioBufferRecognitionRequest()
+    }
+
+    nonisolated static func permesso() async -> Bool {
         let voce: Bool = await withCheckedContinuation { c in
             SFSpeechRecognizer.requestAuthorization { s in c.resume(returning: s == .authorized) }
         }
@@ -109,30 +167,34 @@ final class Ascolto {
     }
 
     /// `pausa`: secondi di silenzio dopo cui la frase è finita. `attesa`: quanto aspettare se nessuno parla.
+    /// Torna false solo se il microfono o la trascrizione non si possono usare.
     func inizia(pausa: Double = 1.4, attesa: Double = 7, fine: @escaping (String) -> Void) async -> Bool {
         ferma()
         turno += 1
         let mio = turno
-        guard await Self.permesso(), mio == turno, let r = riconoscitore, r.isAvailable else { return false }
+        let ok = await Self.permesso()
+        // chiuso mentre si aspettava: non è un guasto
+        guard mio == turno else { return true }
+        guard ok, let r = riconoscitore, r.isAvailable else { return false }
         Voce.comune.zitta()
-        let s = AVAudioSession.sharedInstance()
-        do {
-            try s.setCategory(.playAndRecord, mode: .default, options: [.duckOthers, .defaultToSpeaker, .allowBluetoothHFP])
-            try s.setActive(true, options: .notifyOthersOnDeactivation)
-        } catch { return false }
-        let req = SFSpeechAudioBufferRecognitionRequest()
-        req.shouldReportPartialResults = true
-        req.taskHint = .dictation
-        req.addsPunctuation = true
-        let m = AVAudioEngine()
-        guard Self.collega(m, a: req, livello: { [weak self] v in Task { @MainActor in self?.suona(v, mio) } }) else { return false }
+        Suono.prendi()
+        let p = Presa()
+        p.richiesta.shouldReportPartialResults = true
+        p.richiesta.taskHint = .dictation
+        p.richiesta.addsPunctuation = true
+        let partito = await Self.accendi(p) { [weak self] v in Task { @MainActor in self?.suona(v, mio) } }
+        guard mio == turno else {
+            Self.spegni(p)
+            Suono.lascia()
+            return true
+        }
+        guard partito else { Suono.lascia(); return false }
         self.pausa = pausa
         self.fine = fine
-        motore = m
-        richiesta = req
+        presa = p
         testo = ""
         attivo = true
-        compito = Self.riconosci(r, req) { [weak self] t, ultimo, errore in
+        compito = Self.riconosci(r, p.richiesta) { [weak self] t, ultimo, errore in
             Task { @MainActor in self?.arrivato(t, ultimo: ultimo, errore: errore, mio) }
         }
         punta(attesa)
@@ -153,15 +215,15 @@ final class Ascolto {
         sveglia?.cancel()
         sveglia = nil
         fine = nil
-        motore?.inputNode.removeTap(onBus: 0)
-        motore?.stop()
-        motore = nil
-        richiesta?.endAudio()
-        richiesta = nil
         compito?.cancel()
         compito = nil
-        attivo = false
-        livello = 0
+        if let p = presa {
+            presa = nil
+            Self.spegni(p)
+            Suono.lascia()
+        }
+        if attivo { attivo = false }
+        if livello != 0 { livello = 0 }
     }
 
     private func punta(_ secondi: Double) {
@@ -188,7 +250,33 @@ final class Ascolto {
         if ultimo || errore { concludi() }
     }
 
-    // Queste due girano sul filo dell'audio: restano fuori dal filo principale.
+    // Da qui in giù si lavora sul filo dell'audio, mai su quello dello schermo.
+    nonisolated private static func accendi(_ p: Presa, livello: @escaping @Sendable (Float) -> Void) async -> Bool {
+        await withCheckedContinuation { c in
+            Suono.coda.async {
+                let s = AVAudioSession.sharedInstance()
+                do {
+                    try s.setCategory(.playAndRecord, mode: .default, options: [.duckOthers, .defaultToSpeaker, .allowBluetoothHFP])
+                    // altrimenti, col microfono acceso, il telefono smette di vibrare
+                    try? s.setAllowHapticsAndSystemSoundsDuringRecording(true)
+                    try s.setActive(true, options: .notifyOthersOnDeactivation)
+                } catch {
+                    c.resume(returning: false)
+                    return
+                }
+                c.resume(returning: collega(p.motore, a: p.richiesta, livello: livello))
+            }
+        }
+    }
+
+    nonisolated private static func spegni(_ p: Presa) {
+        Suono.coda.async {
+            p.motore.inputNode.removeTap(onBus: 0)
+            p.motore.stop()
+            p.richiesta.endAudio()
+        }
+    }
+
     nonisolated private static func collega(_ m: AVAudioEngine, a req: SFSpeechAudioBufferRecognitionRequest, livello: @escaping @Sendable (Float) -> Void) -> Bool {
         let ingresso = m.inputNode
         let formato = ingresso.outputFormat(forBus: 0)

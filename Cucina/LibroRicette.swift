@@ -423,6 +423,7 @@ struct VistaLibro: View {
 
     private func collega() {
         let m = modello
+        m.penna.comincia = { m.libro.aspetta() }
         m.penna.cambiato = { k, d in
             guard let (i, f) = m.ricetta(k) else { return }
             if d.strokes.isEmpty { m.dati.libro[i].inchiostro[f] = nil } else { m.dati.libro[i].inchiostro[f] = d.dataRepresentation() }
@@ -468,6 +469,9 @@ struct FormRicetta: View {
     let modello: Cambusa
     @State var ricetta: Ricetta
     let nuova: Bool
+    // testi semplici: un campo numerico consegna il valore solo quando si chiude, e toccando Salva andrebbe perso
+    @State private var persone = ""
+    @State private var minuti = ""
     @State private var ingredienti = ""
     @State private var passi = ""
     @State private var scelta: PhotosPickerItem?
@@ -486,8 +490,8 @@ struct FormRicetta: View {
                 }
                 if !ricetta.aMano {
                     HStack(spacing: 10) {
-                        Campo(nome: "Persone") { TextField("", value: $ricetta.persone, format: .number).keyboardType(.numberPad) }
-                        Campo(nome: "Minuti") { TextField("", value: $ricetta.minuti, format: .number).keyboardType(.numberPad) }
+                        Campo(nome: "Persone") { TextField("", text: $persone).keyboardType(.numberPad) }
+                        Campo(nome: "Minuti") { TextField("", text: $minuti).keyboardType(.numberPad) }
                     }
                     Campo(nome: "Ingredienti") { TextField("Uno per riga", text: $ingredienti, axis: .vertical).lineLimit(4...12) }
                     Campo(nome: "Preparazione") { TextField("Un passaggio per riga", text: $passi, axis: .vertical).lineLimit(4...16) }
@@ -506,6 +510,8 @@ struct FormRicetta: View {
             .padding(.top, 14)
         }
         .onAppear {
+            persone = ricetta.persone > 0 ? "\(ricetta.persone)" : ""
+            minuti = ricetta.minuti > 0 ? "\(ricetta.minuti)" : ""
             ingredienti = ricetta.ingredienti.joined(separator: "\n")
             passi = ricetta.passi.joined(separator: "\n")
         }
@@ -513,7 +519,7 @@ struct FormRicetta: View {
         .fullScreenCover(isPresented: $scatta) { ScattoSemplice { foto = $0 }.ignoresSafeArea() }
         .onChange(of: scelta) { _, s in
             guard let s else { return }
-            Task { if let d = try? await s.loadTransferable(type: Data.self), let i = UIImage(data: d) { foto = Fototeca.ridotta(i, lato: 1800) } }
+            Task { if let d = try? await s.loadTransferable(type: Data.self), let i = UIImage(data: d) { foto = await Fototeca.riduci(i, lato: 1800) } }
         }
     }
 
@@ -542,9 +548,9 @@ struct FormRicetta: View {
     private func salva() {
         var r = ricetta
         r.nome = r.nome.pulita.maiuscola
-        r.persone = max(0, min(99, r.persone))
-        r.minuti = max(0, min(999, r.minuti))
         if !r.aMano {
+            r.persone = min(99, Int(persone.filter(\.isNumber).prefix(4)) ?? 0)
+            r.minuti = min(999, Int(minuti.filter(\.isNumber).prefix(5)) ?? 0)
             r.ingredienti = ingredienti.split(whereSeparator: \.isNewline).map { String($0).pulita }.filter { !$0.isEmpty }.map(\.maiuscola)
             r.passi = passi.split(whereSeparator: \.isNewline).map { String($0).pulita }.filter { !$0.isEmpty }.map(\.maiuscola)
         }
@@ -574,7 +580,10 @@ struct ScattoSemplice: UIViewControllerRepresentable {
         let presa: (UIImage) -> Void, chiudi: () -> Void
         init(_ p: @escaping (UIImage) -> Void, _ c: @escaping () -> Void) { presa = p; chiudi = c }
         func imagePickerController(_ p: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
-            if let i = info[.originalImage] as? UIImage { presa(Fototeca.ridotta(i, lato: 1800)) }
+            if let i = info[.originalImage] as? UIImage {
+                let consegna = presa
+                Task { consegna(await Fototeca.riduci(i, lato: 1800)) }
+            }
             chiudi()
         }
         func imagePickerControllerDidCancel(_ p: UIImagePickerController) { chiudi() }

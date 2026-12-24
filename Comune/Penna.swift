@@ -28,6 +28,8 @@ final class Penna: NSObject, PKCanvasViewDelegate {
     /// La pagina che sta sulla tela: finché c'è, la pagina viva non disegna il suo inchiostro.
     private(set) var chiave: String?
     @ObservationIgnored var cambiato: (String, PKDrawing) -> Void = { _, _ in }
+    /// Comincia un tratto: da qui alla fine il telefono deve pensare solo all'inchiostro
+    @ObservationIgnored var comincia: () -> Void = {}
     /// Tocco del dito sulla pagina quando la tela è lì solo per la Pencil
     @ObservationIgnored var toccata: (CGPoint) -> Void = { _ in }
     @ObservationIgnored private var carico = false
@@ -112,6 +114,8 @@ final class Penna: NSObject, PKCanvasViewDelegate {
     }
 
     @objc private func tap(_ g: UITapGestureRecognizer) { toccata(g.location(in: tela)) }
+
+    func canvasViewDidBeginUsingTool(_ c: PKCanvasView) { comincia() }
 
     /// Finito il primo tratto con la Pencil si apre la barra e il dito torna a sfogliare.
     func canvasViewDidEndUsingTool(_ c: PKCanvasView) {

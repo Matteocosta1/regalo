@@ -118,8 +118,29 @@ struct Piatto: Identifiable, Hashable {
     }
 }
 
+/// Ricorda i risultati già calcolati: gli stessi nomi si confrontano di continuo, mentre lo schermo si muove.
+final class Ricordo<V>: @unchecked Sendable {
+    private var cassetto: [String: V] = [:]
+    private let serratura = NSLock()
+
+    func prendi(_ k: String, _ calcola: (String) -> V) -> V {
+        serratura.lock()
+        let gia = cassetto[k]
+        serratura.unlock()
+        if let gia { return gia }
+        let v = calcola(k)
+        serratura.lock()
+        if cassetto.count > 3000 { cassetto.removeAll() }
+        cassetto[k] = v
+        serratura.unlock()
+        return v
+    }
+}
+
 /// Confronta i nomi degli ingredienti: «Pomodori» e «pomodoro», «Petto di pollo» e «pollo».
 enum Dispensa {
+    private static let paroleNote = Ricordo<[String]>(), nomiNoti = Ricordo<String>(), repartiNoti = Ricordo<String>()
+
     private static let vuote: Set<String> = ["di", "del", "della", "dello", "dei", "degli", "delle", "al", "alla", "allo", "all", "ai", "agli", "alle", "con", "e", "in", "il", "lo", "la", "i", "gli", "le", "un", "una", "da", "per", "a", "d", "l", "fresco", "freschi", "fresca", "fresche", "ricetta", "pasta"]
 
     static func radice(_ p: String) -> String {
@@ -130,7 +151,9 @@ enum Dispensa {
         return r
     }
 
-    static func parole(_ s: String) -> [String] {
+    static func parole(_ s: String) -> [String] { paroleNote.prendi(s, dividi) }
+
+    private static func dividi(_ s: String) -> [String] {
         let tutte = s.piana.split { !$0.isLetter }.map(String.init).filter { !$0.isEmpty }
         let u = tutte.filter { !vuote.contains($0) }
         return (u.isEmpty ? tutte : u).map(radice)
@@ -147,7 +170,9 @@ enum Dispensa {
     }
 
     /// «400 g di maccheroni» → «Maccheroni»
-    static func nome(_ riga: String) -> String {
+    static func nome(_ riga: String) -> String { nomiNoti.prendi(riga, spoglia) }
+
+    private static func spoglia(_ riga: String) -> String {
         var s = riga.pulita
         let u = "kg|g|gr|ml|cl|l|litro|litri|cucchiai|cucchiaio|cucchiaini|cucchiaino|bustina|bustine|spicchi|spicchio|foglie|ciuffo|mazzetto|pizzico|bicchiere|fette|fetta"
         s = s.replacingOccurrences(of: "^(q\\.?\\s?b\\.?|un|una|uno|mezzo|mezza|qualche)\\s+(di\\s+)?", with: "", options: [.regularExpression, .caseInsensitive])
@@ -167,7 +192,9 @@ enum Dispensa {
     ]
     static var ordine: [String] { reparti.map(\.0) + ["Altro"] }
 
-    static func reparto(_ n: String) -> String {
+    static func reparto(_ n: String) -> String { repartiNoti.prendi(n, scaffale) }
+
+    private static func scaffale(_ n: String) -> String {
         let p = n.lowercased()
         return reparti.first { p.range(of: $0.1, options: .regularExpression) != nil }?.0 ?? "Altro"
     }

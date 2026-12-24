@@ -355,10 +355,12 @@ struct VistaCamera: View {
             modo = f.modo
             foto = f
             testo = f.testo
-            immagine = Fototeca.piena(f.file)
-            tradotta = f.tradotta.flatMap { Fototeca.piena($0) }
+            // subito la copia piccola, poi quella intera quando è pronta
+            immagine = Fototeca.mini(f.file, lato: 260)
             confine = 0.7
             withAnimation(.spring(duration: 0.42, bounce: 0.05)) { fase = .risultato }
+            if let i = await Fototeca.apri(f.file) { immagine = i }
+            if let t = f.tradotta { tradotta = await Fototeca.apri(t) }
             return
         }
         if let i = inizio { modo = i }
@@ -388,7 +390,8 @@ struct VistaCamera: View {
         #endif
         guard mio == turno else { return }
         guard let p = presa else { fase = .mira; return }
-        let i = p.ritagliata(riq.height > 0 ? riq.width / riq.height : 0.75)
+        let i = await p.ritaglio(riq.height > 0 ? riq.width / riq.height : 0.75)
+        guard mio == turno else { return }
         immagine = i
         obiettivo.spegni()
         messaggio = ""
@@ -401,10 +404,17 @@ struct VistaCamera: View {
         }
     }
 
-    private func salva(_ f: FotoSalvata, _ i: UIImage, tradotta t: UIImage? = nil, frase: String) {
+    private func salva(_ f: FotoSalvata, _ i: UIImage, tradotta t: UIImage? = nil, frase: String) async {
+        let mio = turno
         var f = f
-        f.file = Fototeca.salva(i)
-        f.tradotta = t.map { Fototeca.salva($0) }
+        f.file = await Fototeca.metti(i)
+        if let t { f.tradotta = await Fototeca.metti(t) }
+        guard mio == turno else {
+            // chiusa mentre si salvava
+            Fototeca.butta(f.file)
+            if let x = f.tradotta { Fototeca.butta(x) }
+            return
+        }
         modello.dati.foto.insert(f, at: 0)
         modello.pagFoto = "f0"
         foto = f
@@ -432,7 +442,7 @@ struct VistaCamera: View {
             try? await Task.sleep(for: .milliseconds(700))
         }
         guard mio == turno else { return }
-        salva(f, i, frase: frase)
+        await salva(f, i, frase: frase)
     }
 
     private func scansiona(_ i: UIImage, _ mio: Int) async {
@@ -442,7 +452,7 @@ struct VistaCamera: View {
         _ = await pausa
         guard mio == turno else { return }
         withAnimation(.easeInOut(duration: 0.35)) { immagine = d }
-        salva(FotoSalvata(modo: .scansiona, giorno: Giorno.oggi, file: "", nome: nome), d, frase: "Documento salvato.")
+        await salva(FotoSalvata(modo: .scansiona, giorno: Giorno.oggi, file: "", nome: nome), d, frase: "Documento salvato.")
     }
 
     private func trascrivi(_ i: UIImage, _ mio: Int) async {
@@ -463,7 +473,7 @@ struct VistaCamera: View {
         let prima = t.split(whereSeparator: \.isNewline).first.map(String.init) ?? ""
         let nome = prima.isEmpty ? "Foto" : prima.count > 34 ? String(prima.prefix(32)) + "…" : prima
         withAnimation(.easeOut(duration: 0.3)) { righe = [] }
-        salva(FotoSalvata(modo: .trascrivi, giorno: Giorno.oggi, file: "", nome: nome, testo: t), i, frase: t.isEmpty ? "" : "Ecco il testo.")
+        await salva(FotoSalvata(modo: .trascrivi, giorno: Giorno.oggi, file: "", nome: nome, testo: t), i, frase: t.isEmpty ? "" : "Ecco il testo.")
     }
 
     private func leggiPerTradurre(_ i: UIImage, _ mio: Int) async {
@@ -471,16 +481,16 @@ struct VistaCamera: View {
         guard mio == turno else { return }
         blocchi = Lettura.blocchi(r)
         let tutto = blocchi.map(\.testo).joined(separator: ". ")
-        guard !blocchi.isEmpty else { fallisci(i, "Non trovo testo in questa foto."); return }
+        guard !blocchi.isEmpty else { await fallisci(i, "Non trovo testo in questa foto."); return }
         let l = Lettura.lingua(tutto)
-        if l == "it" { fallisci(i, "Il testo è già in italiano."); return }
+        if l == "it" { await fallisci(i, "Il testo è già in italiano."); return }
         let c = TranslationSession.Configuration(source: l.map { Locale.Language(identifier: $0) }, target: Locale.Language(identifier: "it"))
         if richiesta == nil { richiesta = c } else { richiesta = c; richiesta?.invalidate() }
     }
 
-    private func fallisci(_ i: UIImage, _ m: String) {
+    private func fallisci(_ i: UIImage, _ m: String) async {
         messaggio = m
-        salva(FotoSalvata(modo: .traduci, giorno: Giorno.oggi, file: "", nome: "Foto"), i, frase: m)
+        await salva(FotoSalvata(modo: .traduci, giorno: Giorno.oggi, file: "", nome: "Foto"), i, frase: m)
     }
 
     /// La traduzione la fa il telefono, con le lingue di Apple: la prima volta chiede di scaricarle.
@@ -501,14 +511,15 @@ struct VistaCamera: View {
             let da = lingua.map { ("aeiou".contains($0.prefix(1)) ? "Dall'" : "Dal ") + $0 } ?? ""
             let nome = nuovi.first.map { $0.count > 34 ? String($0.prefix(32)) + "…" : $0 } ?? "Traduzione"
             let bello = nome == nome.uppercased() ? nome.lowercased().maiuscola : nome
-            salva(FotoSalvata(modo: .traduci, giorno: Giorno.oggi, file: "", nome: bello, testo: nuovi.joined(separator: "\n"), lingua: da), i, tradotta: dipinta, frase: "Ecco la traduzione. Gliela leggo?")
+            await salva(FotoSalvata(modo: .traduci, giorno: Giorno.oggi, file: "", nome: bello, testo: nuovi.joined(separator: "\n"), lingua: da), i, tradotta: dipinta, frase: "Ecco la traduzione. Gliela leggo?")
+            guard mio == turno else { return }
             withAnimation(.easeOut(duration: 0.9)) { confine = 1 }
             try? await Task.sleep(for: .seconds(1.3))
             guard mio == turno else { return }
             withAnimation(.spring(duration: 0.5)) { confine = 0.7 }
         } catch {
             guard mio == turno else { return }
-            fallisci(i, "Non sono riuscito a tradurre. Riprovi.")
+            await fallisci(i, "Non sono riuscito a tradurre. Riprovi.")
         }
     }
 }

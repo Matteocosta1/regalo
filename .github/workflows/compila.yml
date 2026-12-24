@@ -38,6 +38,8 @@ jobs:
           xcodebuild -version | tee esito/xcode.txt
           swiftc -O Comune/Giorno.swift Agenda/Frasario.swift prove/frasi/main.swift -o /tmp/frasi > esito/frasi.txt 2>&1 && /tmp/frasi >> esito/frasi.txt 2>&1 || true
           cat esito/frasi.txt
+          mkdir -p /tmp/t && swiftc -O Comune/Giorno.swift Cucina/Piatti.swift prove/tempo/main.swift -o /tmp/t/tempo > esito/tempo.txt 2>&1 && /tmp/t/tempo >> esito/tempo.txt 2>&1 || true
+          cat esito/tempo.txt
       - name: Compila per iPhone
         run: |
           : > build.log

@@ -163,7 +163,7 @@ final class Modello {
     /// Prima che l'app vada via si scrive subito tutto.
     func salvaSubito() {
         guard salvabile else { return }
-        archivio.subito(dati)
+        archivio.subito(dati, aspetta: true)
     }
 
     // MARK: Giorni

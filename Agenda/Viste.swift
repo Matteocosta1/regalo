@@ -194,6 +194,7 @@ struct VistaAppunti: View {
             m.dati.appunti[i].largo = Double(m.libroAppunti.misura.width)
             m.libroAppunti.scaduta(k)
         }
+        p.comincia = { m.libroAppunti.aspetta() }
         p.toccata = { q in tocca(q, m.libroAppunti.misura) }
         DispatchQueue.main.async { sistema(m.nota) }
     }

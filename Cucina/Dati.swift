@@ -169,7 +169,7 @@ final class Cambusa {
 
     func salvaSubito() {
         guard salvabile else { return }
-        archivio.subito(dati)
+        archivio.subito(dati, aspetta: true)
     }
 
     // MARK: Spesa
@@ -210,8 +210,18 @@ final class Cambusa {
 
     func manca(_ p: Piatto) -> [String] { p.ingredienti.filter { !Dispensa.ce($0, in: dati.frigo) } }
 
-    /// I piatti da proporre: prima quelli che si possono fare subito.
+    @ObservationIgnored private var fatte: (frigo: [String], giorno: String, piatti: [(Piatto, Int)])?
+
+    /// I piatti da proporre: prima quelli che si possono fare subito. Si ricalcolano solo se cambia il frigo o il giorno.
     func proposte() -> [(Piatto, Int)] {
+        let f = dati.frigo, g = Giorno.oggi
+        if let x = fatte, x.frigo == f, x.giorno == g { return x.piatti }
+        let v = scegliPiatti()
+        fatte = (f, g, v)
+        return v
+    }
+
+    private func scegliPiatti() -> [(Piatto, Int)] {
         guard !dati.frigo.isEmpty else {
             let g = Giorno.calendario.component(.dayOfYear, from: Date())
             let n = Piatto.tutti.count

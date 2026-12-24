@@ -17,6 +17,8 @@ final class Obiettivo {
         let ok = AVCaptureDevice.authorizationStatus(for: .video) == .authorized ? true : await AVCaptureDevice.requestAccess(for: .video)
         guard ok else { stato = .negato; return }
         let partita = await motore.accendi { c in Task { @MainActor in codici?(c) } }
+        // chiusa mentre si accendeva: non deve restare accesa
+        guard !Task.isCancelled else { motore.spegni(); return }
         stato = partita ? .pronto : .assente
         #endif
     }
@@ -133,6 +135,14 @@ nonisolated final class MotoreCamera: NSObject, @unchecked Sendable, AVCapturePh
         }
     }
 
+    /// Arriva sempre per ultima, anche quando lo scatto non riesce: nessuno resta ad aspettare.
+    func photoOutput(_ output: AVCapturePhotoOutput, didFinishCaptureFor resolvedSettings: AVCaptureResolvedPhotoSettings, error: Error?) {
+        coda.async {
+            self.attesa?.resume(returning: nil)
+            self.attesa = nil
+        }
+    }
+
     func metadataOutput(_ output: AVCaptureMetadataOutput, didOutput oggetti: [AVMetadataObject], from connection: AVCaptureConnection) {
         guard let c = oggetti.compactMap({ ($0 as? AVMetadataMachineReadableCodeObject)?.stringValue }).first else { return }
         letto?(c)
@@ -173,10 +183,12 @@ struct Anteprima: UIViewRepresentable {
     func updateUIView(_ v: Vetro, context: Context) {}
 }
 
-@MainActor
 extension UIImage {
+    /// La foto appena scattata, ritagliata e pronta: il lavoro si fa lontano dallo schermo.
+    func ritaglio(_ proporzione: CGFloat) async -> UIImage { await Task.detached(priority: .userInitiated) { self.ritagliata(proporzione) }.value }
+
     /// Tiene la parte centrale con le proporzioni del riquadro: quello che si vedeva è quello che resta.
-    func ritagliata(_ proporzione: CGFloat) -> UIImage {
+    private func ritagliata(_ proporzione: CGFloat) -> UIImage {
         let i = Fototeca.ridotta(self, lato: 3000)
         guard let c = i.cgImage, proporzione > 0 else { return self }
         let w = CGFloat(c.width), h = CGFloat(c.height)

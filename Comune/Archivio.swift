@@ -19,7 +19,9 @@ final class Archivio<Dati: Codable> {
         return nil
     }
 
-    /// Salva poco dopo l'ultima modifica, fuori dal filo principale.
+    private struct Pacco: @unchecked Sendable { let dati: Dati }
+
+    /// Salva poco dopo l'ultima modifica.
     func salva(_ dati: @escaping () -> Dati) {
         attesa?.cancel()
         attesa = Task {
@@ -29,11 +31,15 @@ final class Archivio<Dati: Codable> {
         }
     }
 
-    func subito(_ dati: Dati) {
+    /// Prepara e scrive il file lontano dallo schermo. Quando l'app sta per andare via (`aspetta`) si attende che sia scritto.
+    func subito(_ dati: Dati, aspetta: Bool = false) {
         attesa?.cancel()
-        guard let d = try? JSONEncoder().encode(dati) else { return }
-        let f = file
-        Cartella.coda.async { try? d.write(to: f, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) }
+        let f = file, p = Pacco(dati: dati)
+        let scrivi: @Sendable () -> Void = {
+            guard let d = try? JSONEncoder().encode(p.dati) else { return }
+            try? d.write(to: f, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+        }
+        if aspetta { Cartella.coda.sync(execute: scrivi) } else { Cartella.coda.async(execute: scrivi) }
     }
 }
 
@@ -47,6 +53,8 @@ enum Cartella {
     }()
 
     static func immagine(_ nome: String) -> URL { base.appendingPathComponent("Immagini").appendingPathComponent(nome) }
+    /// La copia piccola della foto, per album e pagine: si legge in un attimo.
+    static func piccola(_ nome: String) -> URL { immagine("m-" + nome) }
 }
 
 /// Le fotografie salvate: piena misura su disco, miniature pronte in memoria.
@@ -58,16 +66,28 @@ enum Fototeca {
         return c
     }()
 
-    static func salva(_ i: UIImage, lato: CGFloat = 2400) -> String {
+    private nonisolated static let latoPiccolo: CGFloat = 780
+
+    nonisolated static func salva(_ i: UIImage, lato: CGFloat = 2400) -> String {
         let nome = UUID().uuidString + ".jpg"
-        let r = ridotta(i, lato: lato)
-        if let d = r.jpegData(compressionQuality: 0.86) {
-            try? d.write(to: Cartella.immagine(nome), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
-        }
+        let r = ridotta(i, lato: lato), p = ridotta(r, lato: latoPiccolo)
+        let modo: Data.WritingOptions = [.atomic, .completeFileProtectionUntilFirstUserAuthentication]
+        if let d = r.jpegData(compressionQuality: 0.86) { try? d.write(to: Cartella.immagine(nome), options: modo) }
+        if let d = p.jpegData(compressionQuality: 0.84) { try? d.write(to: Cartella.piccola(nome), options: modo) }
         return nome
     }
 
     static func piena(_ nome: String) -> UIImage? { UIImage(contentsOfFile: Cartella.immagine(nome).path) }
+
+    // Ridurre, salvare e aprire una foto intera costa decine di millisecondi: queste lo fanno lontano dallo schermo.
+    static func metti(_ i: UIImage, lato: CGFloat = 2400) async -> String { await Task.detached(priority: .userInitiated) { salva(i, lato: lato) }.value }
+    static func riduci(_ i: UIImage, lato: CGFloat) async -> UIImage { await Task.detached(priority: .userInitiated) { ridotta(i, lato: lato) }.value }
+    static func apri(_ nome: String) async -> UIImage? {
+        await Task.detached(priority: .userInitiated) { () -> UIImage? in
+            let i = UIImage(contentsOfFile: Cartella.immagine(nome).path)
+            return i?.preparingForDisplay() ?? i
+        }.value
+    }
 
     /// Miniatura decodificata, della misura giusta per lo schermo.
     static func mini(_ nome: String, lato: CGFloat = 220) -> UIImage? {
@@ -75,7 +95,8 @@ enum Fototeca {
         if let i = memoria.object(forKey: k) { return i }
         let o: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true,
                                   kCGImageSourceShouldCacheImmediately: true, kCGImageSourceThumbnailMaxPixelSize: lato * 3]
-        guard let s = CGImageSourceCreateWithURL(Cartella.immagine(nome) as CFURL, nil),
+        let piccola = Cartella.piccola(nome), basta = lato * 3 <= latoPiccolo && FileManager.default.fileExists(atPath: piccola.path)
+        guard let s = CGImageSourceCreateWithURL((basta ? piccola : Cartella.immagine(nome)) as CFURL, nil),
               let c = CGImageSourceCreateThumbnailAtIndex(s, 0, o as CFDictionary) else { return nil }
         let i = UIImage(cgImage: c, scale: 3, orientation: .up)
         memoria.setObject(i, forKey: k, cost: c.width * c.height * 4)
@@ -83,11 +104,14 @@ enum Fototeca {
     }
 
     static func butta(_ nome: String) {
-        let u = Cartella.immagine(nome)
-        Cartella.coda.async { try? FileManager.default.removeItem(at: u) }
+        let u = Cartella.immagine(nome), p = Cartella.piccola(nome)
+        Cartella.coda.async {
+            try? FileManager.default.removeItem(at: u)
+            try? FileManager.default.removeItem(at: p)
+        }
     }
 
-    static func ridotta(_ i: UIImage, lato: CGFloat) -> UIImage {
+    nonisolated static func ridotta(_ i: UIImage, lato: CGFloat) -> UIImage {
         let w = i.size.width * i.scale, h = i.size.height * i.scale, k = min(1, lato / max(w, h, 1))
         if k >= 1, i.imageOrientation == .up { return i }
         let f = UIGraphicsImageRendererFormat()

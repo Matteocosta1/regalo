@@ -61,6 +61,8 @@ struct Radice: View {
                 Voce.comune.zitta()
             case .active:
                 if let v = via, m.aperta, Date().timeIntervalSince(v) > 300 { chiudi() }
+                // riaperta in un altro giorno: si riparte da oggi, non dalla pagina di ieri
+                if let v = via, Giorno.chiave(v) != Giorno.oggi { m.giorno = Giorno.oggi }
                 via = nil
                 if !m.aperta, serratura.stato == .chiusa, m.dati.scelte.volto, !provando { serratura.volto() }
             default: break
@@ -77,6 +79,7 @@ struct Radice: View {
     }
 
     private func avvia() {
+        _ = Voce.comune
         #if DEBUG
         if Prova.attiva { prova(); return }
         #endif
@@ -148,6 +151,8 @@ struct Interno: View {
     let chiudi: () -> Void
     @State private var detta = Ascolto()
     @State private var primaDetta = ""
+    @State private var notaDetta = ""
+    @Environment(\.scenePhase) private var fase
     @State private var manda: DaCondividere?
     @Environment(\.displayScale) private var scala
 
@@ -300,8 +305,10 @@ struct Interno: View {
         .overlay(alignment: .top) { Color.rigo.frame(height: 1) }
         .clipped()
         .animation(.spring(duration: 0.26, bounce: 0.05), value: m.penna.attiva)
-        .onChange(of: detta.testo) { _, t in scriviDetto(t) }
+        .onChange(of: detta.testo) { _, t in if detta.attivo { scriviDetto(t) } }
         .onChange(of: m.nota) { _, _ in detta.ferma() }
+        .onChange(of: m.penna.attiva) { _, si in if !si { detta.concludi() } }
+        .onChange(of: fase) { _, f in if f == .background { detta.concludi() } }
     }
 
     /// Dettatura: le parole compaiono sulla pagina mentre si parla.
@@ -310,14 +317,19 @@ struct Interno: View {
         guard let (i, _) = modello.appunto(modello.nota) else { return }
         let t = modello.dati.appunti[i].testo
         primaDetta = t.isEmpty ? "" : t + "\n"
+        notaDetta = modello.nota
         Task {
-            let ok = await detta.inizia(pausa: 3.5, attesa: 8) { _ in modello.libroAppunti.rinfresca() }
+            let ok = await detta.inizia(pausa: 3.5, attesa: 8) { t in
+                scriviDetto(t)
+                modello.libroAppunti.rinfresca()
+            }
             if !ok { modello.avvisi.mostra("Il microfono è spento per questa app.") }
         }
     }
 
     private func scriviDetto(_ t: String) {
-        guard detta.attivo, !t.isEmpty, let (i, _) = modello.appunto(modello.nota) else { return }
+        // solo nell'appunto dove si è cominciato a parlare
+        guard !t.isEmpty, modello.nota == notaDetta, let (i, _) = modello.appunto(modello.nota) else { return }
         modello.dati.appunti[i].testo = primaDetta + t
     }
 }

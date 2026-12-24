@@ -139,7 +139,8 @@ struct VistaObiettivo: View {
         lampo = 0.95
         withAnimation(.easeOut(duration: 0.45)) { lampo = 0 }
         guard let p = await obiettivo.scatta(), mio == turno else { return }
-        let i = p.ritagliata(0.75)
+        let i = await p.ritaglio(0.75)
+        guard mio == turno else { return }
         foto = i
         lavora = true
         obiettivo.spegni()
@@ -170,11 +171,13 @@ struct VistaObiettivo: View {
     private func usa() {
         let m = modello
         if let v = m.dati.fotoFrigo { Fototeca.butta(v) }
-        if let f = foto { m.dati.fotoFrigo = Fototeca.salva(f, lato: 1800) }
+        m.dati.fotoFrigo = nil
         m.dati.etichette = trovati
         m.dati.frigo = trovati.map(\.nome)
         m.entrata += 1
         esci()
+        // la foto si salva mentre la pagina entra, senza rallentarla
+        if let f = foto { Task { m.dati.fotoFrigo = await Fototeca.metti(f, lato: 1800) } }
     }
 
     // MARK: Codice a barre

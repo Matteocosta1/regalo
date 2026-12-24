@@ -372,6 +372,13 @@ final class CucinaTocchi: Base {
         vedi("si può annullare", ce(bottone("Annulla")))
         tocca(bottone("Annulla"), "Annulla")
         vedi("annullato: la lista torna", ce(conTesto("Ricotta salata")))
+        let riga = bottone("Preso Pane")
+        if ce(riga) {
+            riga.coordinate(withNormalizedOffset: CGVector(dx: 6, dy: 0.5)).press(forDuration: 0.02, thenDragTo: punto(0.02, 0.6), withVelocity: .fast, thenHoldForDuration: 0)
+            dormi(1.2)
+            foto("riga-tolta")
+            vedi("scorrendo a sinistra si toglie", !bottone("Preso Pane").exists)
+        }
     }
 
     func test5Libro() {
@@ -401,10 +408,18 @@ final class CucinaTocchi: Base {
         tocca(bottone("Fine"), "Fine sopra la tastiera")
         dormi(0.8)
         vedi("Salva si vede", bottone("Salva").isHittable)
+        // il numero delle persone, poi subito Salva senza chiudere la tastiera
+        let persone = app.textFields.element(boundBy: 1)
+        persone.tap()
+        dormi(0.6)
+        persone.typeText(XCUIKeyboardKey.delete.rawValue + "6")
+        foto("persone")
+        if !bottone("Salva").isHittable { tocca(bottone("Fine"), "Fine"); dormi(0.6) }
         tocca(bottone("Salva"), "Salva")
         dormi(2)
         foto("salvata")
         vedi("ricetta nuova nel libro", ce(conTesto("Caponata di Sara")))
+        vedi("il numero di persone è rimasto", conTesto("6 persone").exists)
     }
 
     func test6Sezioni() {

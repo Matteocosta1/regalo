@@ -81,7 +81,8 @@ final class VisoreView: UIView, UIScrollViewDelegate, UIGestureRecognizerDelegat
 
     func carica(_ f: FotoAperta) {
         foto = f
-        quadro.image = f.immagine
+        // già decodificata: altrimenti l'apertura perde qualche fotogramma
+        quadro.image = f.immagine.preparingForDisplay() ?? f.immagine
         titolo.text = f.titolo
         pillola.isHidden = f.titolo.isEmpty
     }

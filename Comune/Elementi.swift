@@ -292,7 +292,7 @@ struct Onda: View {
     private static let fasi: [Double] = [0, 0.9, 2.2, 0.4, 1.7]
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1 / 60, paused: !attiva)) { t in
+        TimelineView(.animation(paused: !attiva)) { t in
             let ora = t.date.timeIntervalSinceReferenceDate
             HStack(spacing: 4) {
                 ForEach(0..<5, id: \.self) { i in
@@ -318,7 +318,11 @@ struct Assistente: View {
     @State private var scritto = ""
     @State private var pensa = false
     @State private var ascolto = Ascolto()
+    /// Finché la scheda è aperta: dopo, le risposte in arrivo non devono più parlare né riaprire il microfono.
+    @State private var viva = false
+    @State private var domanda = 0
     @FocusState private var scrive: Bool
+    @Environment(\.scenePhase) private var fase
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -373,6 +377,7 @@ struct Assistente: View {
             }
         }
         .onAppear {
+            viva = true
             frase = ciao
             #if DEBUG
             if Prova.attiva { return }
@@ -380,13 +385,17 @@ struct Assistente: View {
             ascolta()
         }
         .onChange(of: scrive) { _, si in if si { ascolto.ferma() } }
+        .onChange(of: fase) { _, f in if f == .background { ascolto.ferma() } }
         .onDisappear {
+            viva = false
             ascolto.ferma()
             Voce.comune.zitta()
         }
     }
 
     private func ascolta() {
+        // se intanto è partita una telefonata o l'app è stata lasciata, il microfono resta spento
+        guard viva, UIApplication.shared.applicationState == .active else { return }
         Voce.comune.zitta()
         Task {
             _ = await ascolto.inizia { t in
@@ -406,9 +415,12 @@ struct Assistente: View {
     private func chiedi(_ q: String, aVoce: Bool) {
         ascolto.ferma()
         Voce.comune.zitta()
+        domanda += 1
+        let questa = domanda
         Task {
             pensa = true
             let r = await rispondi(q)
+            guard viva, questa == domanda else { return }
             pensa = false
             withAnimation(.easeOut(duration: 0.2)) { frase = r }
             guard conVoce else { return }
