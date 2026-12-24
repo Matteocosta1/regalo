@@ -231,9 +231,11 @@ struct PaginaRicettario: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .overlay(alignment: .bottomLeading) {
             HStack(spacing: 8) {
-                TastoSpesa(testo: manca.isEmpty ? "Ha tutto" : "Spesa", acceso: !manca.isEmpty, modello: modello) {
-                    for n in manca.reversed() { modello.compra(n, per: r.nome) }
-                    modello.avvisi.mostra(manca.count == 1 ? "1 prodotto in Spesa" : "\(manca.count) prodotti in Spesa")
+                if !r.ingredienti.isEmpty {
+                    TastoSpesa(testo: manca.isEmpty ? "Ha tutto" : "Spesa", acceso: !manca.isEmpty, modello: modello) {
+                        for n in manca.reversed() { modello.compra(n, per: r.nome) }
+                        modello.avvisi.mostra(manca.count == 1 ? "1 prodotto in Spesa" : "\(manca.count) prodotti in Spesa")
+                    }
                 }
                 if r.passi.isEmpty { modifica(r) }
             }

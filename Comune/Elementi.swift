@@ -199,6 +199,8 @@ private struct Pannello<C: View>: View {
         .foregroundStyle(tema.inchiostro)
         .background(tema.fondo)
         .clipShape(UnevenRoundedRectangle(topLeadingRadius: 22, topTrailingRadius: 22, style: .continuous))
+        // la tastiera di iOS 26 ha gli angoli tondi: dietro deve continuare la scheda
+        .background(alignment: .bottom) { if tastiera { tema.fondo.frame(height: 90).offset(y: 88) } }
         .offset(y: max(0, giu))
         .gesture(trascina)
     }

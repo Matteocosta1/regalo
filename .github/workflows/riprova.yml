@@ -4,7 +4,7 @@ name: Riprova
 
 on:
   workflow_run:
-    workflows: [Compila, Tocchi, Prove Agenda, Prove Cucina]
+    workflows: [Compila, Tocchi, Tocchi 18, Prove Agenda, Prove Cucina]
     types: [completed]
 
 permissions:

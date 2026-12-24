@@ -3,8 +3,8 @@
 mkdir -p esito /tmp/tocchi && rm -f /tmp/tocchi/*
 xcodebuild -version > esito/simulatori.txt; xcrun simctl list runtimes >> esito/simulatori.txt; xcrun simctl list devices available | grep iPhone >> esito/simulatori.txt
 ID=$(xcrun simctl list devices available | grep -E "iPhone 1[5-9]( Pro)? \(" | head -1 | grep -oE "[0-9A-F-]{36}")
-if [ -s prove/telefono.txt ]; then
-  read -r VERS MOD < prove/telefono.txt
+if [ -n "$TELEFONO" ]; then
+  read -r VERS MOD <<< "$TELEFONO"
   RT=com.apple.CoreSimulator.SimRuntime.iOS-${VERS//./-}
   if [ "$VERS" != 26 ]; then
     xcrun simctl list runtimes | grep -q "$RT" || xcodebuild -downloadPlatform iOS -buildVersion "$VERS" 2>&1 | tail -3 >> esito/simulatori.txt
@@ -18,7 +18,7 @@ wait
 P=$(find /tmp/sim/Build/Products/Debug-iphonesimulator -maxdepth 1 -name "$APP.app")
 xcrun simctl install "$ID" "$P"
 xcrun simctl spawn "$ID" notifyutil -s com.apple.BiometricKit.enrollmentChanged 1; xcrun simctl spawn "$ID" notifyutil -p com.apple.BiometricKit.enrollmentChanged
-(while true; do xcrun simctl spawn "$ID" notifyutil -s com.apple.BiometricKit.enrollmentChanged 1; xcrun simctl spawn "$ID" notifyutil -p com.apple.BiometricKit.enrollmentChanged; xcrun simctl spawn "$ID" notifyutil -p com.apple.BiometricKit_Sim.pearl.match; sleep 2; done) > /dev/null 2>&1 &
+(while true; do xcrun simctl spawn "$ID" notifyutil -s com.apple.BiometricKit.enrollmentChanged 1; xcrun simctl spawn "$ID" notifyutil -p com.apple.BiometricKit.enrollmentChanged; xcrun simctl spawn "$ID" notifyutil -p com.apple.BiometricKit_Sim.pearl.match; xcrun simctl spawn "$ID" notifyutil -p com.apple.BiometricKit_Sim.fingerTouch.match; sleep 2; done) > /dev/null 2>&1 &
 VOLTO=$!
 xcrun simctl spawn "$ID" log stream --level default --predicate "process == \"$APP\" AND eventMessage CONTAINS \"PROVA\"" > /tmp/registro.txt 2>&1 &
 LOG=$!

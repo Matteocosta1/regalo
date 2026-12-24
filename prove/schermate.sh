@@ -4,9 +4,9 @@ mkdir -p esito && date > esito/tempi.txt
 xcrun simctl list runtimes > esito/simulatori.txt
 xcrun simctl list devices available >> esito/simulatori.txt
 ID=$(xcrun simctl list devices available | grep -E "iPhone 1[5-9]( Pro)? \(" | head -1 | grep -oE "[0-9A-F-]{36}")
-# prove/telefono.txt, se c'è: versione di iOS e modello su cui provare, per esempio «18.6 iPhone-SE-3rd-generation»
-if [ -s prove/telefono.txt ]; then
-  read -r VERS MOD < prove/telefono.txt
+# TELEFONO, se c'è: versione di iOS e modello su cui provare, per esempio «18.6 iPhone-SE-3rd-generation»
+if [ -n "$TELEFONO" ]; then
+  read -r VERS MOD <<< "$TELEFONO"
   RT=com.apple.CoreSimulator.SimRuntime.iOS-${VERS//./-}
   if [ "$VERS" != 26 ]; then
     xcrun simctl list runtimes | grep -q "$RT" || xcodebuild -downloadPlatform iOS -buildVersion "$VERS" 2>&1 | tail -3 >> esito/simulatori.txt
