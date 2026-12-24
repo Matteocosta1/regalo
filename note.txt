@@ -1,0 +1,34 @@
+OK  AgendaTocchi Face ID e copertina che si apre
+OK  AgendaTocchi la scheda del nuovo impegno sale
+OK  AgendaTocchi impegno segnato
+OK  AgendaTocchi dopo la chiusura l'impegno c'è ancora
+OK  AgendaTocchi impegno eliminato
+OK  AgendaTocchi il logo richiude l'agenda
+OK  AgendaTocchi tocco su un impegno: si apre la scheda
+OK  AgendaTocchi toccando fuori la scheda si chiude
+OK  AgendaTocchi tocco su un'ora vuota: nuovo impegno
+OK  AgendaTocchi impegno alle 9
+OK  AgendaTocchi la scheda si chiude trascinandola giù
+OK  AgendaTocchi oggi
+OK  AgendaTocchi sfoglio avanti
+OK  AgendaTocchi sfoglio indietro
+OK  AgendaTocchi sfoglio che parte da un impegno
+OK  AgendaTocchi sfogliando non si apre l'impegno
+OK  AgendaTocchi cinque sfogli di fila
+OK  AgendaTocchi torna a oggi
+OK  AgendaTocchi sfoglio lasciato a metà: resta sulla pagina
+OK  AgendaTocchi Domani
+OK  AgendaTocchi appunto aperto
+OK  AgendaTocchi foglio di condivisione
+OK  AgendaTocchi si scrive nell'appunto
+OK  AgendaTocchi Fine chiude la tastiera
+OK  AgendaTocchi la barra della penna si chiude
+OK  AgendaTocchi scheda del contatto
+OK  AgendaTocchi modifica del contatto
+OK  AgendaTocchi cerca trova Pier
+OK  AgendaTocchi tastierino
+OK  AgendaTocchi codice cambiato
+OK  AgendaTocchi assistente aperto
+OK  AgendaTocchi risponde su domani
+OK  AgendaTocchi segna un impegno
+OK  AgendaTocchi si apre la foto
