@@ -1,0 +1,156 @@
+2026-12-24 06:29:08.533603+0000 0x12f63    Default     0x0                  26766  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:08.673773+0000 0x12f63    Default     0x0                  26766  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:09.353436+0000 0x12f58    Default     0x0                  26766  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:09.355539+0000 0x12f58    Default     0x0                  26766  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:09.355849+0000 0x12ed8    Default     0x0                  26766  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:09.357891+0000 0x12ed8    Default     0x0                  26766  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:09.625347+0000 0x12f58    Default     0x0                  26766  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:09.627140+0000 0x12f58    Default     0x0                  26766  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:18.524211+0000 0x1327f    Default     0x0                  27090  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:18.557941+0000 0x1327f    Default     0x0                  27090  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:18.786836+0000 0x1327e    Default     0x0                  27090  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:18.788709+0000 0x1327e    Default     0x0                  27090  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:18.788874+0000 0x1327e    Default     0x0                  27090  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:18.790480+0000 0x1327e    Default     0x0                  27090  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:19.060129+0000 0x13287    Default     0x0                  27090  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:19.062071+0000 0x13287    Default     0x0                  27090  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:23.751982+0000 0x137e2    Default     0x0                  27700  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:23.786096+0000 0x137e2    Default     0x0                  27700  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:24.532112+0000 0x137e0    Default     0x0                  27700  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:24.534126+0000 0x137e0    Default     0x0                  27700  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:24.534277+0000 0x137e6    Default     0x0                  27700  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:24.535822+0000 0x137e6    Default     0x0                  27700  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:24.816172+0000 0x137e0    Default     0x0                  27700  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:24.817780+0000 0x137e0    Default     0x0                  27700  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:29.144248+0000 0x13992    Default     0x0                  27887  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:29.191713+0000 0x13992    Default     0x0                  27887  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:29.948258+0000 0x1398f    Default     0x0                  27887  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:29.950223+0000 0x1398f    Default     0x0                  27887  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:29.950396+0000 0x1398f    Default     0x0                  27887  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:29.951951+0000 0x1398f    Default     0x0                  27887  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:30.220396+0000 0x1398f    Default     0x0                  27887  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:30.222694+0000 0x1398f    Default     0x0                  27887  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:35.788445+0000 0x13b15    Default     0x0                  27958  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:35.837702+0000 0x13b15    Default     0x0                  27958  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:36.467136+0000 0x13b1a    Default     0x0                  27958  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:36.469096+0000 0x13b1a    Default     0x0                  27958  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:36.469267+0000 0x13b1a    Default     0x0                  27958  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:36.470729+0000 0x13b1a    Default     0x0                  27958  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:36.752555+0000 0x13b19    Default     0x0                  27958  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:36.754388+0000 0x13b19    Default     0x0                  27958  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:43.270791+0000 0x14173    Default     0x0                  28727  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:43.309888+0000 0x14173    Default     0x0                  28727  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:43.609301+0000 0x14172    Default     0x0                  28727  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:43.611487+0000 0x14172    Default     0x0                  28727  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:43.611762+0000 0x14172    Default     0x0                  28727  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:43.614151+0000 0x14172    Default     0x0                  28727  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:43.878814+0000 0x14173    Default     0x0                  28727  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:43.880729+0000 0x14173    Default     0x0                  28727  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:50.742850+0000 0x1429a    Default     0x0                  28771  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:50.795895+0000 0x1429a    Default     0x0                  28771  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:51.126764+0000 0x14295    Default     0x0                  28771  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:51.129228+0000 0x14295    Default     0x0                  28771  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:51.129559+0000 0x14299    Default     0x0                  28771  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:51.131364+0000 0x14299    Default     0x0                  28771  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:51.400286+0000 0x14299    Default     0x0                  28771  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:51.402225+0000 0x14299    Default     0x0                  28771  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:56.977737+0000 0x148a1    Default     0x0                  29430  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:57.015331+0000 0x148a1    Default     0x0                  29430  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:57.293450+0000 0x148a0    Default     0x0                  29430  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:57.296208+0000 0x148a0    Default     0x0                  29430  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:57.296557+0000 0x148a1    Default     0x0                  29430  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:57.298260+0000 0x148a1    Default     0x0                  29430  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:29:57.565666+0000 0x148a2    Default     0x0                  29430  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:29:57.567511+0000 0x148a2    Default     0x0                  29430  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:03.215272+0000 0x14a1e    Default     0x0                  29590  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:03.271836+0000 0x14a1e    Default     0x0                  29590  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:03.523575+0000 0x14a1e    Default     0x0                  29590  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:03.528778+0000 0x14a1e    Default     0x0                  29590  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:03.529076+0000 0x14a1e    Default     0x0                  29590  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:03.532377+0000 0x14a1e    Default     0x0                  29590  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:03.797061+0000 0x14a24    Default     0x0                  29590  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:03.798741+0000 0x14a24    Default     0x0                  29590  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:09.467500+0000 0x14bc5    Default     0x0                  29695  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:09.522510+0000 0x14bc5    Default     0x0                  29695  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:09.711006+0000 0x14bc5    Default     0x0                  29695  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:09.714452+0000 0x14bc5    Default     0x0                  29695  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:09.714645+0000 0x14bc8    Default     0x0                  29695  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:09.716240+0000 0x14bc8    Default     0x0                  29695  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:09.983205+0000 0x14bc8    Default     0x0                  29695  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:09.984872+0000 0x14bc8    Default     0x0                  29695  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:16.631292+0000 0x15492    Default     0x0                  30725  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:16.660389+0000 0x15492    Default     0x0                  30725  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:17.091869+0000 0x154b2    Default     0x0                  30725  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:17.093833+0000 0x154b2    Default     0x0                  30725  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:17.093993+0000 0x154b2    Default     0x0                  30725  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:17.095631+0000 0x154b2    Default     0x0                  30725  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:17.385737+0000 0x15497    Default     0x0                  30725  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:17.387707+0000 0x15497    Default     0x0                  30725  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:23.848630+0000 0x1564b    Default     0x0                  30879  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:23.875661+0000 0x1564b    Default     0x0                  30879  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:24.114222+0000 0x1564d    Default     0x0                  30879  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:24.116304+0000 0x1564d    Default     0x0                  30879  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:24.116466+0000 0x1564d    Default     0x0                  30879  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:24.118057+0000 0x1564d    Default     0x0                  30879  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:24.385258+0000 0x15649    Default     0x0                  30879  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:24.386804+0000 0x15649    Default     0x0                  30879  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:34.943608+0000 0x15d2d    Default     0x0                  31629  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:34.973537+0000 0x15d2d    Default     0x0                  31629  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:35.375916+0000 0x15d2b    Default     0x0                  31629  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:35.378020+0000 0x15d2b    Default     0x0                  31629  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:35.378208+0000 0x15d2b    Default     0x0                  31629  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:35.379885+0000 0x15d2b    Default     0x0                  31629  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:35.649782+0000 0x15d2b    Default     0x0                  31629  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:35.651740+0000 0x15d2b    Default     0x0                  31629  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:41.689809+0000 0x16105    Default     0x0                  32020  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:41.725450+0000 0x16105    Default     0x0                  32020  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:41.967462+0000 0x16103    Default     0x0                  32020  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:41.969262+0000 0x16103    Default     0x0                  32020  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:41.969400+0000 0x16103    Default     0x0                  32020  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:41.971022+0000 0x16103    Default     0x0                  32020  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:42.257002+0000 0x16105    Default     0x0                  32020  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:42.258865+0000 0x16105    Default     0x0                  32020  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:48.131398+0000 0x164c4    Default     0x0                  32434  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:48.156953+0000 0x164c4    Default     0x0                  32434  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:48.556340+0000 0x164bf    Default     0x0                  32434  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:48.558169+0000 0x164bf    Default     0x0                  32434  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:48.558437+0000 0x164bf    Default     0x0                  32434  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:48.560173+0000 0x164bf    Default     0x0                  32434  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:48.829434+0000 0x164c2    Default     0x0                  32434  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:48.831238+0000 0x164c2    Default     0x0                  32434  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:56.481421+0000 0x1669c    Default     0x0                  32530  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:56.527385+0000 0x1669c    Default     0x0                  32530  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:56.901506+0000 0x1669a    Default     0x0                  32530  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:56.903240+0000 0x1669a    Default     0x0                  32530  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:56.903618+0000 0x1669a    Default     0x0                  32530  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:56.905213+0000 0x1669a    Default     0x0                  32530  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:30:57.183595+0000 0x1669b    Default     0x0                  32530  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:30:57.185282+0000 0x1669b    Default     0x0                  32530  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:31:03.786665+0000 0x16cde    Default     0x0                  33235  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:31:03.812039+0000 0x16cde    Default     0x0                  33235  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:31:04.162676+0000 0x16cdc    Default     0x0                  33235  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:31:04.164800+0000 0x16cdc    Default     0x0                  33235  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:31:04.164973+0000 0x16cdc    Default     0x0                  33235  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:31:04.166793+0000 0x16cdc    Default     0x0                  33235  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:31:04.449419+0000 0x16cd9    Default     0x0                  33235  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:31:04.451202+0000 0x16cd9    Default     0x0                  33235  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:31:05.979409+0000 0x16cd9    Default     0x0                  33235  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:31:05.984321+0000 0x16cd9    Default     0x0                  33235  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:31:06.004336+0000 0x16ce0    Default     0x0                  33235  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:31:06.007968+0000 0x16ce0    Default     0x0                  33235  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:31:09.957267+0000 0x16e01    Default     0x0                  33276  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:31:09.987742+0000 0x16e01    Default     0x0                  33276  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:31:16.027477+0000 0x17457    Default     0x0                  33972  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:31:16.076901+0000 0x17457    Default     0x0                  33972  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:31:21.203514+0000 0x176a6    Default     0x0                  34142  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:31:21.244384+0000 0x176a6    Default     0x0                  34142  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:31:29.453772+0000 0x17d8a    Default     0x0                  34468  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:31:29.490183+0000 0x17d8a    Default     0x0                  34468  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:31:31.282267+0000 0x17d8a    Default     0x0                  34468  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:31:31.286608+0000 0x17d8a    Default     0x0                  34468  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:31:32.526368+0000 0x17d8a    Default     0x0                  34468  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:31:32.530263+0000 0x17d8a    Default     0x0                  34468  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:31:36.035233+0000 0x18307    Default     0x0                  35450  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:31:36.073323+0000 0x18307    Default     0x0                  35450  0    Cucina: (Foundation) PROVA voci lette
+2026-12-24 06:31:37.573056+0000 0x18301    Default     0x0                  35450  0    Cucina: (Foundation) PROVA leggo le voci
+2026-12-24 06:31:37.578045+0000 0x18301    Default     0x0                  35450  0    Cucina: (Foundation) PROVA voci lette

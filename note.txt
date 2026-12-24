@@ -1,0 +1,31 @@
+OK  CucinaTocchi dal piatto si entra in cucina
+OK  CucinaTocchi aggiunto alla spesa
+OK  CucinaTocchi dopo la chiusura la spesa c'è ancora
+OK  CucinaTocchi scorrendo non si apre nessuna ricetta
+OK  CucinaTocchi scheda del piatto
+OK  CucinaTocchi quello che manca va nella spesa
+OK  CucinaTocchi si apre la pagina della ricetta
+OK  CucinaTocchi cerca la carbonara
+OK  CucinaTocchi si spunta
+OK  CucinaTocchi un tocco aggiunge i soliti
+OK  CucinaTocchi si può annullare
+OK  CucinaTocchi annullato: la lista torna
+OK  CucinaTocchi un dito di sbieco non spunta nulla
+OK  CucinaTocchi scorrendo a sinistra si toglie
+OK  CucinaTocchi scorrendo a destra si spunta
+OK  CucinaTocchi scorrendo la pagina non si spunta nulla
+OK  CucinaTocchi il libro si apre col dito
+OK  CucinaTocchi preparazione
+OK  CucinaTocchi sfogliando non si apre nulla
+OK  CucinaTocchi indietro nel libro
+OK  CucinaTocchi modulo della ricetta dal libro
+OK  CucinaTocchi Salva si vede
+OK  CucinaTocchi ricetta nuova nel libro
+OK  CucinaTocchi il numero di persone è rimasto
+OK  CucinaTocchi scorrendo si passa a Scanner
+OK  CucinaTocchi sezione Spesa
+OK  CucinaTocchi sezione Libro
+OK  CucinaTocchi sezione Impostazioni
+OK  CucinaTocchi sezione Cucina
+OK  CucinaTocchi guida
+OK  CucinaTocchi l'assistente risponde
