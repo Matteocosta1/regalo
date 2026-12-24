@@ -51,6 +51,7 @@ final class Voce: NSObject {
     @ObservationIgnored private let sintesi = AVSpeechSynthesizer()
     @ObservationIgnored private var scelta: AVSpeechSynthesisVoice?
     @ObservationIgnored private var cerca: Task<Void, Never>?
+    @ObservationIgnored private var ancora = false
     @ObservationIgnored private var dopo: (() -> Void)?
     @ObservationIgnored private var attuale: AVSpeechUtterance?
 
@@ -63,17 +64,33 @@ final class Voce: NSObject {
         }
     }
 
-    /// Cerca la voce migliore. Leggere l'elenco delle voci è lento: lo si fa lontano dallo schermo.
+    nonisolated private static let elenco = DispatchQueue(label: "voci", qos: .userInitiated)
+
+    /// Cerca la voce migliore. Leggere l'elenco delle voci è lento: lo si fa lontano dallo schermo, e mai due volte insieme,
+    /// perché due letture nello stesso momento possono bloccarsi a vicenda.
     func scegli() {
+        guard cerca == nil else { ancora = true; return }
         cerca = Task {
-            let m = await Task.detached(priority: .userInitiated) { Voce.migliore() }.value
-            scelta = m.flatMap { AVSpeechSynthesisVoice(identifier: $0.id) } ?? AVSpeechSynthesisVoice(language: "it-IT")
-            nome = m?.nome ?? ""
+            repeat {
+                ancora = false
+                let m = await withCheckedContinuation { c in Voce.elenco.async { c.resume(returning: Voce.migliore()) } }
+                scelta = m?.voce
+                if nome != m?.nome ?? "" { nome = m?.nome ?? "" }
+            } while ancora
+            cerca = nil
         }
     }
 
+    /// La voce per la prossima frase: se l'elenco tarda troppo si parla con quella italiana di base.
+    private func pronta() async -> AVSpeechSynthesisVoice? {
+        for _ in 0..<60 where scelta == nil && cerca != nil { try? await Task.sleep(for: .milliseconds(50)) }
+        return scelta ?? AVSpeechSynthesisVoice(language: "it-IT")
+    }
+
+    private struct Trovata: @unchecked Sendable { let voce: AVSpeechSynthesisVoice; let nome: String }
+
     /// Fra le voci della stessa qualità, prima quelle che Apple ha fatto più naturali in italiano.
-    nonisolated private static func migliore() -> (id: String, nome: String)? {
+    nonisolated private static func migliore() -> Trovata? {
         let ordine = ["federica", "emma", "alice", "luca", "paola"]
         func punti(_ v: AVSpeechSynthesisVoice) -> Int {
             let q = v.quality == .premium ? 200 : v.quality == .enhanced ? 100 : 0
@@ -82,10 +99,14 @@ final class Voce: NSObject {
             // le voci di fantasia (Eloquence) restano ultime
             return q - i - (v.identifier.contains("eloquence") ? 90 : 0)
         }
+        #if DEBUG
+        Prova.nota("leggo le voci")
+        defer { Prova.nota("voci lette") }
+        #endif
         let italiane = AVSpeechSynthesisVoice.speechVoices().filter { $0.language == "it-IT" }
         guard let s = italiane.max(by: { punti($0) < punti($1) }) ?? AVSpeechSynthesisVoice(language: "it-IT") else { return nil }
         let pulito = s.name.components(separatedBy: " (").first ?? s.name
-        return (s.identifier, pulito + (s.quality == .premium ? " Premium" : s.quality == .enhanced ? " Migliorata" : ""))
+        return Trovata(voce: s, nome: pulito + (s.quality == .premium ? " Premium" : s.quality == .enhanced ? " Migliorata" : ""))
     }
 
     func di(_ testo: String, poi: (() -> Void)? = nil) {
@@ -99,11 +120,12 @@ final class Voce: NSObject {
         attuale = u
         Suono.prendi()
         Task {
-            if scelta == nil { await cerca?.value }
+            let v = await pronta()
+            guard attuale === u else { return }
             await Suono.perParlare()
             // nel frattempo può essere stata zittita, o avere un'altra frase da dire
             guard attuale === u else { return }
-            u.voice = scelta
+            u.voice = v
             sintesi.speak(u)
         }
     }

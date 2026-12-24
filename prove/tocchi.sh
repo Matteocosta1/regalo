@@ -27,6 +27,9 @@ LOG=$!
 # quando lo schermo resta fermo si guarda subito che cosa sta facendo l'app
 (N=0; tail -n +1 -F /tmp/registro.txt 2>/dev/null | while read -r R; do case "$R" in *"PROVA BLOCCO"*) [ $N -lt 12 ] && N=$((N+1)) && sudo sample "$(pgrep -nx $APP)" 1 5 -mayDie -file /tmp/pila-$N.txt > /dev/null 2>&1;; esac; done) &
 PILE=$!
+# se una prova resta ferma per mezzo minuto si guardano tutti i fili dell'app
+(N=0; while sleep 10; do [ -f tocchi.log ] && [ $(($(date +%s) - $(stat -f %m tocchi.log))) -gt 25 ] && [ $N -lt 4 ] && P=$(pgrep -nx $APP) && N=$((N+1)) && { grep "Test Case" tocchi.log | tail -1; sudo sample "$P" 1 5 -mayDie; } > /tmp/ferma-$N.txt 2>&1; done) &
+FERMA=$!
 touch /tmp/inizio
 # un telefono appena creato è lento a partire: se le prove non riescono nemmeno a iniziare si riprova
 for giro in 1 2 3; do
@@ -34,7 +37,8 @@ for giro in 1 2 3; do
   grep -qE "failed to initialize for UI testing|failed to launch" tocchi.log || break
   sleep 60
 done
-kill $VOLTO $LOG $PILE 2>/dev/null || true
+kill $VOLTO $LOG $PILE $FERMA 2>/dev/null || true
+for f in /tmp/ferma-*.txt; do [ -f "$f" ] && cut -c1-220 "$f" | head -1200 > "esito/$(basename "$f")"; done
 for f in /tmp/pila-*.txt; do [ -f "$f" ] && sudo cat "$f" | grep -A70 "com.apple.main-thread" | cut -c1-260 | head -90 > "esito/$(basename "$f")"; done
 sed "s/^\(.\{23\}\).*PROVA/\1/" /tmp/registro.txt | tail -400 > esito/registro.txt
 grep -E "error:|Test Case|Executed|\*\* TEST" tocchi.log | tail -120 > esito/prove.txt
