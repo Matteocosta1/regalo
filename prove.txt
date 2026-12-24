@@ -1,0 +1,22 @@
+Test Case '-[Tocchi.AgendaTocchi test1AperturaEMemoria]' started.
+Test Case '-[Tocchi.AgendaTocchi test1AperturaEMemoria]' passed (71.790 seconds).
+Test Case '-[Tocchi.AgendaTocchi test2Impegni]' started.
+Test Case '-[Tocchi.AgendaTocchi test2Impegni]' passed (26.507 seconds).
+Test Case '-[Tocchi.AgendaTocchi test3Sfoglio]' started.
+Test Case '-[Tocchi.AgendaTocchi test3Sfoglio]' passed (41.359 seconds).
+Test Case '-[Tocchi.AgendaTocchi test4Appunti]' started.
+Test Case '-[Tocchi.AgendaTocchi test4Appunti]' passed (29.646 seconds).
+Test Case '-[Tocchi.AgendaTocchi test5Penna]' started.
+Test Case '-[Tocchi.AgendaTocchi test5Penna]' passed (31.697 seconds).
+Test Case '-[Tocchi.AgendaTocchi test6Rubrica]' started.
+Test Case '-[Tocchi.AgendaTocchi test6Rubrica]' passed (24.608 seconds).
+Test Case '-[Tocchi.AgendaTocchi test7Impostazioni]' started.
+Test Case '-[Tocchi.AgendaTocchi test7Impostazioni]' passed (37.827 seconds).
+Test Case '-[Tocchi.AgendaTocchi test8Assistente]' started.
+Test Case '-[Tocchi.AgendaTocchi test8Assistente]' passed (29.271 seconds).
+Test Case '-[Tocchi.AgendaTocchi test9Foto]' started.
+Test Case '-[Tocchi.AgendaTocchi test9Foto]' passed (10.798 seconds).
+	 Executed 9 tests, with 0 failures (0 unexpected) in 303.503 (303.513) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 303.503 (303.516) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 303.503 (303.519) seconds
+** TEST SUCCEEDED **

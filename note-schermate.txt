@@ -1,0 +1,86 @@
+2026-12-24 05:34:41.795244+0000 0x1604d    Default     0x0                  32305  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:34:41.849717+0000 0x1604d    Default     0x0                  32305  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:34:42.514053+0000 0x1604f    Default     0x0                  32305  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:34:42.518318+0000 0x1604f    Default     0x0                  32305  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:34:42.518709+0000 0x16082    Default     0x0                  32305  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:34:42.520837+0000 0x16082    Default     0x0                  32305  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:34:42.821940+0000 0x16080    Default     0x0                  32305  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:34:42.824059+0000 0x16080    Default     0x0                  32305  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:34:55.807798+0000 0x16655    Default     0x0                  32870  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:34:55.883091+0000 0x16655    Default     0x0                  32870  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:34:56.499111+0000 0x16667    Default     0x0                  32870  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:34:56.501123+0000 0x16667    Default     0x0                  32870  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:34:56.506825+0000 0x16667    Default     0x0                  32870  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:34:56.508408+0000 0x16667    Default     0x0                  32870  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:34:56.816434+0000 0x16658    Default     0x0                  32870  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:34:56.818240+0000 0x16658    Default     0x0                  32870  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:34:57.761468+0000 0x16657    Default     0x0                  32870  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:34:57.769476+0000 0x16657    Default     0x0                  32870  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:34:57.798762+0000 0x16657    Default     0x0                  32870  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:34:57.803013+0000 0x16657    Default     0x0                  32870  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:34:57.872396+0000 0x16657    Default     0x0                  32870  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:34:57.875604+0000 0x16657    Default     0x0                  32870  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:35:00.331851+0000 0x16667    Default     0x0                  32870  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:35:00.342532+0000 0x16667    Default     0x0                  32870  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:35:05.732273+0000 0x16bc1    Default     0x0                  33442  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:35:05.873853+0000 0x16bc1    Default     0x0                  33442  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:35:09.948883+0000 0x16d02    Default     0x0                  33578  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:35:09.971580+0000 0x16d02    Default     0x0                  33578  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:35:16.955549+0000 0x16f7d    Default     0x0                  33761  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:35:16.984583+0000 0x16f7d    Default     0x0                  33761  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:35:24.177208+0000 0x176bb    Default     0x0                  34565  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:35:24.265646+0000 0x176bb    Default     0x0                  34565  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:35:31.403178+0000 0x17928    Default     0x0                  34806  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:35:31.499726+0000 0x17928    Default     0x0                  34806  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:35:34.623686+0000 0x1792a    Default     0x0                  34806  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:35:34.634938+0000 0x1792a    Default     0x0                  34806  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:35:38.792207+0000 0x17bdf    Default     0x0                  35013  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:35:38.856472+0000 0x17bdf    Default     0x0                  35013  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:35:44.207535+0000 0x17f32    Default     0x0                  35392  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:35:44.259910+0000 0x17f32    Default     0x0                  35392  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:35:49.907232+0000 0x180ff    Default     0x0                  35575  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:35:50.002271+0000 0x180ff    Default     0x0                  35575  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:35:56.274412+0000 0x18270    Default     0x0                  35651  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:35:56.350322+0000 0x18270    Default     0x0                  35651  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:36:01.352387+0000 0x18607    Default     0x0                  36022  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:36:01.398174+0000 0x18607    Default     0x0                  36022  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:36:06.106692+0000 0x1894e    Default     0x0                  36394  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:36:06.149383+0000 0x1894e    Default     0x0                  36394  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:36:11.935171+0000 0x18a1b    Default     0x0                  36436  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:36:11.978087+0000 0x18a1b    Default     0x0                  36436  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:36:16.472785+0000 0x18b02    Default     0x0                  36485  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:36:16.525477+0000 0x18b02    Default     0x0                  36485  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:36:23.252862+0000 0x19095    Default     0x0                  37111  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:36:23.322124+0000 0x19095    Default     0x0                  37111  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:36:32.389576+0000 0x19399    Default     0x0                  37379  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:36:32.444735+0000 0x19399    Default     0x0                  37379  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:36:40.437014+0000 0x198df    Default     0x0                  37946  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:36:40.560437+0000 0x198df    Default     0x0                  37946  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:36:50.730003+0000 0x19da7    Default     0x0                  38455  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:36:50.857972+0000 0x19da7    Default     0x0                  38455  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:36:56.582139+0000 0x19e50    Default     0x0                  38500  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:36:56.669843+0000 0x19e50    Default     0x0                  38500  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:37:02.172984+0000 0x1a173    Default     0x0                  38834  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:37:02.249808+0000 0x1a173    Default     0x0                  38834  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:37:08.392831+0000 0x1a4dc    Default     0x0                  39236  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:37:08.485244+0000 0x1a4dc    Default     0x0                  39236  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:37:13.556610+0000 0x1a58f    Default     0x0                  39279  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:37:13.635216+0000 0x1a58f    Default     0x0                  39279  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:37:20.047876+0000 0x1a7fa    Default     0x0                  39507  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:37:20.098678+0000 0x1a7fa    Default     0x0                  39507  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:37:24.941197+0000 0x1ab3b    Default     0x0                  39875  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:37:24.974415+0000 0x1ab3b    Default     0x0                  39875  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:37:27.377663+0000 0x1ab3c    Default     0x0                  39875  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:37:27.385898+0000 0x1ab3c    Default     0x0                  39875  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:37:30.882407+0000 0x1ad03    Default     0x0                  40052  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:37:30.951747+0000 0x1ad03    Default     0x0                  40052  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:37:36.222325+0000 0x1ada4    Default     0x0                  40091  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:37:36.263134+0000 0x1ada4    Default     0x0                  40091  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:37:41.643926+0000 0x1b22a    Default     0x0                  40577  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:37:41.688565+0000 0x1b22a    Default     0x0                  40577  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:37:47.222953+0000 0x1b55b    Default     0x0                  40925  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:37:47.267250+0000 0x1b55b    Default     0x0                  40925  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:37:53.136182+0000 0x1b7d4    Default     0x0                  41139  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:37:53.194935+0000 0x1b7d4    Default     0x0                  41139  0    Agenda: (Foundation) PROVA voci lette
+2026-12-24 05:37:59.802990+0000 0x1bdfd    Default     0x0                  41831  0    Agenda: (Foundation) PROVA leggo le voci
+2026-12-24 05:37:59.853548+0000 0x1bdfd    Default     0x0                  41831  0    Agenda: (Foundation) PROVA voci lette
