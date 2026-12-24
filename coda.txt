@@ -1,0 +1,40 @@
+Ld /tmp/dd/Build/Products/Release-iphoneos/Cucina.app/Cucina normal (in target 'Cucina' from project 'Regalo')
+    cd /Users/runner/work/regalo/regalo
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -Os -L/tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -L/tmp/dd/Build/Products/Release-iphoneos -F/tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F/tmp/dd/Build/Products/Release-iphoneos -filelist /tmp/dd/Build/Intermediates.noindex/Regalo.build/Release-iphoneos/Cucina.build/Objects-normal/arm64/Cucina.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/dd/Build/Intermediates.noindex/Regalo.build/Release-iphoneos/Cucina.build/Objects-normal/arm64/Cucina_lto.o -Xlinker -dependency_info -Xlinker /tmp/dd/Build/Intermediates.noindex/Regalo.build/Release-iphoneos/Cucina.build/Objects-normal/arm64/Cucina_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/dd/Build/Intermediates.noindex/Regalo.build/Release-iphoneos/Cucina.build/Objects-normal/arm64/Cucina.swiftmodule @/tmp/dd/Build/Intermediates.noindex/Regalo.build/Release-iphoneos/Cucina.build/Objects-normal/arm64/Cucina-linker-args.resp -o /tmp/dd/Build/Products/Release-iphoneos/Cucina.app/Cucina
+
+ExtractAppIntentsMetadata (in target 'Cucina' from project 'Regalo')
+    cd /Users/runner/work/regalo/regalo
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.79asz4/Metal.xctoolchain --module-name Cucina --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 18.0 --bundle-identifier it.discosizer.incucina --output /tmp/dd/Build/Products/Release-iphoneos/Cucina.app --target-triple arm64-apple-ios18.0 --binary-file /tmp/dd/Build/Products/Release-iphoneos/Cucina.app/Cucina --dependency-file /tmp/dd/Build/Intermediates.noindex/Regalo.build/Release-iphoneos/Cucina.build/Objects-normal/arm64/Cucina_dependency_info.dat --stringsdata-file /tmp/dd/Build/Intermediates.noindex/Regalo.build/Release-iphoneos/Cucina.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/dd/Build/Intermediates.noindex/Regalo.build/Release-iphoneos/Cucina.build/Objects-normal/arm64/Cucina.SwiftFileList --metadata-file-list /tmp/dd/Build/Intermediates.noindex/Regalo.build/Release-iphoneos/Cucina.build/Cucina.DependencyMetadataFileList --static-metadata-file-list /tmp/dd/Build/Intermediates.noindex/Regalo.build/Release-iphoneos/Cucina.build/Cucina.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/dd/Build/Intermediates.noindex/Regalo.build/Release-iphoneos/Cucina.build/Objects-normal/arm64/Cucina.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-24 06:48:47.626 appintentsmetadataprocessor[3172:13132] Starting appintentsmetadataprocessor export
+2026-12-24 06:48:47.629 appintentsmetadataprocessor[3172:13132] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+GenerateDSYMFile /tmp/dd/Build/Products/Release-iphoneos/Cucina.app.dSYM /tmp/dd/Build/Products/Release-iphoneos/Cucina.app/Cucina (in target 'Cucina' from project 'Regalo')
+    cd /Users/runner/work/regalo/regalo
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /tmp/dd/Build/Products/Release-iphoneos/Cucina.app/Cucina -o /tmp/dd/Build/Products/Release-iphoneos/Cucina.app.dSYM
+
+CopySwiftLibs /tmp/dd/Build/Products/Release-iphoneos/Cucina.app (in target 'Cucina' from project 'Regalo')
+    cd /Users/runner/work/regalo/regalo
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/dd/Build/Products/Release-iphoneos/Cucina.app/Cucina --scan-folder /tmp/dd/Build/Products/Release-iphoneos/Cucina.app/Frameworks --scan-folder /tmp/dd/Build/Products/Release-iphoneos/Cucina.app/PlugIns --scan-folder /tmp/dd/Build/Products/Release-iphoneos/Cucina.app/SystemExtensions --scan-folder /tmp/dd/Build/Products/Release-iphoneos/Cucina.app/Extensions --platform iphoneos --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.79asz4/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/dd/Build/Products/Release-iphoneos/Cucina.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/dd/Build/Intermediates.noindex/Regalo.build/Release-iphoneos/Cucina.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'Cucina' from project 'Regalo')
+    cd /Users/runner/work/regalo/regalo
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/dd/Build/Products/Release-iphoneos/Cucina.app/Info.plist --temp-dir-path /tmp/dd/Build/Intermediates.noindex/Regalo.build/Release-iphoneos/Cucina.build/ssu --bundle-id it.discosizer.incucina --product-path /tmp/dd/Build/Products/Release-iphoneos/Cucina.app --extracted-metadata-path /tmp/dd/Build/Products/Release-iphoneos/Cucina.app/Metadata.appintents --metadata-file-list /tmp/dd/Build/Intermediates.noindex/Regalo.build/Release-iphoneos/Cucina.build/Cucina.DependencyMetadataFileList --source-file /tmp/dd/Build/Products/Release-iphoneos/Cucina.app/Info.plist --archive-ssu-assets
+2026-12-24 06:48:47.665 appintentsnltrainingprocessor[3180:13149] Parsing options for appintentsnltrainingprocessor
+2026-12-24 06:48:47.667 appintentsnltrainingprocessor[3180:13149] Starting AppIntents SSU YAML Generation
+2026-12-24 06:48:47.668 appintentsnltrainingprocessor[3180:13149] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /tmp/dd/Build/Products/Release-iphoneos/Cucina.app (in target 'Cucina' from project 'Regalo')
+    cd /Users/runner/work/regalo/regalo
+    builtin-RegisterExecutionPolicyException /tmp/dd/Build/Products/Release-iphoneos/Cucina.app
+
+Validate /tmp/dd/Build/Products/Release-iphoneos/Cucina.app (in target 'Cucina' from project 'Regalo')
+    cd /Users/runner/work/regalo/regalo
+    builtin-validationUtility /tmp/dd/Build/Products/Release-iphoneos/Cucina.app -validate-for-store -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /tmp/dd/Build/Products/Release-iphoneos/Cucina.app (in target 'Cucina' from project 'Regalo')
+    cd /Users/runner/work/regalo/regalo
+    /usr/bin/touch -c /tmp/dd/Build/Products/Release-iphoneos/Cucina.app
+
+** BUILD SUCCEEDED **
+

@@ -1,0 +1,6 @@
+== Agenda
+** BUILD SUCCEEDED **
+== Cucina
+** BUILD SUCCEEDED **
+8.1M	/tmp/dd/Build/Products/Release-iphoneos/Agenda.app
+ 12M	/tmp/dd/Build/Products/Release-iphoneos/Cucina.app

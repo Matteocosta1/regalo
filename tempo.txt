@@ -1,0 +1,10 @@
+proposte giro 1: 0.6 ms
+proposte giro 2: 0.3 ms
+proposte giro 3: 0.3 ms
+proposte giro 4: 0.3 ms
+["Frittata di zucchine 0", "Insalata di arance e finocchi 0", "Pasta con zucchine e ricotta 1", "Parmigiana di melanzane 1", "Uova al pomodoro 1", "Insalata caprese 1", "Frittata di cipolle 1", "Granita al limone 1", "Gnocchi alla sorrentina 2", "Pasta alla Norma 2"]
+reparti giro 1: 0.32 ms
+reparti giro 2: 0.00 ms
+reparti giro 3: 0.00 ms
+nomi giro 1: 0.08 ms
+nomi giro 2: 0.00 ms
