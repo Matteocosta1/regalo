@@ -20,9 +20,10 @@ jobs:
       fail-fast: false
       matrix:
         app: [Agenda, Cucina]
-    runs-on: xcode-27
+        mac: [macos-26, xcode-27]
+    runs-on: ${{ matrix.mac }}
     concurrency:
-      group: tocca-${{ matrix.app }}
+      group: tocca-${{ matrix.app }}-${{ matrix.mac }}
       cancel-in-progress: true
     timeout-minutes: 60
     env:
@@ -34,7 +35,7 @@ jobs:
       - name: Salva l'esito
         if: always()
         run: |
-          R=tocchi-$(echo $APP | tr A-Z a-z)
+          R=tocchi-$(echo $APP | tr A-Z a-z)-${{ matrix.mac }}
           cp -R esito /tmp/esito && cd /tmp/esito && git init -q -b "$R" && git add -A
-          git -c user.name=compila -c user.email=compila@users.noreply.github.com commit -qm "Tocchi di ${GITHUB_SHA::7}"
+          git -c user.name=compila -c user.email=compila@users.noreply.github.com commit -qm "Tocchi di ${GITHUB_SHA::7} su ${{ matrix.mac }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" "$R"

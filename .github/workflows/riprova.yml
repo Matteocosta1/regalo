@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   riprova:
-    if: github.event.workflow_run.conclusion == 'cancelled' && github.event.workflow_run.run_attempt < 30
+    if: contains(fromJSON('["cancelled","failure"]'), github.event.workflow_run.conclusion) && github.event.workflow_run.run_attempt < 30
     runs-on: ubuntu-latest
     steps:
       - env:
