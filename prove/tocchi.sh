@@ -9,7 +9,7 @@ if [ -n "$TELEFONO" ]; then
   if [ "$VERS" != 26 ]; then
     xcrun simctl list runtimes | grep -q "$RT" || xcodebuild -downloadPlatform iOS -buildVersion "$VERS" 2>&1 | tail -3 >> esito/simulatori.txt
   else RT=$(xcrun simctl list runtimes | grep -oE "com.apple.CoreSimulator.SimRuntime.iOS-26-[0-9]+" | tail -1); fi
-  NUOVO=$(xcrun simctl create Prova "com.apple.CoreSimulator.SimDeviceType.$MOD" "$RT" 2>> esito/simulatori.txt) && ID=$NUOVO
+  NUOVO=$(xcrun simctl list devices available | grep "Prova (" | head -1 | grep -oE "[0-9A-F-]{36}"); [ -n "$NUOVO" ] && ID=$NUOVO || NUOVO=$(xcrun simctl create Prova "com.apple.CoreSimulator.SimDeviceType.$MOD" "$RT" 2>> esito/simulatori.txt) && ID=$NUOVO
 fi
 echo "telefono: $(xcrun simctl list devices | grep "$ID")" >> esito/simulatori.txt
 (xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b) > /dev/null 2>&1 &
@@ -23,7 +23,12 @@ VOLTO=$!
 xcrun simctl spawn "$ID" log stream --level default --predicate "process == \"$APP\" AND eventMessage CONTAINS \"PROVA\"" > /tmp/registro.txt 2>&1 &
 LOG=$!
 touch /tmp/inizio
-cd prove/tocchi && xcodebuild test -project Tocchi.xcodeproj -scheme Tocchi -destination "id=$ID" -derivedDataPath /tmp/dt -only-testing:Tocchi/${APP}Tocchi > ../../tocchi.log 2>&1; cd ../..
+# un telefono appena creato è lento a partire: se le prove non riescono nemmeno a iniziare si riprova
+for giro in 1 2 3; do
+  (cd prove/tocchi && xcodebuild test -project Tocchi.xcodeproj -scheme Tocchi -destination "id=$ID" -derivedDataPath /tmp/dt -only-testing:Tocchi/${APP}Tocchi > ../../tocchi.log 2>&1)
+  grep -q "failed to initialize for UI testing" tocchi.log || break
+  sleep 60
+done
 kill $VOLTO $LOG 2>/dev/null || true
 sed "s/^\(.\{23\}\).*PROVA/\1/" /tmp/registro.txt | tail -400 > esito/registro.txt
 grep -E "error:|Test Case|Executed|\*\* TEST" tocchi.log | tail -120 > esito/prove.txt

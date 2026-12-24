@@ -25,12 +25,14 @@ jobs:
     concurrency:
       group: tocca18-${{ matrix.app }}-${{ matrix.mac }}
       cancel-in-progress: true
-    timeout-minutes: 60
+    timeout-minutes: 120
     env:
       APP: ${{ matrix.app }}
       TELEFONO: 18.6 iPhone-SE-3rd-generation
     steps:
       - uses: actions/checkout@v4
+      - name: Schermate
+        run: bash prove/schermate.sh
       - name: Tocchi nel simulatore
         run: bash prove/tocchi.sh
       - name: Salva l'esito

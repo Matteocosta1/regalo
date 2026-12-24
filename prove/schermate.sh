@@ -11,7 +11,7 @@ if [ -n "$TELEFONO" ]; then
   if [ "$VERS" != 26 ]; then
     xcrun simctl list runtimes | grep -q "$RT" || xcodebuild -downloadPlatform iOS -buildVersion "$VERS" 2>&1 | tail -3 >> esito/simulatori.txt
   else RT=$(xcrun simctl list runtimes | grep -oE "com.apple.CoreSimulator.SimRuntime.iOS-26-[0-9]+" | tail -1); fi
-  NUOVO=$(xcrun simctl create Prova "com.apple.CoreSimulator.SimDeviceType.$MOD" "$RT" 2>> esito/simulatori.txt) && ID=$NUOVO
+  NUOVO=$(xcrun simctl list devices available | grep "Prova (" | head -1 | grep -oE "[0-9A-F-]{36}"); [ -n "$NUOVO" ] && ID=$NUOVO || NUOVO=$(xcrun simctl create Prova "com.apple.CoreSimulator.SimDeviceType.$MOD" "$RT" 2>> esito/simulatori.txt) && ID=$NUOVO
   echo "telefono: $VERS $MOD $RT $ID" >> esito/simulatori.txt
 fi
 (xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b) > /dev/null 2>&1 &
