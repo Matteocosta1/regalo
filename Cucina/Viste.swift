@@ -404,11 +404,21 @@ struct RigaSpesa: View {
     @State private var dx: CGFloat = 0
     @State private var largo: CGFloat = 300
     @State private var oltre = false
+    @State private var dito = Dito()
+    /// Quando il dito ha spostato la riga: alzandolo, il pulsante che sta sotto non deve scattare.
+    private final class Dito { var mosso: TimeInterval = 0 }
+
+    private func tocca(_ f: () -> Void) {
+        #if DEBUG
+        Prova.nota("pulsante della riga, dopo \(Int(min(9999, (CACurrentMediaTime() - dito.mosso) * 1000))) ms")
+        #endif
+        if CACurrentMediaTime() - dito.mosso > 0.35 { f() }
+    }
 
     var body: some View {
         let q = min(1, abs(dx) / (largo * 0.32))
         HStack(spacing: 10) {
-            Button { modello.spunta(x) } label: {
+            Button { tocca { modello.spunta(x) } } label: {
                 ZStack {
                     Circle().strokeBorder(x.preso ? Color.foglia : .cobalto, lineWidth: 1.6).frame(width: 26, height: 26)
                     Segno("M3 8.5l3.5 3.5L13 4.5", griglia: 16).trim(from: 0, to: x.preso ? 1 : 0).stroke(Color.foglia, style: StrokeStyle(lineWidth: 2.4, lineCap: .round, lineJoin: .round)).frame(width: 15, height: 15)
@@ -417,7 +427,7 @@ struct RigaSpesa: View {
                 .contentShape(Rectangle().inset(by: -9))
             }
             .buttonStyle(Premi(scala: 0.88)).accessibilityLabel((x.preso ? "Rimetti " : "Preso ") + x.nome)
-            Button { modello.spunta(x) } label: {
+            Button { tocca { modello.spunta(x) } } label: {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(x.nome).font(Lettera.normale(15.5)).foregroundStyle(x.preso ? Color(hex: 0x9AA1B8) : .notte).lineLimit(2).multilineTextAlignment(.leading)
                         .overlay(alignment: .leading) {
@@ -451,11 +461,13 @@ struct RigaSpesa: View {
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { largo = max(100, $0) }
         .gesture(ScorriRiga { d in
             dx = d
+            dito.mosso = CACurrentMediaTime()
             let o = abs(d) > largo * 0.32
             if o != oltre { oltre = o; if o { Tocco.lieve() } }
         } finisce: { v, no in
             let si = !no && (abs(dx) > largo * 0.32 || (abs(v) > 700 && v.sign == dx.sign && abs(dx) > 30))
             oltre = false
+            dito.mosso = CACurrentMediaTime()
             if si, dx < 0 {
                 withAnimation(.easeIn(duration: 0.17)) { dx = -largo - 20 } completion: { modello.togli([x], "Tolto: " + x.nome) }
             } else {
@@ -476,9 +488,11 @@ struct RigaSpesa: View {
 
     private func conta(_ s: String, _ n: String, _ d: Int) -> some View {
         Button {
-            guard let i = modello.dati.spesa.firstIndex(where: { $0.id == x.id }) else { return }
-            modello.dati.spesa[i].quanti = max(1, min(99, x.quanti + d))
-            Tocco.lieve()
+            tocca {
+                guard let i = modello.dati.spesa.firstIndex(where: { $0.id == x.id }) else { return }
+                modello.dati.spesa[i].quanti = max(1, min(99, x.quanti + d))
+                Tocco.lieve()
+            }
         } label: {
             Text(s).font(Lettera.normale(17)).foregroundStyle(Color.cobalto).frame(width: 28, height: 28).overlay(Circle().strokeBorder(Color(hex: 0xC9D1E8), lineWidth: 1.2)).contentShape(Rectangle().inset(by: -6))
         }

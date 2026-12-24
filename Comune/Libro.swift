@@ -113,6 +113,9 @@ final class GestoSfoglio: UIGestureRecognizer {
                 return
             }
             guard inizia(dx < 0 ? 1 : -1) else { state = .failed; return }
+            #if DEBUG
+            Prova.nota("gesto parte dx \(Int(dx)) dy \(Int(dy)) delegato \(delegate.map { String(describing: type(of: $0)) } ?? "nessuno")")
+            #endif
             via = da.x + (dx < 0 ? -soglia : soglia)
         }
         for c in event.coalescedTouches(for: t) ?? [t] { storia.append((c.timestamp, c.location(in: view?.window).x)) }
@@ -123,6 +126,9 @@ final class GestoSfoglio: UIGestureRecognizer {
 
     private func chiudi(_ touches: Set<UITouch>, annullato: Bool) {
         guard let t = dito, touches.contains(t) else { return }
+        #if DEBUG
+        Prova.nota("gesto finisce stato \(state.rawValue) annullato \(annullato)")
+        #endif
         guard state == .began || state == .changed else { state = .failed; return }
         let x = t.location(in: view?.window).x
         var v: CGFloat = 0

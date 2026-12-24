@@ -385,7 +385,21 @@ final class CucinaTocchi: Base {
             riga.coordinate(withNormalizedOffset: CGVector(dx: 6, dy: 0.5)).press(forDuration: 0.02, thenDragTo: punto(0.02, 0.6), withVelocity: .fast, thenHoldForDuration: 0)
             dormi(1.2)
             foto("riga-tolta")
-            vedi("scorrendo a sinistra si toglie", !bottone("Preso Pane").exists)
+            vedi("scorrendo a sinistra si toglie", !bottone("Preso Pane").exists && !bottone("Rimetti Pane").exists)
+        }
+        let latte = bottone("Preso Latte")
+        if ce(latte) {
+            latte.coordinate(withNormalizedOffset: CGVector(dx: 2.5, dy: 0.5)).press(forDuration: 0.02, thenDragTo: latte.coordinate(withNormalizedOffset: CGVector(dx: 11, dy: 0.5)), withVelocity: .fast, thenHoldForDuration: 0)
+            dormi(1.2)
+            foto("riga-presa")
+            vedi("scorrendo a destra si spunta", bottone("Rimetti Latte").exists)
+        }
+        let sale = bottone("Preso Ricotta salata")
+        if ce(sale) {
+            sale.coordinate(withNormalizedOffset: CGVector(dx: 5, dy: 0.5)).press(forDuration: 0.02, thenDragTo: sale.coordinate(withNormalizedOffset: CGVector(dx: 5, dy: -6)), withVelocity: .default, thenHoldForDuration: 0.1)
+            dormi(1)
+            foto("pagina-scorsa")
+            vedi("scorrendo la pagina non si spunta nulla", bottone("Preso Ricotta salata").exists)
         }
     }
 
