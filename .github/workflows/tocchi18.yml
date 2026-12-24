@@ -31,10 +31,10 @@ jobs:
       TELEFONO: 18.6 iPhone-SE-3rd-generation
     steps:
       - uses: actions/checkout@v4
-      - name: Schermate
-        run: bash prove/schermate.sh
       - name: Tocchi nel simulatore
         run: bash prove/tocchi.sh
+      - name: Schermate
+        run: bash prove/schermate.sh
       - name: Salva l'esito
         if: always()
         run: |

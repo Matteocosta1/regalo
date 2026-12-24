@@ -537,7 +537,7 @@ struct VistaImpostazioni: View {
                         }
                         .fixedSize()
                     }
-                    riga("Face ID") { Interruttore(nome: "Face ID", su: $m.dati.scelte.volto) }
+                    riga(Serratura.nomeAccesso) { Interruttore(nome: Serratura.nomeAccesso, su: $m.dati.scelte.volto) }
                     riga("Codice") { Button("Cambia") { m.scheda = .nuovoCodice }.buttonStyle(Tasto(stretto: true)) }
                     riga("Vibrazione") { Interruttore(nome: "Vibrazione", su: $m.dati.scelte.vibra) }
                 }

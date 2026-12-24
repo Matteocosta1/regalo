@@ -12,6 +12,13 @@ final class Serratura {
 
     static let chiaveCodice = "codice"
     static var codice: String? { Portachiavi.leggi(chiaveCodice) }
+    /// Sui telefoni col tasto c'è l'impronta, non il volto: cambia il nome e il disegno, il resto è uguale.
+    static let impronta: Bool = {
+        let c = LAContext()
+        _ = c.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: nil)
+        return c.biometryType == .touchID
+    }()
+    static var nomeAccesso: String { impronta ? "Touch ID" : "Face ID" }
 
     func richiudi() {
         contesto?.invalidate()
@@ -280,7 +287,11 @@ struct VistaCopertina: View {
                 VStack(spacing: 12) {
                     if modello.dati.scelte.volto {
                         Button { serratura.volto() } label: {
-                            Icona("M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9v2M15 9v2M12 9v4h-1M9 15.5c1.8 1.4 4.2 1.4 6 0", 36, 1.4)
+                            Group {
+                                if Serratura.impronta { Image(systemName: "touchid").font(.system(size: 33, weight: .light)) } else {
+                                    Icona("M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9v2M15 9v2M12 9v4h-1M9 15.5c1.8 1.4 4.2 1.4 6 0", 36, 1.4)
+                                }
+                            }
                                 .scaleEffect(respira ? 1.18 : 1)
                                 .opacity(respira ? 0.55 : 1)
                                 .frame(width: 56, height: 56)
@@ -289,7 +300,7 @@ struct VistaCopertina: View {
                         .buttonStyle(.plain)
                         .offset(x: no ? -9 : 0)
                         .opacity(0.85)
-                        .accessibilityLabel("Face ID")
+                        .accessibilityLabel(Serratura.nomeAccesso)
                     }
                     if serratura.stato == .fallita || !modello.dati.scelte.volto {
                         Button {
