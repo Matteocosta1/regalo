@@ -1,0 +1,16 @@
+Test Case '-[Tocchi.CucinaTocchi test1AperturaEMemoria]' started.
+Test Case '-[Tocchi.CucinaTocchi test1AperturaEMemoria]' passed (59.063 seconds).
+Test Case '-[Tocchi.CucinaTocchi test2Ricette]' started.
+Test Case '-[Tocchi.CucinaTocchi test2Ricette]' passed (37.289 seconds).
+Test Case '-[Tocchi.CucinaTocchi test3Cerca]' started.
+Test Case '-[Tocchi.CucinaTocchi test3Cerca]' passed (19.745 seconds).
+Test Case '-[Tocchi.CucinaTocchi test4Spesa]' started.
+Test Case '-[Tocchi.CucinaTocchi test4Spesa]' passed (48.274 seconds).
+Test Case '-[Tocchi.CucinaTocchi test5Libro]' started.
+Test Case '-[Tocchi.CucinaTocchi test5Libro]' passed (60.117 seconds).
+Test Case '-[Tocchi.CucinaTocchi test6Sezioni]' started.
+Test Case '-[Tocchi.CucinaTocchi test6Sezioni]' passed (42.422 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 266.911 (266.923) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 266.911 (266.926) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 266.911 (266.928) seconds
+** TEST SUCCEEDED **

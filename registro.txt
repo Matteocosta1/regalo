@@ -1,0 +1,124 @@
+getpwuid_r did not find a match for uid 501
+Filtering the log data ""
+Timestamp                       Thread     Type        Activity             PID    TTL  
+2026-12-24 06:52:39.143 BLOCCO
+2026-12-24 06:52:39.170 leggo le voci
+2026-12-24 06:52:39.170 fermo per 590 ms
+2026-12-24 06:52:39.623 voci lette
+2026-12-24 06:52:58.008 fermo per 128 ms
+2026-12-24 06:53:01.507 BLOCCO
+2026-12-24 06:53:02.625 fermo per 1525 ms
+2026-12-24 06:53:02.839 fermo per 169 ms
+2026-12-24 06:53:02.989 fermo per 120 ms
+2026-12-24 06:53:04.066 fermo per 167 ms
+2026-12-24 06:53:04.921 fermo per 408 ms
+2026-12-24 06:53:05.416 fermo per 219 ms
+2026-12-24 06:53:10.399 BLOCCO
+2026-12-24 06:53:13.997 BLOCCO
+2026-12-24 06:53:14.006 leggo le voci
+2026-12-24 06:53:14.018 fermo per 495 ms
+2026-12-24 06:53:14.290 voci lette
+2026-12-24 06:53:20.593 fermo per 122 ms
+2026-12-24 06:53:38.394 leggo le voci
+2026-12-24 06:53:38.397 fermo per 330 ms
+2026-12-24 06:53:38.596 voci lette
+2026-12-24 06:54:06.112 fermo per 187 ms
+2026-12-24 06:54:11.190 fermo per 118 ms
+2026-12-24 06:54:15.719 leggo le voci
+2026-12-24 06:54:15.722 fermo per 398 ms
+2026-12-24 06:54:15.918 voci lette
+2026-12-24 06:54:20.654 fermo per 265 ms
+2026-12-24 06:54:20.805 fermo per 119 ms
+2026-12-24 06:54:22.184 fermo per 107 ms
+2026-12-24 06:54:24.110 BLOCCO
+2026-12-24 06:54:24.773 fermo per 1072 ms
+2026-12-24 06:54:25.211 BLOCCO
+2026-12-24 06:54:25.254 fermo per 451 ms
+2026-12-24 06:54:26.260 fermo per 147 ms
+2026-12-24 06:54:26.945 fermo per 153 ms
+2026-12-24 06:54:39.122 leggo le voci
+2026-12-24 06:54:39.124 fermo per 344 ms
+2026-12-24 06:54:39.255 fermo per 103 ms
+2026-12-24 06:54:39.310 voci lette
+2026-12-24 06:54:42.939 fermo per 114 ms
+2026-12-24 06:54:44.342 fermo per 111 ms
+2026-12-24 06:54:46.165 fermo per 146 ms
+2026-12-24 06:54:46.608 fermo per 102 ms
+2026-12-24 06:54:47.061 fermo per 122 ms
+2026-12-24 06:54:47.064 gesto finisce stato 0 annullato false
+2026-12-24 06:54:47.069 pulsante della riga, dopo 9999 ms
+2026-12-24 06:54:47.214 fermo per 112 ms
+2026-12-24 06:54:50.129 BLOCCO
+2026-12-24 06:54:50.149 fermo per 427 ms
+2026-12-24 06:55:00.919 fermo per 107 ms
+2026-12-24 06:55:01.092 fermo per 141 ms
+2026-12-24 06:55:02.313 fermo per 119 ms
+2026-12-24 06:55:02.482 fermo per 142 ms
+2026-12-24 06:55:03.023 fermo per 107 ms
+2026-12-24 06:55:03.195 fermo per 141 ms
+2026-12-24 06:55:07.580 fermo per 107 ms
+2026-12-24 06:55:08.510 gesto parte dx -9 dy -2 delegato nessuno
+2026-12-24 06:55:08.756 gesto finisce stato 2 annullato false
+2026-12-24 06:55:12.633 gesto parte dx 9 dy 0 delegato nessuno
+2026-12-24 06:55:12.926 gesto finisce stato 2 annullato false
+2026-12-24 06:55:24.766 leggo le voci
+2026-12-24 06:55:24.776 fermo per 374 ms
+2026-12-24 06:55:25.093 voci lette
+2026-12-24 06:55:25.952 fermo per 356 ms
+2026-12-24 06:55:26.409 BLOCCO
+2026-12-24 06:55:27.612 fermo per 1617 ms
+2026-12-24 06:55:27.836 fermo per 201 ms
+2026-12-24 06:55:29.676 fermo per 183 ms
+2026-12-24 06:55:30.350 gesto parte dx -9 dy 0 delegato nessuno
+2026-12-24 06:55:30.743 gesto finisce stato 2 annullato false
+2026-12-24 06:55:31.592 fermo per 106 ms
+2026-12-24 06:55:34.308 fermo per 103 ms
+2026-12-24 06:55:35.498 fermo per 120 ms
+2026-12-24 06:55:35.632 fermo per 107 ms
+2026-12-24 06:55:35.804 fermo per 118 ms
+2026-12-24 06:55:35.949 fermo per 114 ms
+2026-12-24 06:55:36.094 fermo per 114 ms
+2026-12-24 06:55:36.226 fermo per 107 ms
+2026-12-24 06:55:36.560 gesto finisce stato 0 annullato false
+2026-12-24 06:55:40.004 fermo per 105 ms
+2026-12-24 06:55:40.494 gesto parte dx -9 dy 0 delegato nessuno
+2026-12-24 06:55:40.910 gesto finisce stato 2 annullato false
+2026-12-24 06:55:43.626 fermo per 109 ms
+2026-12-24 06:55:44.460 gesto parte dx 9 dy 0 delegato nessuno
+2026-12-24 06:55:44.860 gesto finisce stato 2 annullato false
+2026-12-24 06:55:46.547 fermo per 181 ms
+2026-12-24 06:55:47.733 fermo per 108 ms
+2026-12-24 06:55:48.478 gesto parte dx -9 dy 0 delegato nessuno
+2026-12-24 06:55:48.910 gesto finisce stato 2 annullato false
+2026-12-24 06:55:52.493 gesto finisce stato 0 annullato false
+2026-12-24 06:55:52.750 fermo per 199 ms
+2026-12-24 06:55:53.619 fermo per 137 ms
+2026-12-24 06:55:58.583 fermo per 117 ms
+2026-12-24 06:56:01.823 BLOCCO
+2026-12-24 06:56:02.050 fermo per 636 ms
+2026-12-24 06:56:02.492 fermo per 417 ms
+2026-12-24 06:56:03.459 fermo per 142 ms
+2026-12-24 06:56:04.981 fermo per 108 ms
+2026-12-24 06:56:05.132 fermo per 123 ms
+2026-12-24 06:56:06.313 fermo per 113 ms
+2026-12-24 06:56:06.585 fermo per 112 ms
+2026-12-24 06:56:06.895 fermo per 110 ms
+2026-12-24 06:56:07.203 fermo per 115 ms
+2026-12-24 06:56:07.624 fermo per 140 ms
+2026-12-24 06:56:11.962 fermo per 108 ms
+2026-12-24 06:56:12.102 fermo per 117 ms
+2026-12-24 06:56:12.516 fermo per 101 ms
+2026-12-24 06:56:13.866 fermo per 106 ms
+2026-12-24 06:56:14.165 fermo per 104 ms
+2026-12-24 06:56:19.267 fermo per 125 ms
+2026-12-24 06:56:19.400 fermo per 101 ms
+2026-12-24 06:56:24.023 BLOCCO
+2026-12-24 06:56:24.031 leggo le voci
+2026-12-24 06:56:24.034 fermo per 422 ms
+2026-12-24 06:56:24.265 voci lette
+2026-12-24 06:56:27.841 fermo per 172 ms
+2026-12-24 06:56:30.691 fermo per 128 ms
+2026-12-24 06:56:37.142 fermo per 122 ms
+2026-12-24 06:56:43.731 fermo per 112 ms
+2026-12-24 06:56:44.107 fermo per 116 ms
+Child process terminated with signal 15: Terminated

@@ -1,0 +1,40 @@
+    t =    35.97s     Wait for it.discosizer.incucina to idle
+    t =    35.97s     Find the "Assistente" Button
+    t =    36.07s     Check for interrupting elements affecting "Assistente" Button
+    t =    36.16s     Synthesize event
+    t =    36.47s     Wait for it.discosizer.incucina to idle
+    t =    37.18s Get number of matches for: Elements matching predicate 'label == "Come si fa la carbonara?"'
+    t =    37.29s Find the Button (Element at index 0)
+    t =    37.41s Waiting 3.0s for Button (Element at index 0) to exist
+    t =    38.43s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =    38.43s         Checking existence of `Button (Element at index 0)`
+    t =    38.52s Find the Button (Element at index 0)
+    t =    38.62s Find the "Come si fa la carbonara?" Button
+    t =    38.73s Find the "Come si fa la carbonara?" Button
+    t =    38.84s Find the "Come si fa la carbonara?" Button
+    t =    38.95s Find the "Come si fa la carbonara?" Button
+    t =    39.05s Tap "Come si fa la carbonara?" Button
+    t =    39.05s     Wait for it.discosizer.incucina to idle
+    t =    39.05s     Find the "Come si fa la carbonara?" Button
+    t =    39.15s     Check for interrupting elements affecting "Come si fa la carbonara?" Button
+    t =    39.24s     Synthesize event
+    t =    39.54s     Wait for it.discosizer.incucina to idle
+    t =    41.97s Checking existence of `Any (First Match)`
+    t =    42.00s Tear Down
+Test Case '-[Tocchi.CucinaTocchi test6Sezioni]' passed (42.422 seconds).
+Test Suite 'CucinaTocchi' passed at 2026-12-24 06:57:02.392.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 266.911 (266.923) seconds
+Test Suite 'Tocchi.xctest' passed at 2026-12-24 06:57:02.394.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 266.911 (266.926) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 06:57:02.395.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 266.911 (266.928) seconds
+2026-12-24 06:57:03.789 xcodebuild[4864:20102] [MT] IDETestOperationsObserverDebug: 331.972 elapsed -- Testing started completed.
+2026-12-24 06:57:03.789 xcodebuild[4864:20102] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 06:57:03.789 xcodebuild[4864:20102] [MT] IDETestOperationsObserverDebug: 331.972 sec, +331.972 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dt/Logs/Test/Test-Tocchi-2026.12.24_06-51-04-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
