@@ -76,6 +76,9 @@ final class GestoSfoglio: UIGestureRecognizer {
     var inizia: (Int) -> Bool = { _ in true }
     var muove: (CGFloat) -> Void = { _ in }
     var finisce: (CGFloat, Bool) -> Void = { _, _ in }
+    /// Un dito si è posato; e si è mosso, ma non di lato (sta scorrendo la pagina).
+    var posato: () -> Void = {}
+    var altrove: () -> Void = {}
     /// Quanti punti servono per partire, e quanto il gesto deve essere orizzontale
     var soglia: CGFloat = 5
     var rapporto: CGFloat = 0.6
@@ -94,6 +97,7 @@ final class GestoSfoglio: UIGestureRecognizer {
         dito = t
         da = t.location(in: view?.window)
         storia = []
+        posato()
         Tocco.prepara()
     }
 
@@ -109,7 +113,7 @@ final class GestoSfoglio: UIGestureRecognizer {
         if nuovo {
             let dx = p.x - da.x, dy = p.y - da.y
             guard abs(dx) >= soglia, abs(dx) >= abs(dy) * rapporto else {
-                if abs(dy) > tolleranza { state = .failed }
+                if abs(dy) > tolleranza { altrove(); state = .failed }
                 return
             }
             guard inizia(dx < 0 ? 1 : -1) else { state = .failed; return }

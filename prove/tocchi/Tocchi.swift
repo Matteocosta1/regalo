@@ -347,6 +347,13 @@ final class CucinaTocchi: Base {
 
     func test2Ricette() {
         apri("cucina")
+        // un dito che scorre partendo da una ricetta non deve aprirla, nemmeno di sbieco
+        for (a, b) in [((0.5, 0.8), (0.02, 0.55)), ((0.5, 0.8), (0.45, 0.5)), ((0.6, 0.5), (0.98, 0.75))] as [((CGFloat, CGFloat), (CGFloat, CGFloat))] {
+            trascina(a, b)
+            if !bottone("Cucina").isSelected { tocca(bottone("Cucina"), "Cucina") }
+        }
+        foto("scorsa")
+        vedi("scorrendo non si apre nessuna ricetta", !bottone("Apri ricetta").exists)
         tocca(conTesto("Parmigiana"), "parmigiana")
         vedi("scheda del piatto", ce(bottone("Apri ricetta")))
         foto("piatto-scheda")
@@ -382,7 +389,14 @@ final class CucinaTocchi: Base {
         vedi("annullato: la lista torna", ce(conTesto("Ricotta salata")))
         let riga = bottone("Preso Pane")
         if ce(riga) {
-            riga.coordinate(withNormalizedOffset: CGVector(dx: 6, dy: 0.5)).press(forDuration: 0.02, thenDragTo: punto(0.02, 0.6), withVelocity: .fast, thenHoldForDuration: 0)
+            let da = riga.coordinate(withNormalizedOffset: CGVector(dx: 6, dy: 0.5))
+            // di sbieco: né la riga né il pulsante devono reagire
+            da.press(forDuration: 0.02, thenDragTo: punto(0.02, riga.frame.midY / app.frame.height - 0.27), withVelocity: .fast, thenHoldForDuration: 0)
+            dormi(1)
+            foto("di-sbieco")
+            vedi("un dito di sbieco non spunta nulla", bottone("Preso Pane").exists)
+            let r = bottone("Preso Pane")
+            r.coordinate(withNormalizedOffset: CGVector(dx: 6, dy: 0.5)).press(forDuration: 0.02, thenDragTo: punto(0.02, r.frame.midY / app.frame.height - 0.04), withVelocity: .fast, thenHoldForDuration: 0)
             dormi(1.2)
             foto("riga-tolta")
             vedi("scorrendo a sinistra si toglie", !bottone("Preso Pane").exists && !bottone("Rimetti Pane").exists)

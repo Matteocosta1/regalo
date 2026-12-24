@@ -405,14 +405,14 @@ struct RigaSpesa: View {
     @State private var largo: CGFloat = 300
     @State private var oltre = false
     @State private var dito = Dito()
-    /// Quando il dito ha spostato la riga: alzandolo, il pulsante che sta sotto non deve scattare.
+    /// Quando il dito si è mosso: alzandolo, il pulsante che sta sotto non deve scattare (su iOS 18 succedeva).
     private final class Dito { var mosso: TimeInterval = 0 }
 
     private func tocca(_ f: () -> Void) {
         #if DEBUG
         Prova.nota("pulsante della riga, dopo \(Int(min(9999, (CACurrentMediaTime() - dito.mosso) * 1000))) ms")
         #endif
-        if CACurrentMediaTime() - dito.mosso > 0.35 { f() }
+        if CACurrentMediaTime() - dito.mosso > 2 { f() }
     }
 
     var body: some View {
@@ -474,7 +474,7 @@ struct RigaSpesa: View {
                 withAnimation(.spring(duration: 0.3, bounce: 0.1)) { dx = 0 }
                 if si { modello.spunta(x) }
             }
-        })
+        } posato: { dito.mosso = 0 } altrove: { dito.mosso = CACurrentMediaTime() })
         .onChange(of: cenno) { _, c in
             guard c > 0, !UIAccessibility.isReduceMotionEnabled else { return }
             withAnimation(.easeInOut(duration: 0.38)) { dx = 46 }
@@ -504,6 +504,8 @@ struct RigaSpesa: View {
 struct ScorriRiga: UIGestureRecognizerRepresentable {
     let muove: (CGFloat) -> Void
     let finisce: (CGFloat, Bool) -> Void
+    let posato: () -> Void
+    let altrove: () -> Void
 
     func makeUIGestureRecognizer(context: Context) -> GestoSfoglio {
         let g = GestoSfoglio()
@@ -516,6 +518,8 @@ struct ScorriRiga: UIGestureRecognizerRepresentable {
     func updateUIGestureRecognizer(_ g: GestoSfoglio, context: Context) {
         g.muove = muove
         g.finisce = finisce
+        g.posato = posato
+        g.altrove = altrove
     }
 }
 
